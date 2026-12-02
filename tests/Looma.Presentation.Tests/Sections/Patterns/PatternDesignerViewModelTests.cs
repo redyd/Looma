@@ -17,10 +17,11 @@ public sealed class PatternDesignerViewModelTests
     private readonly FakePatternService _patterns = new();
     private readonly FakeWoolService _wools = new();
     private readonly FakeNotificationService _notifications = new();
+    private readonly FakeSettingsService _settings = new();
 
     private PatternDesignerViewModel Create(Pattern pattern)
     {
-        var vm = new PatternDesignerViewModel(_nav, _patterns, _wools, _notifications);
+        var vm = new PatternDesignerViewModel(_nav, _patterns, _wools, _settings, _notifications);
         vm.Load(pattern);
         return vm;
     }
@@ -192,7 +193,7 @@ public sealed class PatternDesignerViewModelTests
     public void Detail_page_opens_the_designer_for_crochet_and_knitting_only()
     {
         _nav.ViewModelFactory = t => t == typeof(PatternDesignerViewModel)
-            ? new PatternDesignerViewModel(_nav, _patterns, _wools, _notifications)
+            ? new PatternDesignerViewModel(_nav, _patterns, _wools, _settings, _notifications)
             : null!;
         var detail = new PatternsDetailViewModel(_nav, _patterns, new FakeProjectService(), new FakeDocumentService(),
             _notifications, new FakeRefreshService());

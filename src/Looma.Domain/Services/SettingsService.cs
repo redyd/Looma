@@ -23,6 +23,17 @@ public sealed class SettingsService(ISettingsRepository repository, IDomainLogge
             return Result.Ok();
         });
 
+    public Task<ResultT<bool>> GetDesignerTextModeAsync() =>
+        ExecuteAsync("Settings.GetDesignerTextMode", async () =>
+            ResultT<bool>.Ok(await repository.GetDesignerTextModeAsync()));
+
+    public Task<Result> SetDesignerTextModeAsync(bool textMode) =>
+        ExecuteAsync($"Settings.SetDesignerTextMode({textMode})", async () =>
+        {
+            await repository.SetDesignerTextModeAsync(textMode);
+            return Result.Ok();
+        });
+
     public Task<ResultT<string?>> GetVersionAsync() =>
         ExecuteAsync("Settings.GetVersion", async () =>
             ResultT<string?>.Ok(await repository.GetVersionAsync()));

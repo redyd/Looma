@@ -26,6 +26,18 @@ public sealed class SettingsRepositoryTests : IDisposable
     }
 
     [Fact]
+    public async Task DesignerTextMode_DefaultsToBlocksAndIsPersisted()
+    {
+        var paths = new AppPaths(_rootPath);
+        var repository = new SettingsRepository(new AppConfigStore(paths));
+
+        Assert.False(await repository.GetDesignerTextModeAsync());
+        await repository.SetDesignerTextModeAsync(true);
+
+        Assert.True(await new SettingsRepository(new AppConfigStore(paths)).GetDesignerTextModeAsync());
+    }
+
+    [Fact]
     public async Task GetSelectedLanguageAsync_WhenConfigIsEmpty_ReturnsNull()
     {
         var paths = new AppPaths(_rootPath);

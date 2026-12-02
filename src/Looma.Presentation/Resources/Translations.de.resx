@@ -1946,4 +1946,58 @@
   <data name="Designer_Notifications_UnableToSave" xml:space="preserve">
     <value>Das Muster kann nicht gespeichert werden.</value>
   </data>
+  <data name="Patterns_CreateDesign" xml:space="preserve">
+    <value>Mein Muster erstellen</value>
+  </data>
+  <data name="PatternsForm_CreateDesignTitle" xml:space="preserve">
+    <value>Mein Muster erstellen</value>
+  </data>
+  <data name="Designer_TextMode" xml:space="preserve">
+    <value>Textmodus</value>
+  </data>
+  <data name="Designer_Block_Increase" xml:space="preserve">
+    <value>⋎ Zunahme</value>
+  </data>
+  <data name="Designer_Block_Decrease" xml:space="preserve">
+    <value>⋏ Abnahme</value>
+  </data>
+  <data name="Designer_Block_Repeat" xml:space="preserve">
+    <value>↻ Wiederholung</value>
+  </data>
+  <data name="Designer_Block_Text" xml:space="preserve">
+    <value>✎ Text</value>
+  </data>
+  <data name="Designer_Block_EndOfRow" xml:space="preserve">
+    <value>↩ Reihenende</value>
+  </data>
+  <data name="Designer_Block_EndOfRowTip" xml:space="preserve">
+    <value>Nächste Blöcke am Reihenende hinzufügen</value>
+  </data>
+  <data name="Designer_Block_IncCount" xml:space="preserve">
+    <value>{0} in 1</value>
+  </data>
+  <data name="Designer_Block_DecCount" xml:space="preserve">
+    <value>{0} zus.</value>
+  </data>
+  <data name="Designer_Block_RepeatLabel" xml:space="preserve">
+    <value>↻ Wiederholen</value>
+  </data>
+  <data name="Designer_Block_RepeatTip" xml:space="preserve">
+    <value>Auswählen, um Blöcke in die Wiederholung einzufügen</value>
+  </data>
+  <data name="Designer_Block_SelectTip" xml:space="preserve">
+    <value>Auswählen: nächste Blöcke werden direkt danach eingefügt</value>
+  </data>
+  <data name="Designer_Block_UntilEnd" xml:space="preserve">
+    <value>bis zum Ende</value>
+  </data>
+  <data name="Designer_Block_TextPlaceholder" xml:space="preserve">
+    <value>Z. B. Farbe wechseln</value>
+  </data>
+  <data name="Designer_Block_Edit" xml:space="preserve">
+    <value>＋ Maschen</value>
+  </data>
+  <data name="Designer_Block_Restart" xml:space="preserve">
+    <value>Diese Reihe mit Blöcken neu beginnen</value>
+  </data>
 </root>

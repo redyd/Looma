@@ -20,7 +20,100 @@
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
         </Style>
+        <Style Selector="Border.block">
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FormControlBorderBrush}" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="4 2" />
+            <Setter Property="Margin" Value="0 0 6 6" />
+        </Style>
+        <Style Selector="Border.block.selected">
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+        </Style>
+        <Style Selector="Border.block.repeat">
+            <Setter Property="Background" Value="{DynamicResource EmbeddedPanelBackgroundBrush}" />
+            <Setter Property="Padding" Value="6" />
+        </Style>
+        <Style Selector="Border.block TextBox">
+            <Setter Property="MinWidth" Value="36" />
+            <Setter Property="Padding" Value="4 2" />
+            <Setter Property="MinHeight" Value="26" />
+        </Style>
+        <Style Selector="Button.palette">
+            <Setter Property="Padding" Value="8 3" />
+            <Setter Property="Margin" Value="0 0 6 6" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
     </UserControl.Styles>
+
+    <!-- Blocs du mode simple (le bloc aug/dim avant le bloc point : premier modèle qui correspond) -->
+    <UserControl.DataTemplates>
+        <DataTemplate x:DataType="designer:IncDecBlockViewModel">
+            <Border Classes="block" Classes.selected="{Binding IsSelected}">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                    <Button Classes="row-tool" Content="−" Command="{Binding DecrementCommand}" />
+                    <TextBox Text="{Binding Count}" />
+                    <Button Classes="row-tool" Content="+" Command="{Binding IncrementCommand}" />
+                    <Button Classes="row-tool" Content="{Binding Symbol}" Command="{Binding SelectCommand}"
+                            FontWeight="SemiBold" ToolTip.Tip="{loc:Loc Designer_Block_SelectTip}" />
+                    <ComboBox ItemsSource="{Binding Bases}" SelectedItem="{Binding Base}" MinWidth="70" />
+                    <ComboBox ItemsSource="{Binding CountOptions}" SelectedItem="{Binding CountOption}" MinWidth="90">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="designer:IncDecCountOption">
+                                <TextBlock Text="{Binding Label}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Button Classes="row-tool" Content="×" Command="{Binding RemoveCommand}" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+        <DataTemplate x:DataType="designer:StitchBlockViewModel">
+            <Border Classes="block" Classes.selected="{Binding IsSelected}">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                    <Button Classes="row-tool" Content="−" Command="{Binding DecrementCommand}" />
+                    <TextBox Text="{Binding Count}" />
+                    <Button Classes="row-tool" Content="+" Command="{Binding IncrementCommand}" />
+                    <Button Classes="row-tool" Content="{Binding Abbr}" Command="{Binding SelectCommand}"
+                            FontWeight="SemiBold" ToolTip.Tip="{loc:Loc Designer_Block_SelectTip}" />
+                    <Button Classes="row-tool" Content="×" Command="{Binding RemoveCommand}" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+        <DataTemplate x:DataType="designer:RepeatBlockViewModel">
+            <Border Classes="block repeat" Classes.selected="{Binding IsSelected}">
+                <StackPanel Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="2">
+                        <Button Classes="row-tool" Content="{loc:Loc Designer_Block_RepeatLabel}" Command="{Binding SelectCommand}"
+                                FontWeight="SemiBold" ToolTip.Tip="{loc:Loc Designer_Block_RepeatTip}" />
+                        <Button Classes="row-tool" Content="−" Command="{Binding DecrementCommand}" IsEnabled="{Binding !UntilEnd}" />
+                        <TextBox Text="{Binding Times}" IsEnabled="{Binding !UntilEnd}" />
+                        <Button Classes="row-tool" Content="+" Command="{Binding IncrementCommand}" IsEnabled="{Binding !UntilEnd}" />
+                        <CheckBox Content="{loc:Loc Designer_Block_UntilEnd}" IsChecked="{Binding UntilEnd}" Margin="6 0" />
+                        <Button Classes="row-tool" Content="×" Command="{Binding RemoveCommand}" />
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding Children}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+        <DataTemplate x:DataType="designer:NoteBlockViewModel">
+            <Border Classes="block" Classes.selected="{Binding IsSelected}">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                    <Button Classes="row-tool" Content="✎" Command="{Binding SelectCommand}"
+                            ToolTip.Tip="{loc:Loc Designer_Block_SelectTip}" />
+                    <TextBox Text="{Binding Text}" MinWidth="140" PlaceholderText="{loc:Loc Designer_Block_TextPlaceholder}" />
+                    <Button Classes="row-tool" Content="×" Command="{Binding RemoveCommand}" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </UserControl.DataTemplates>
 
     <DockPanel>
 
@@ -122,8 +215,12 @@
                     <!-- Parties -->
                     <Grid ColumnDefinitions="*,Auto">
                         <TextBlock Classes="section-title" Text="{loc:Loc Designer_Section_Parts}" VerticalAlignment="Center" />
-                        <Button Grid.Column="1" Classes="cancel-btn" Command="{Binding ToggleHelpCommand}"
-                                Content="{loc:Loc Designer_Help_Toggle}" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                            <ToggleSwitch IsChecked="{Binding IsTextMode}"
+                                          OnContent="{loc:Loc Designer_TextMode}" OffContent="{loc:Loc Designer_TextMode}" />
+                            <Button Classes="cancel-btn" Command="{Binding ToggleHelpCommand}"
+                                    Content="{loc:Loc Designer_Help_Toggle}" IsVisible="{Binding IsTextMode}" />
+                        </StackPanel>
                     </Grid>
 
                     <Border Classes="form-section" IsVisible="{Binding IsHelpVisible}">
@@ -212,8 +309,26 @@
                                                                 </ComboBox.ItemTemplate>
                                                             </ComboBox>
                                                             <TextBox Grid.Column="2" Classes="form-input" Text="{Binding Text}"
-                                                                     FontFamily="monospace"
+                                                                     FontFamily="monospace" IsVisible="{Binding IsTextMode}"
                                                                      PlaceholderText="{loc:Loc Designer_Row_Placeholder}" />
+                                                            <StackPanel Grid.Column="2" IsVisible="{Binding !IsTextMode}" VerticalAlignment="Center">
+                                                                <WrapPanel>
+                                                                    <ItemsControl ItemsSource="{Binding Blocks.Blocks}">
+                                                                        <ItemsControl.ItemsPanel>
+                                                                            <ItemsPanelTemplate>
+                                                                                <WrapPanel />
+                                                                            </ItemsPanelTemplate>
+                                                                        </ItemsControl.ItemsPanel>
+                                                                    </ItemsControl>
+                                                                    <Button Classes="cancel-btn palette" Content="{loc:Loc Designer_Block_Edit}"
+                                                                            Command="{Binding ActivateCommand}" IsVisible="{Binding !IsActive}" />
+                                                                </WrapPanel>
+                                                                <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding Blocks.IsUnreadable}">
+                                                                    <TextBlock Text="{Binding Text}" FontFamily="monospace" VerticalAlignment="Center" />
+                                                                    <Button Classes="cancel-btn palette" Content="{loc:Loc Designer_Block_Restart}"
+                                                                            Command="{Binding Blocks.RestartCommand}" />
+                                                                </StackPanel>
+                                                            </StackPanel>
                                                             <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4">
                                                                 <TextBlock Text="×" VerticalAlignment="Center" />
                                                                 <NumericUpDown Classes="form-numeric" Width="100" Minimum="1" Maximum="200"
@@ -236,6 +351,21 @@
                                                                         ToolTip.Tip="{loc:Loc Designer_Row_Delete}" />
                                                             </StackPanel>
                                                         </Grid>
+
+                                                        <ItemsControl Margin="92 0 0 0" ItemsSource="{Binding Blocks.Palette}"
+                                                                      IsVisible="{Binding ShowPalette}">
+                                                            <ItemsControl.ItemsPanel>
+                                                                <ItemsPanelTemplate>
+                                                                    <WrapPanel />
+                                                                </ItemsPanelTemplate>
+                                                            </ItemsControl.ItemsPanel>
+                                                            <ItemsControl.ItemTemplate>
+                                                                <DataTemplate x:DataType="designer:PaletteEntry">
+                                                                    <Button Classes="cancel-btn palette" Content="{Binding Label}"
+                                                                            Command="{Binding Command}" ToolTip.Tip="{Binding Tip}" />
+                                                                </DataTemplate>
+                                                            </ItemsControl.ItemTemplate>
+                                                        </ItemsControl>
 
                                                         <StackPanel Orientation="Horizontal" Spacing="8" Margin="92 0 0 0">
                                                             <TextBlock Text="{Binding StatusText}" FontSize="12"

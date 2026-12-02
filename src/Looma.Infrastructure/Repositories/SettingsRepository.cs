@@ -18,6 +18,15 @@ public sealed class SettingsRepository(AppConfigStore configStore) : ISettingsRe
         return Task.CompletedTask;
     }
 
+    public Task<bool> GetDesignerTextModeAsync() =>
+        Task.FromResult(configStore.Read().DesignerTextMode);
+
+    public Task SetDesignerTextModeAsync(bool textMode)
+    {
+        configStore.Update(config => config.DesignerTextMode = textMode);
+        return Task.CompletedTask;
+    }
+
     public Task<string?> GetVersionAsync() =>
         Task.FromResult(configStore.Read().Version);
 

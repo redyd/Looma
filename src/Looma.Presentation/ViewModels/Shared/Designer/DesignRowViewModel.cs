@@ -26,7 +26,28 @@ public partial class DesignRowViewModel : ViewModelBase
         ColorOption = part.Designer.ColorOptions.FirstOrDefault(c => c.Id == row.Color) ?? part.Designer.ColorOptions[0];
         Note = row.Note;
         IsNoteVisible = !string.IsNullOrEmpty(row.Note);
+        Blocks = new RowBlocksViewModel(this, part.Designer.Technique);
     }
+
+    /// <summary>Saisie par blocs (mode simple) de ce rang.</summary>
+    public RowBlocksViewModel Blocks { get; }
+
+    public bool IsTextMode => _part.Designer.IsTextMode;
+
+    public bool IsActive => _part.Designer.ActiveRow == this;
+
+    internal void RaiseModeChanged()
+    {
+        OnPropertyChanged(nameof(IsTextMode));
+        OnPropertyChanged(nameof(IsActive));
+        OnPropertyChanged(nameof(ShowPalette));
+    }
+
+    public bool ShowPalette => IsActive && !IsTextMode;
+
+    /// <summary>Rend ce rang actif : c'est lui qui reçoit la palette de blocs.</summary>
+    [RelayCommand]
+    public void Activate() => _part.Designer.ActiveRow = this;
 
     public Guid Id { get; }
 
@@ -45,7 +66,11 @@ public partial class DesignRowViewModel : ViewModelBase
 
     public bool HasColor => ColorOption.Id is not null;
 
-    partial void OnTextChanged(string value) => _part.RowChanged();
+    partial void OnTextChanged(string value)
+    {
+        _part.RowChanged();
+        if (Blocks is { IsSyncing: false }) Blocks.Reload(); // texte saisi, corrigé ou effacé : les blocs le relisent
+    }
     partial void OnTimesChanged(int value) => _part.RowChanged();
     partial void OnNoteChanged(string? value) => _part.Designer.MarkDirty();
 

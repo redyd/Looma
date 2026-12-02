@@ -1946,4 +1946,58 @@
   <data name="Designer_Notifications_UnableToSave" xml:space="preserve">
     <value>No se puede guardar el patrón.</value>
   </data>
+  <data name="Patterns_CreateDesign" xml:space="preserve">
+    <value>Crear mi patrón</value>
+  </data>
+  <data name="PatternsForm_CreateDesignTitle" xml:space="preserve">
+    <value>Crear mi patrón</value>
+  </data>
+  <data name="Designer_TextMode" xml:space="preserve">
+    <value>Modo texto</value>
+  </data>
+  <data name="Designer_Block_Increase" xml:space="preserve">
+    <value>⋎ aumento</value>
+  </data>
+  <data name="Designer_Block_Decrease" xml:space="preserve">
+    <value>⋏ disminución</value>
+  </data>
+  <data name="Designer_Block_Repeat" xml:space="preserve">
+    <value>↻ repetición</value>
+  </data>
+  <data name="Designer_Block_Text" xml:space="preserve">
+    <value>✎ texto</value>
+  </data>
+  <data name="Designer_Block_EndOfRow" xml:space="preserve">
+    <value>↩ fin de fila</value>
+  </data>
+  <data name="Designer_Block_EndOfRowTip" xml:space="preserve">
+    <value>Añadir los próximos bloques al final de la fila</value>
+  </data>
+  <data name="Designer_Block_IncCount" xml:space="preserve">
+    <value>{0} en 1</value>
+  </data>
+  <data name="Designer_Block_DecCount" xml:space="preserve">
+    <value>{0} juntos</value>
+  </data>
+  <data name="Designer_Block_RepeatLabel" xml:space="preserve">
+    <value>↻ Repetir</value>
+  </data>
+  <data name="Designer_Block_RepeatTip" xml:space="preserve">
+    <value>Selecciona para añadir bloques dentro de la repetición</value>
+  </data>
+  <data name="Designer_Block_SelectTip" xml:space="preserve">
+    <value>Seleccionar: los próximos bloques se añaden justo después</value>
+  </data>
+  <data name="Designer_Block_UntilEnd" xml:space="preserve">
+    <value>hasta el final</value>
+  </data>
+  <data name="Designer_Block_TextPlaceholder" xml:space="preserve">
+    <value>Ej. cambiar de color</value>
+  </data>
+  <data name="Designer_Block_Edit" xml:space="preserve">
+    <value>＋ puntos</value>
+  </data>
+  <data name="Designer_Block_Restart" xml:space="preserve">
+    <value>Rehacer esta fila con bloques</value>
+  </data>
 </root>

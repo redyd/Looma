@@ -11,6 +11,8 @@ public interface ISettingsService
     Task<ResultT<string?>> GetSelectedLanguageAsync();
     Task<Result> SetSelectedLanguageAsync(string culture);
     Task<ResultT<string?>> GetVersionAsync();
+    Task<ResultT<bool>> GetDesignerTextModeAsync();
+    Task<Result> SetDesignerTextModeAsync(bool textMode);
     Task<Result> SetVersionAsync(string version);
     Task<ResultT<string?>> GetReleaseNotesAsync(string version);
     Task<Result> SetReleaseNotesAsync(string version, string releaseNotes);

@@ -193,6 +193,16 @@ internal sealed class FakeSettingsService : ISettingsService
         return Task.FromResult(Result.Ok());
     }
 
+    public bool DesignerTextMode { get; set; }
+
+    public Task<ResultT<bool>> GetDesignerTextModeAsync() => Task.FromResult(ResultT<bool>.Ok(DesignerTextMode));
+
+    public Task<Result> SetDesignerTextModeAsync(bool textMode)
+    {
+        DesignerTextMode = textMode;
+        return Task.FromResult(Result.Ok());
+    }
+
     public Task<ResultT<string?>> GetVersionAsync() =>
         Task.FromResult(ResultT<string?>.Ok(null));
 

@@ -2011,4 +2011,58 @@
   <data name="Designer_Notifications_UnableToSave" xml:space="preserve">
     <value>Unable to save the pattern.</value>
   </data>
+  <data name="Patterns_CreateDesign" xml:space="preserve">
+    <value>Create my pattern</value>
+  </data>
+  <data name="PatternsForm_CreateDesignTitle" xml:space="preserve">
+    <value>Create my pattern</value>
+  </data>
+  <data name="Designer_TextMode" xml:space="preserve">
+    <value>Text mode</value>
+  </data>
+  <data name="Designer_Block_Increase" xml:space="preserve">
+    <value>⋎ increase</value>
+  </data>
+  <data name="Designer_Block_Decrease" xml:space="preserve">
+    <value>⋏ decrease</value>
+  </data>
+  <data name="Designer_Block_Repeat" xml:space="preserve">
+    <value>↻ repeat</value>
+  </data>
+  <data name="Designer_Block_Text" xml:space="preserve">
+    <value>✎ text</value>
+  </data>
+  <data name="Designer_Block_EndOfRow" xml:space="preserve">
+    <value>↩ end of row</value>
+  </data>
+  <data name="Designer_Block_EndOfRowTip" xml:space="preserve">
+    <value>Add the next blocks at the end of the row</value>
+  </data>
+  <data name="Designer_Block_IncCount" xml:space="preserve">
+    <value>{0} in 1</value>
+  </data>
+  <data name="Designer_Block_DecCount" xml:space="preserve">
+    <value>{0} tog.</value>
+  </data>
+  <data name="Designer_Block_RepeatLabel" xml:space="preserve">
+    <value>↻ Repeat</value>
+  </data>
+  <data name="Designer_Block_RepeatTip" xml:space="preserve">
+    <value>Select to add blocks inside the repeat</value>
+  </data>
+  <data name="Designer_Block_SelectTip" xml:space="preserve">
+    <value>Select: the next blocks are added right after</value>
+  </data>
+  <data name="Designer_Block_UntilEnd" xml:space="preserve">
+    <value>to the end</value>
+  </data>
+  <data name="Designer_Block_TextPlaceholder" xml:space="preserve">
+    <value>E.g. change colour</value>
+  </data>
+  <data name="Designer_Block_Edit" xml:space="preserve">
+    <value>＋ stitches</value>
+  </data>
+  <data name="Designer_Block_Restart" xml:space="preserve">
+    <value>Restart this row with blocks</value>
+  </data>
 </root>

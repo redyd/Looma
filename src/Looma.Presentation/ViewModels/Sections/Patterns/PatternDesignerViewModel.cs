@@ -22,12 +22,14 @@ public partial class PatternDesignerViewModel(
     INavigationService nav,
     IPatternService patternService,
     IWoolService woolService,
+    ISettingsService settingsService,
     INotificationService notifications) : PageViewModelBase
 {
     private int _patternId;
     private PatternDesign _original = new();
     private IReadOnlyList<Wool> _wools = [];
     private bool _loading;
+    private bool _textModeLoaded;
 
     public PatternType Technique { get; private set; }
 
@@ -49,6 +51,11 @@ public partial class PatternDesignerViewModel(
     [ObservableProperty] public partial int GaugeRows { get; set; }
     [ObservableProperty] public partial bool IsDirty { get; set; }
     [ObservableProperty] public partial bool IsHelpVisible { get; set; }
+
+    /// <summary>Mode avancé : un champ texte par rang au lieu des blocs (préférence mémorisée).</summary>
+    [ObservableProperty] public partial bool IsTextMode { get; set; }
+
+    [ObservableProperty] public partial DesignRowViewModel? ActiveRow { get; set; }
     [ObservableProperty] public partial IReadOnlyList<string> WoolSuggestions { get; set; } = [];
 
     public Gauge? Gauge => GaugeStitches > 0 && GaugeRows > 0 ? new Gauge(GaugeStitches, GaugeRows) : null;
@@ -88,6 +95,10 @@ public partial class PatternDesignerViewModel(
 
     public override async void OnNavigatedTo()
     {
+        var textMode = await settingsService.GetDesignerTextModeAsync();
+        _textModeLoaded = true;
+        if (textMode.Succeeded) IsTextMode = textMode.Value;
+
         var wools = await woolService.GetAllAsync();
         if (wools.Failed || wools.Value is null) return; // les suggestions sont facultatives
         _wools = wools.Value;
@@ -99,6 +110,18 @@ public partial class PatternDesignerViewModel(
     internal void MarkDirty()
     {
         if (!_loading) IsDirty = true;
+    }
+
+    partial void OnIsTextModeChanged(bool value)
+    {
+        foreach (var row in Parts.SelectMany(p => p.Rows)) row.RaiseModeChanged();
+        if (_textModeLoaded) _ = settingsService.SetDesignerTextModeAsync(value);
+    }
+
+    partial void OnActiveRowChanged(DesignRowViewModel? oldValue, DesignRowViewModel? newValue)
+    {
+        oldValue?.RaiseModeChanged();
+        newValue?.RaiseModeChanged();
     }
 
     partial void OnDescriptionChanged(string? value) => MarkDirty();
