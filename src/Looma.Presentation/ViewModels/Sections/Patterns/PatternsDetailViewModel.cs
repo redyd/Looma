@@ -14,10 +14,12 @@ using Looma.Domain.Refresh;
 using Looma.Domain.Request;
 using Looma.Presentation.Navigation;
 using Looma.Presentation.Notifications;
+using Looma.Presentation.Services;
 using Looma.Presentation.UserControls;
 using Looma.Presentation.ViewModels.Base;
 using Looma.Presentation.ViewModels.Sections.Projects;
 using Looma.Presentation.ViewModels.Shared;
+using Looma.Presentation.ViewModels.Shared.Designer;
 using Looma.Presentation.ViewModels.Shared.Patterns;
 
 namespace Looma.Presentation.ViewModels.Sections.Patterns;
@@ -28,7 +30,8 @@ public partial class PatternsDetailViewModel(
     IProjectService projectService,
     IDocumentService documentService,
     INotificationService notifications,
-    IDataRefreshService refreshService) : PageViewModelBase
+    IDataRefreshService refreshService,
+    IPatternPdfExporter pdfExporter) : PageViewModelBase
 {
     private int _patternId;
     private Pattern? _pattern;
@@ -66,6 +69,8 @@ public partial class PatternsDetailViewModel(
     public bool HasUrl => !string.IsNullOrWhiteSpace(Url);
     public bool CanDesign => Type is PatternType.Crochet or PatternType.Tricot;
     public string DesignButtonText => Translation[_pattern?.Design is null ? "PatternsDetail_CreateDesign" : "PatternsDetail_EditDesign"];
+    public bool IsDesigned => _pattern?.Design is not null;
+    public bool CanFollow => _pattern is { } p && PatternFollowLauncher.CanFollow(p);
     public bool HasDocuments => Documents.Count > 0;
     public bool HasProjects => Projects.Count > 0;
     public string NoteDisplay => string.IsNullOrWhiteSpace(Note) ? Translation["Common_NoNote"] : Note!;
@@ -84,7 +89,24 @@ public partial class PatternsDetailViewModel(
         new() { Label = Translation["Common_Begin"], Value = BeginDate.FormatWithDefault(Translation["Common_NoneFeminine"]) },
         new() { Label = Translation["Common_End"], Value = EndDate.FormatWithDefault(Translation["Common_NoneFeminine"]) },
         new() { Label = Translation["Navigation_Documents"], Value = Documents.Count.ToString("N0") },
+        .. DesignInfos(),
     ];
+
+    // matériel du patron conçu dans Looma
+    private IEnumerable<InfoItem> DesignInfos()
+    {
+        if (_pattern?.Design is not { } d) yield break;
+        var none = Translation["Common_None"];
+        yield return new InfoItem { Label = Translation["Designer_Sheet_Yarn"], Value = d.Yarn ?? none };
+        yield return new InfoItem { Label = Translation[Type == PatternType.Tricot ? "Designer_Sheet_Needles" : "Designer_Sheet_Hook"], Value = d.Tool ?? none };
+        yield return new InfoItem
+        {
+            Label = Translation["Designer_Sheet_GaugeLabel"],
+            Value = d.Gauge is { } g
+                ? Translation.Format(Type == PatternType.Crochet ? "Designer_Sheet_GaugeCrochet" : "Designer_Sheet_Gauge", g.Stitches, g.Rows)
+                : none
+        };
+    }
 
     public void Load(Pattern pattern)
     {
@@ -141,10 +163,26 @@ public partial class PatternsDetailViewModel(
         OnPropertyChanged(nameof(HasUrl));
         OnPropertyChanged(nameof(CanDesign));
         OnPropertyChanged(nameof(DesignButtonText));
+        OnPropertyChanged(nameof(IsDesigned));
+        OnPropertyChanged(nameof(CanFollow));
         OnPropertyChanged(nameof(HasDocuments));
         OnPropertyChanged(nameof(HasProjects));
         OnPropertyChanged(nameof(NoteDisplay));
         OnPropertyChanged(nameof(DetailInfos));
+    }
+
+    [RelayCommand]
+    private Task FollowAsync() =>
+        _pattern is { } p ? PatternFollowLauncher.FollowAsync(p, nav, projectService, notifications) : Task.CompletedTask;
+
+    [RelayCommand]
+    private async Task ExportPdfAsync()
+    {
+        if (_pattern is not { Design: { } design } p) return;
+        var paths = p.Documents.Where(d => d.StoragePath is not null).ToDictionary(d => d.Id, d => d.StoragePath!);
+        var result = await pdfExporter.ExportAsync(PatternSheetBuilder.Build(p.Name, p.Type, design, paths));
+        if (result.Failed) notifications.Error(result.Error ?? Translation.Format("Designer_Notifications_PdfFailed", "—"));
+        else if (result.Value is { } path) notifications.Success(Translation.Format("Designer_Notifications_PdfExported", path));
     }
 
     private async Task OpenDocumentAsync(Guid id)

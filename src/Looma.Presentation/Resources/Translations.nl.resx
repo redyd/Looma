@@ -2141,4 +2141,10 @@
   <data name="ProjectsDetail_FollowPattern" xml:space="preserve">
     <value>Patroon volgen</value>
   </data>
+  <data name="Patterns_DesignedBadge" xml:space="preserve">
+    <value>Ontworpen in Looma</value>
+  </data>
+  <data name="Follow_Notifications_CreateProject" xml:space="preserve">
+    <value>Maak een project voor dit patroon: je voortgang wordt daar bewaard.</value>
+  </data>
 </root>

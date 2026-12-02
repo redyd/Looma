@@ -22,10 +22,11 @@ public sealed class PatternDesignerViewModelTests
     private readonly FakeDocumentService _documents = new();
     private readonly FakeDocumentFilePicker _photoPicker = new();
     private readonly FakePatternPdfExporter _pdf = new();
+    private readonly FakeProjectService _projects = new();
 
     private PatternDesignerViewModel Create(Pattern pattern)
     {
-        var vm = new PatternDesignerViewModel(_nav, _patterns, _wools, _settings, _notifications, _documents, _photoPicker, _pdf);
+        var vm = new PatternDesignerViewModel(_nav, _patterns, _wools, _settings, _notifications, _documents, _photoPicker, _pdf, _projects);
         vm.Load(pattern);
         return vm;
     }
@@ -280,10 +281,10 @@ public sealed class PatternDesignerViewModelTests
     public void Detail_page_opens_the_designer_for_crochet_and_knitting_only()
     {
         _nav.ViewModelFactory = t => t == typeof(PatternDesignerViewModel)
-            ? new PatternDesignerViewModel(_nav, _patterns, _wools, _settings, _notifications, _documents, _photoPicker, _pdf)
+            ? new PatternDesignerViewModel(_nav, _patterns, _wools, _settings, _notifications, _documents, _photoPicker, _pdf, _projects)
             : null!;
         var detail = new PatternsDetailViewModel(_nav, _patterns, new FakeProjectService(), new FakeDocumentService(),
-            _notifications, new FakeRefreshService());
+            _notifications, new FakeRefreshService(), new FakePatternPdfExporter());
 
         detail.Load(WithDesign(null));
         detail.CanDesign.Should().BeTrue();

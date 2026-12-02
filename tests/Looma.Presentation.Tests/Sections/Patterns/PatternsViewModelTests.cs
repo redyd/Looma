@@ -26,7 +26,7 @@ public sealed class PatternsViewModelTests
                 TestData.Pattern(id: 2, name: "Socks", type: PatternType.Tricot)
             ])
         };
-        var vm = new PatternsListViewModel(nav, patternService, new FakeNotificationService(), new FakeRefreshService());
+        var vm = new PatternsListViewModel(nav, patternService, new FakeProjectService(), new FakeNotificationService(), new FakeRefreshService());
 
         vm.OnNavigatedTo();
 
@@ -46,7 +46,7 @@ public sealed class PatternsViewModelTests
         var notifications = new FakeNotificationService();
         var vm = new PatternsListViewModel(
             new FakeNavigationService(),
-            new FakePatternService { GetAllResult = ResultT<IReadOnlyList<Pattern>>.Failure("patterns unavailable") },
+            new FakePatternService { GetAllResult = ResultT<IReadOnlyList<Pattern>>.Failure("patterns unavailable") }, new FakeProjectService(),
             notifications,
             new FakeRefreshService());
 
@@ -148,7 +148,7 @@ public sealed class PatternsViewModelTests
             projectService,
             documentService,
             new FakeNotificationService(),
-            new FakeRefreshService());
+            new FakeRefreshService(), new FakePatternPdfExporter());
 
         vm.Load(TestData.Pattern(documents: [doc], projects: [linkedProject], note: null, url: null));
 
@@ -176,7 +176,7 @@ public sealed class PatternsViewModelTests
             new FakeProjectService(),
             new FakeDocumentService(),
             new FakeNotificationService(),
-            new FakeRefreshService());
+            new FakeRefreshService(), new FakePatternPdfExporter());
         vm.Load(TestData.Pattern(id: 2, name: "Existing"));
 
         vm.OnNavigatedTo();
@@ -199,7 +199,7 @@ public sealed class PatternsViewModelTests
             new FakeProjectService(),
             new FakeDocumentService(),
             notifications,
-            new FakeRefreshService());
+            new FakeRefreshService(), new FakePatternPdfExporter());
         vm.Load(TestData.Pattern(id: 3, name: "Pull", note: "Ancienne note"));
         vm.Note = "Nouvelle note";
 
@@ -221,7 +221,7 @@ public sealed class PatternsViewModelTests
         var nav = new FakeNavigationService();
         var notifications = new FakeNotificationService();
         var patternService = new FakePatternService();
-        var vm = new PatternsDetailViewModel(nav, patternService, new FakeProjectService(), new FakeDocumentService(), notifications, new FakeRefreshService());
+        var vm = new PatternsDetailViewModel(nav, patternService, new FakeProjectService(), new FakeDocumentService(), notifications, new FakeRefreshService(), new FakePatternPdfExporter());
         vm.Load(TestData.Pattern(id: 6));
 
         await vm.ConfirmDeleteCommand.ExecuteAsync();

@@ -89,7 +89,8 @@ public partial class ProjectsFormViewModel(
     [ObservableProperty]
     public partial ObservableCollection<ProjectSelectableWoolViewModel> SelectedWools { get; set; } = [];
 
-    public void InitCreate()
+    /// <param name="pattern">Patron déjà choisi (ex. « Suivre le patron » sans projet en cours).</param>
+    public void InitCreate(Pattern? pattern = null)
     {
         _isEdit = false;
         _editingId = 0;
@@ -107,6 +108,11 @@ public partial class ProjectsFormViewModel(
         ErrorMessage = null;
         _selectedWoolIds.Clear();
         InitImagesCreate();
+        if (pattern is not null)
+        {
+            SelectedPattern = pattern;
+            Name = pattern.Name;
+        }
         _ = LoadChoicesAsync();
     }
 

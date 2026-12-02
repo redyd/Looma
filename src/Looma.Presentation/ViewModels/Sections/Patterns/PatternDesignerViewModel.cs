@@ -27,7 +27,8 @@ public partial class PatternDesignerViewModel(
     INotificationService notifications,
     IDocumentService documentService,
     IDocumentFilePicker photoPicker,
-    IPatternPdfExporter pdfExporter) : PageViewModelBase
+    IPatternPdfExporter pdfExporter,
+    IProjectService projectService) : PageViewModelBase
 {
     private readonly Dictionary<Guid, string> _imagePaths = [];
     private int _patternId;
@@ -202,6 +203,26 @@ public partial class PatternDesignerViewModel(
 
     [RelayCommand]
     private Task AddPhotosAsync() => AddPhotosToAsync(Photos);
+
+    /// <summary>Enregistre d'abord, puis suit le patron dans son projet en cours (ou propose d'en créer un).</summary>
+    [RelayCommand]
+    private async Task FollowAsync()
+    {
+        if (IsDirty && !await SaveCoreAsync()) return;
+        if (IsCreating) return;
+        var pattern = await patternService.GetByIdAsync(_patternId);
+        if (pattern.Failed || pattern.Value is null)
+        {
+            notifications.Error(pattern.Error ?? Translation.Format("Patterns_Errors_PatternNotFound", _patternId));
+            return;
+        }
+        if (!PatternFollowLauncher.CanFollow(pattern.Value))
+        {
+            notifications.Info(Translation["Follow_NoRows"]);
+            return;
+        }
+        await PatternFollowLauncher.FollowAsync(pattern.Value, nav, projectService, notifications);
+    }
 
     [RelayCommand]
     private async Task ExportPdfAsync()

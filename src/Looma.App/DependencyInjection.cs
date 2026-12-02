@@ -130,6 +130,7 @@ public static class DependencyInjection
                 MakeSection<PatternsListViewModel>(nav =>
                     new PatternsListViewModel(nav,
                         sp.GetRequiredService<IPatternService>(),
+                        sp.GetRequiredService<IProjectService>(),
                         sp.GetRequiredService<INotificationService>(),
                         sp.GetRequiredService<IDataRefreshService>())),
                     

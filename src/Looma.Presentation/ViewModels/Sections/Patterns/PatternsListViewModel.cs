@@ -17,6 +17,7 @@ namespace Looma.Presentation.ViewModels.Sections.Patterns;
 public partial class PatternsListViewModel(
     INavigationService nav,
     IPatternService patternService,
+    IProjectService projectService,
     INotificationService notifications,
     IDataRefreshService refreshService) : PaginatePageViewModelBase<Pattern, PatternSummaryViewModel, int>(new PatternSearchSpec())
 {
@@ -62,7 +63,8 @@ public partial class PatternsListViewModel(
             pattern.Documents.Count,
             pattern.Projects.Count,
             !string.IsNullOrWhiteSpace(pattern.Url),
-            new RelayCommand(() => nav.NavigateTo<PatternsDetailViewModel>(vm => vm.Load(pattern))));
+            new RelayCommand(() => nav.NavigateTo<PatternsDetailViewModel>(vm => vm.Load(pattern))),
+            new AsyncRelayCommand(() => PatternFollowLauncher.FollowAsync(pattern, nav, projectService, notifications)));
 
     [RelayCommand]
     private void OpenAddForm() =>

@@ -19,7 +19,7 @@ public sealed class RowBlocksViewModelTests
     private PatternDesignerViewModel Designer(string rowText, PatternType type = PatternType.Crochet, int start = 6)
     {
         var vm = new PatternDesignerViewModel(new FakeNavigationService(), new FakePatternService(), new FakeWoolService(),
-            _settings, new FakeNotificationService(), new FakeDocumentService(), new FakeDocumentFilePicker(), new FakePatternPdfExporter());
+            _settings, new FakeNotificationService(), new FakeDocumentService(), new FakeDocumentFilePicker(), new FakePatternPdfExporter(), new FakeProjectService());
         vm.Load(new Pattern
         {
             Id = 1, Name = "P", Type = type, IsPersonal = true, Url = null, Note = null, BeginDate = null, EndDate = null,
@@ -176,9 +176,9 @@ public sealed class RowBlocksViewModelTests
         var nav = new FakeNavigationService();
         var patterns = new FakePatternService { AddResult = ResultT<Pattern>.Ok(TestData.Pattern(id: 12, name: "Doudou", type: PatternType.Tricot)) };
         nav.ViewModelFactory = t => t == typeof(PatternDesignerViewModel)
-            ? new PatternDesignerViewModel(nav, patterns, new FakeWoolService(), _settings, new FakeNotificationService(), new FakeDocumentService(), new FakeDocumentFilePicker(), new FakePatternPdfExporter())
+            ? new PatternDesignerViewModel(nav, patterns, new FakeWoolService(), _settings, new FakeNotificationService(), new FakeDocumentService(), new FakeDocumentFilePicker(), new FakePatternPdfExporter(), new FakeProjectService())
             : null!;
-        new PatternsListViewModel(nav, patterns, new FakeNotificationService(), new FakeRefreshService())
+        new PatternsListViewModel(nav, patterns, new FakeProjectService(), new FakeNotificationService(), new FakeRefreshService())
             .CreateDesignCommand.Execute(null);
 
         var vm = nav.CurrentPage.Should().BeOfType<PatternDesignerViewModel>().Subject;
@@ -208,7 +208,7 @@ public sealed class RowBlocksViewModelTests
     {
         var nav = new FakeNavigationService();
         var patterns = new FakePatternService();
-        var vm = new PatternDesignerViewModel(nav, patterns, new FakeWoolService(), _settings, new FakeNotificationService(), new FakeDocumentService(), new FakeDocumentFilePicker(), new FakePatternPdfExporter());
+        var vm = new PatternDesignerViewModel(nav, patterns, new FakeWoolService(), _settings, new FakeNotificationService(), new FakeDocumentService(), new FakeDocumentFilePicker(), new FakePatternPdfExporter(), new FakeProjectService());
         vm.InitCreate();
 
         await vm.GoBackCommand.ExecuteAsync(null);
