@@ -1825,4 +1825,190 @@
   <data name="Errors_InvalidPatternProgress" xml:space="preserve">
     <value>The row number must be at least 1.</value>
   </data>
+  <data name="Enum_Flat" xml:space="preserve">
+    <value>Flat</value>
+  </data>
+  <data name="Enum_Round" xml:space="preserve">
+    <value>In the round</value>
+  </data>
+  <data name="PatternsDetail_CreateDesign" xml:space="preserve">
+    <value>Design the pattern</value>
+  </data>
+  <data name="PatternsDetail_EditDesign" xml:space="preserve">
+    <value>Edit the design</value>
+  </data>
+  <data name="Designer_Title" xml:space="preserve">
+    <value>Design · {0}</value>
+  </data>
+  <data name="Designer_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Designer_UnsavedChanges" xml:space="preserve">
+    <value>Unsaved changes</value>
+  </data>
+  <data name="Designer_UnsupportedTechnique" xml:space="preserve">
+    <value>Pattern design is only available for knitting and crochet.</value>
+  </data>
+  <data name="Designer_Section_Presentation" xml:space="preserve">
+    <value>Presentation</value>
+  </data>
+  <data name="Designer_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Designer_DescriptionPlaceholder" xml:space="preserve">
+    <value>A few words about the pattern…</value>
+  </data>
+  <data name="Designer_Section_Material" xml:space="preserve">
+    <value>Materials</value>
+  </data>
+  <data name="Designer_Yarn" xml:space="preserve">
+    <value>Yarn</value>
+  </data>
+  <data name="Designer_YarnPlaceholder" xml:space="preserve">
+    <value>Free text or yarn from your stock</value>
+  </data>
+  <data name="Designer_Tool" xml:space="preserve">
+    <value>Hook / needles</value>
+  </data>
+  <data name="Designer_ToolPlaceholder" xml:space="preserve">
+    <value>E.g. 3 mm hook, 4 mm needles</value>
+  </data>
+  <data name="Designer_Gauge" xml:space="preserve">
+    <value>Gauge (10 × 10 cm)</value>
+  </data>
+  <data name="Designer_Gauge_Stitches" xml:space="preserve">
+    <value>stitches</value>
+  </data>
+  <data name="Designer_Gauge_StitchesCrochet" xml:space="preserve">
+    <value>single crochets</value>
+  </data>
+  <data name="Designer_Gauge_Rows" xml:space="preserve">
+    <value>rows</value>
+  </data>
+  <data name="Designer_GaugeHint" xml:space="preserve">
+    <value>Leave at 0 without gauge: sizes are then given in stitches and rows.</value>
+  </data>
+  <data name="Designer_Section_Parts" xml:space="preserve">
+    <value>Parts</value>
+  </data>
+  <data name="Designer_AddPart" xml:space="preserve">
+    <value>+ Add a part</value>
+  </data>
+  <data name="Designer_Help_Toggle" xml:space="preserve">
+    <value>Keywords</value>
+  </data>
+  <data name="Designer_Help_Title" xml:space="preserve">
+    <value>Writing a row</value>
+  </data>
+  <data name="Designer_Help_Syntax" xml:space="preserve">
+    <value>6 ms  ·  (1 ms, aug ms) x6  ·  (2 end, 2 env) xfin  ·  aug3 db  ·  dim br  ·  "free text"</value>
+  </data>
+  <data name="Designer_Part_DefaultName" xml:space="preserve">
+    <value>Part {0}</value>
+  </data>
+  <data name="Designer_Part_NamePlaceholder" xml:space="preserve">
+    <value>E.g. Head, Ear (×2)</value>
+  </data>
+  <data name="Designer_Part_Remove" xml:space="preserve">
+    <value>Remove part</value>
+  </data>
+  <data name="Designer_Part_AddRow" xml:space="preserve">
+    <value>+ Row</value>
+  </data>
+  <data name="Designer_Part_StartCountRound" xml:space="preserve">
+    <value>starting stitches (0 = magic ring)</value>
+  </data>
+  <data name="Designer_Part_StartCountCastOn" xml:space="preserve">
+    <value>cast-on stitches</value>
+  </data>
+  <data name="Designer_Part_StartCountChain" xml:space="preserve">
+    <value>chain stitches</value>
+  </data>
+  <data name="Designer_Start_MagicRing" xml:space="preserve">
+    <value>Magic ring</value>
+  </data>
+  <data name="Designer_Start_CastOn" xml:space="preserve">
+    <value>Cast on {0} sts</value>
+  </data>
+  <data name="Designer_Start_Chain" xml:space="preserve">
+    <value>Chain {0}</value>
+  </data>
+  <data name="Designer_Row_Label" xml:space="preserve">
+    <value>Row {0}</value>
+  </data>
+  <data name="Designer_Row_LabelRange" xml:space="preserve">
+    <value>Rows {0}–{1}</value>
+  </data>
+  <data name="Designer_Row_Status" xml:space="preserve">
+    <value>✓ {0} → {1} stitches</value>
+  </data>
+  <data name="Designer_Row_Fix" xml:space="preserve">
+    <value>✓ Fix: {0}</value>
+  </data>
+  <data name="Designer_Row_Placeholder" xml:space="preserve">
+    <value>E.g. (1 ms, aug ms) x6</value>
+  </data>
+  <data name="Designer_Row_NotePlaceholder" xml:space="preserve">
+    <value>Note shown after this row</value>
+  </data>
+  <data name="Designer_Row_Color" xml:space="preserve">
+    <value>Yarn colour</value>
+  </data>
+  <data name="Designer_Row_Times" xml:space="preserve">
+    <value>Number of times</value>
+  </data>
+  <data name="Designer_Row_MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Designer_Row_MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Designer_Row_Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Designer_Row_InsertBelow" xml:space="preserve">
+    <value>Insert a row below</value>
+  </data>
+  <data name="Designer_Row_Duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Designer_Row_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Designer_Color_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Designer_Color_A" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="Designer_Color_B" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="Designer_Color_C" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="Designer_Color_D" xml:space="preserve">
+    <value>Ecru</value>
+  </data>
+  <data name="Designer_Color_E" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Designer_Color_F" xml:space="preserve">
+    <value>Plum</value>
+  </data>
+  <data name="Designer_Dimensions_Stitches" xml:space="preserve">
+    <value>{0} sts max · {1} rows</value>
+  </data>
+  <data name="Designer_Dimensions_Width" xml:space="preserve">
+    <value>Max width ≈ {0} cm · Height ≈ {1} cm</value>
+  </data>
+  <data name="Designer_Dimensions_Diameter" xml:space="preserve">
+    <value>Max diameter ≈ {0} cm · Height ≈ {1} cm</value>
+  </data>
+  <data name="Designer_Notifications_Saved" xml:space="preserve">
+    <value>Pattern saved.</value>
+  </data>
+  <data name="Designer_Notifications_UnableToSave" xml:space="preserve">
+    <value>Unable to save the pattern.</value>
+  </data>
 </root>

@@ -1760,4 +1760,190 @@
   <data name="Errors_InvalidPatternProgress" xml:space="preserve">
     <value>Die Reihennummer muss mindestens 1 sein.</value>
   </data>
+  <data name="Enum_Flat" xml:space="preserve">
+    <value>Flach</value>
+  </data>
+  <data name="Enum_Round" xml:space="preserve">
+    <value>In Runden</value>
+  </data>
+  <data name="PatternsDetail_CreateDesign" xml:space="preserve">
+    <value>Muster entwerfen</value>
+  </data>
+  <data name="PatternsDetail_EditDesign" xml:space="preserve">
+    <value>Entwurf bearbeiten</value>
+  </data>
+  <data name="Designer_Title" xml:space="preserve">
+    <value>Entwurf · {0}</value>
+  </data>
+  <data name="Designer_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Designer_UnsavedChanges" xml:space="preserve">
+    <value>Nicht gespeicherte Änderungen</value>
+  </data>
+  <data name="Designer_UnsupportedTechnique" xml:space="preserve">
+    <value>Der Musterentwurf ist nur für Stricken und Häkeln verfügbar.</value>
+  </data>
+  <data name="Designer_Section_Presentation" xml:space="preserve">
+    <value>Präsentation</value>
+  </data>
+  <data name="Designer_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Designer_DescriptionPlaceholder" xml:space="preserve">
+    <value>Ein paar Worte zum Muster…</value>
+  </data>
+  <data name="Designer_Section_Material" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="Designer_Yarn" xml:space="preserve">
+    <value>Garn</value>
+  </data>
+  <data name="Designer_YarnPlaceholder" xml:space="preserve">
+    <value>Freitext oder Garn aus dem Vorrat</value>
+  </data>
+  <data name="Designer_Tool" xml:space="preserve">
+    <value>Häkelnadel / Stricknadeln</value>
+  </data>
+  <data name="Designer_ToolPlaceholder" xml:space="preserve">
+    <value>Z. B. Häkelnadel 3 mm, Stricknadeln 4 mm</value>
+  </data>
+  <data name="Designer_Gauge" xml:space="preserve">
+    <value>Maschenprobe (10 × 10 cm)</value>
+  </data>
+  <data name="Designer_Gauge_Stitches" xml:space="preserve">
+    <value>Maschen</value>
+  </data>
+  <data name="Designer_Gauge_StitchesCrochet" xml:space="preserve">
+    <value>feste Maschen</value>
+  </data>
+  <data name="Designer_Gauge_Rows" xml:space="preserve">
+    <value>Reihen</value>
+  </data>
+  <data name="Designer_GaugeHint" xml:space="preserve">
+    <value>Ohne Maschenprobe auf 0 lassen: Maße werden dann in Maschen und Reihen angegeben.</value>
+  </data>
+  <data name="Designer_Section_Parts" xml:space="preserve">
+    <value>Teile</value>
+  </data>
+  <data name="Designer_AddPart" xml:space="preserve">
+    <value>+ Teil hinzufügen</value>
+  </data>
+  <data name="Designer_Help_Toggle" xml:space="preserve">
+    <value>Schlüsselwörter</value>
+  </data>
+  <data name="Designer_Help_Title" xml:space="preserve">
+    <value>Eine Reihe schreiben</value>
+  </data>
+  <data name="Designer_Help_Syntax" xml:space="preserve">
+    <value>6 ms  ·  (1 ms, aug ms) x6  ·  (2 end, 2 env) xfin  ·  aug3 db  ·  dim br  ·  "Freitext"</value>
+  </data>
+  <data name="Designer_Part_DefaultName" xml:space="preserve">
+    <value>Teil {0}</value>
+  </data>
+  <data name="Designer_Part_NamePlaceholder" xml:space="preserve">
+    <value>Z. B. Kopf, Ohr (×2)</value>
+  </data>
+  <data name="Designer_Part_Remove" xml:space="preserve">
+    <value>Teil entfernen</value>
+  </data>
+  <data name="Designer_Part_AddRow" xml:space="preserve">
+    <value>+ Reihe</value>
+  </data>
+  <data name="Designer_Part_StartCountRound" xml:space="preserve">
+    <value>Anfangsmaschen (0 = Fadenring)</value>
+  </data>
+  <data name="Designer_Part_StartCountCastOn" xml:space="preserve">
+    <value>angeschlagene Maschen</value>
+  </data>
+  <data name="Designer_Part_StartCountChain" xml:space="preserve">
+    <value>Luftmaschen</value>
+  </data>
+  <data name="Designer_Start_MagicRing" xml:space="preserve">
+    <value>Fadenring</value>
+  </data>
+  <data name="Designer_Start_CastOn" xml:space="preserve">
+    <value>{0} M. anschlagen</value>
+  </data>
+  <data name="Designer_Start_Chain" xml:space="preserve">
+    <value>{0} Luftmaschen</value>
+  </data>
+  <data name="Designer_Row_Label" xml:space="preserve">
+    <value>R. {0}</value>
+  </data>
+  <data name="Designer_Row_LabelRange" xml:space="preserve">
+    <value>R. {0}–{1}</value>
+  </data>
+  <data name="Designer_Row_Status" xml:space="preserve">
+    <value>✓ {0} → {1} Maschen</value>
+  </data>
+  <data name="Designer_Row_Fix" xml:space="preserve">
+    <value>✓ Korrigieren: {0}</value>
+  </data>
+  <data name="Designer_Row_Placeholder" xml:space="preserve">
+    <value>Z. B. (1 ms, aug ms) x6</value>
+  </data>
+  <data name="Designer_Row_NotePlaceholder" xml:space="preserve">
+    <value>Notiz nach dieser Reihe</value>
+  </data>
+  <data name="Designer_Row_Color" xml:space="preserve">
+    <value>Garnfarbe</value>
+  </data>
+  <data name="Designer_Row_Times" xml:space="preserve">
+    <value>Anzahl</value>
+  </data>
+  <data name="Designer_Row_MoveUp" xml:space="preserve">
+    <value>Nach oben</value>
+  </data>
+  <data name="Designer_Row_MoveDown" xml:space="preserve">
+    <value>Nach unten</value>
+  </data>
+  <data name="Designer_Row_Note" xml:space="preserve">
+    <value>Notiz</value>
+  </data>
+  <data name="Designer_Row_InsertBelow" xml:space="preserve">
+    <value>Reihe darunter einfügen</value>
+  </data>
+  <data name="Designer_Row_Duplicate" xml:space="preserve">
+    <value>Duplizieren</value>
+  </data>
+  <data name="Designer_Row_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Designer_Color_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="Designer_Color_A" xml:space="preserve">
+    <value>Rosa</value>
+  </data>
+  <data name="Designer_Color_B" xml:space="preserve">
+    <value>Gelb</value>
+  </data>
+  <data name="Designer_Color_C" xml:space="preserve">
+    <value>Grün</value>
+  </data>
+  <data name="Designer_Color_D" xml:space="preserve">
+    <value>Ecru</value>
+  </data>
+  <data name="Designer_Color_E" xml:space="preserve">
+    <value>Blau</value>
+  </data>
+  <data name="Designer_Color_F" xml:space="preserve">
+    <value>Pflaume</value>
+  </data>
+  <data name="Designer_Dimensions_Stitches" xml:space="preserve">
+    <value>{0} M. max · {1} Reihen</value>
+  </data>
+  <data name="Designer_Dimensions_Width" xml:space="preserve">
+    <value>Max. Breite ≈ {0} cm · Höhe ≈ {1} cm</value>
+  </data>
+  <data name="Designer_Dimensions_Diameter" xml:space="preserve">
+    <value>Max. Durchmesser ≈ {0} cm · Höhe ≈ {1} cm</value>
+  </data>
+  <data name="Designer_Notifications_Saved" xml:space="preserve">
+    <value>Muster gespeichert.</value>
+  </data>
+  <data name="Designer_Notifications_UnableToSave" xml:space="preserve">
+    <value>Das Muster kann nicht gespeichert werden.</value>
+  </data>
 </root>

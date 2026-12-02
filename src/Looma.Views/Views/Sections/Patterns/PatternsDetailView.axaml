@@ -50,6 +50,18 @@
         <ScrollViewer>
             <StackPanel Margin="32" Spacing="16">
 
+                <Button
+                    Classes="form-submit"
+                    HorizontalAlignment="Left"
+                    Command="{Binding OpenDesignerCommand}"
+                    IsVisible="{Binding CanDesign}"
+                >
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <LucideIcon Kind="Pencil" Size="16" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding DesignButtonText}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+
                 <controls:DetailInformations
                     InfoTitle="Informations"
                     InfoIconKind="BadgeInfo"

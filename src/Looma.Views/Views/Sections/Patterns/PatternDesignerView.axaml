@@ -1,0 +1,280 @@
+<!--
+    Copyright (c) 2026 SOEUR Timëo. All rights reserved.
+    This file is part of Looma, licensed under the AGPL-3.0.
+    See LICENSE in the project root for full license text.
+-->
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:Looma.Views.Markup"
+             xmlns:vm="using:Looma.Presentation.ViewModels.Sections.Patterns"
+             xmlns:designer="clr-namespace:Looma.Presentation.ViewModels.Shared.Designer;assembly=Looma.Presentation"
+             xmlns:domain="clr-namespace:Looma.Domain.Designer;assembly=Looma.Domain"
+             x:Class="Looma.Views.Views.Sections.Patterns.PatternDesignerView"
+             x:DataType="vm:PatternDesignerViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Button.row-tool">
+            <Setter Property="Padding" Value="6 2" />
+            <Setter Property="MinWidth" Value="28" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel>
+
+        <!-- En-tête : retour (enregistre), titre, état, enregistrer -->
+        <Border DockPanel.Dock="Top"
+                Padding="24 16"
+                BorderBrush="{DynamicResource DetailHeaderBorderBrush}"
+                BorderThickness="0 0 0 1"
+                Background="{DynamicResource DetailHeaderBackgroundBrush}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Button Grid.Column="0" Classes="cancel-btn" Command="{Binding GoBackCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <LucideIcon Kind="ChevronLeft" Size="16" VerticalAlignment="Center"
+                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        <TextBlock Text="{loc:Loc Common_Back}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" FontSize="20" FontWeight="SemiBold"
+                               Foreground="{DynamicResource DetailTitleForegroundBrush}"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Text="{loc:Loc Designer_UnsavedChanges}" FontSize="12" Opacity="0.6"
+                               Foreground="{DynamicResource DetailSubtitleForegroundBrush}"
+                               HorizontalAlignment="Center" IsVisible="{Binding IsDirty}" />
+                </StackPanel>
+
+                <Button Grid.Column="2" Classes="form-submit" Command="{Binding SaveCommand}"
+                        IsEnabled="{Binding IsSupported}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <LucideIcon Kind="Save" Size="16" VerticalAlignment="Center"
+                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        <TextBlock Text="{loc:Loc Designer_Save}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="32" Spacing="16" MaxWidth="980" HorizontalAlignment="Stretch">
+
+                <Border Classes="alert-error" IsVisible="{Binding !IsSupported}">
+                    <TextBlock Text="{loc:Loc Designer_UnsupportedTechnique}" TextWrapping="Wrap" />
+                </Border>
+
+                <StackPanel Spacing="16" IsVisible="{Binding IsSupported}">
+
+                    <!-- Présentation -->
+                    <Border Classes="form-section">
+                        <StackPanel Spacing="12">
+                            <TextBlock Classes="section-title" Text="{loc:Loc Designer_Section_Presentation}" />
+                            <StackPanel Classes="form-field">
+                                <TextBlock Classes="form-label" Text="{loc:Loc Designer_Description}" />
+                                <TextBox Classes="form-input" Text="{Binding Description}"
+                                         AcceptsReturn="True" TextWrapping="Wrap" Height="100" Padding="10"
+                                         VerticalContentAlignment="Top"
+                                         PlaceholderText="{loc:Loc Designer_DescriptionPlaceholder}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Matériel -->
+                    <Border Classes="form-section">
+                        <StackPanel Spacing="12">
+                            <TextBlock Classes="section-title" Text="{loc:Loc Designer_Section_Material}" />
+                            <Grid ColumnDefinitions="*,16,*">
+                                <StackPanel Grid.Column="0" Classes="form-field">
+                                    <TextBlock Classes="form-label" Text="{loc:Loc Designer_Yarn}" />
+                                    <AutoCompleteBox Text="{Binding Yarn, Mode=TwoWay}"
+                                                     ItemsSource="{Binding WoolSuggestions}"
+                                                     FilterMode="ContainsOrdinal"
+                                                     MinimumPrefixLength="0"
+                                                     Watermark="{loc:Loc Designer_YarnPlaceholder}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Classes="form-field">
+                                    <TextBlock Classes="form-label" Text="{loc:Loc Designer_Tool}" />
+                                    <TextBox Classes="form-input" Text="{Binding Tool}"
+                                             PlaceholderText="{loc:Loc Designer_ToolPlaceholder}" />
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel Classes="form-field">
+                                <TextBlock Classes="form-label" Text="{loc:Loc Designer_Gauge}" />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <NumericUpDown Classes="form-numeric" Width="130" Minimum="0" Maximum="200"
+                                                   FormatString="0" ParsingNumberStyle="Integer"
+                                                   Value="{Binding GaugeStitches}" />
+                                    <TextBlock Text="{Binding GaugeStitchesLabel}" VerticalAlignment="Center" />
+                                    <TextBlock Text="×" VerticalAlignment="Center" />
+                                    <NumericUpDown Classes="form-numeric" Width="130" Minimum="0" Maximum="200"
+                                                   FormatString="0" ParsingNumberStyle="Integer"
+                                                   Value="{Binding GaugeRows}" />
+                                    <TextBlock Text="{loc:Loc Designer_Gauge_Rows}" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <TextBlock Classes="form-hint" Text="{loc:Loc Designer_GaugeHint}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Parties -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Classes="section-title" Text="{loc:Loc Designer_Section_Parts}" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Classes="cancel-btn" Command="{Binding ToggleHelpCommand}"
+                                Content="{loc:Loc Designer_Help_Toggle}" />
+                    </Grid>
+
+                    <Border Classes="form-section" IsVisible="{Binding IsHelpVisible}">
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="section-title" Text="{loc:Loc Designer_Help_Title}" />
+                            <TextBlock Text="{loc:Loc Designer_Help_Syntax}" TextWrapping="Wrap" FontFamily="monospace" />
+                            <ItemsControl ItemsSource="{Binding HelpStitches}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="domain:StitchDef">
+                                        <StackPanel Orientation="Horizontal" Spacing="6" Width="300" Margin="0 2">
+                                            <TextBlock Text="{Binding Abbr}" FontWeight="SemiBold" FontFamily="monospace" MinWidth="56" />
+                                            <TextBlock Text="{Binding Name}" Classes="form-hint" TextWrapping="Wrap" Width="230" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <ItemsControl ItemsSource="{Binding Parts}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="16" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="designer:DesignPartViewModel">
+                                <Border Classes="form-section">
+                                    <StackPanel Spacing="12">
+
+                                        <Grid ColumnDefinitions="*,12,Auto">
+                                            <TextBox Classes="form-input" Text="{Binding Name}"
+                                                     FontWeight="SemiBold"
+                                                     PlaceholderText="{loc:Loc Designer_Part_NamePlaceholder}" />
+                                            <Button Grid.Column="2" Classes="danger-btn" Command="{Binding RemoveCommand}"
+                                                    Content="{loc:Loc Designer_Part_Remove}" />
+                                        </Grid>
+
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
+                                            <ComboBox ItemsSource="{Binding Constructions}" SelectedItem="{Binding Construction}" MinWidth="140">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding Converter={StaticResource EnumDisplayName}}" />
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                            <NumericUpDown Classes="form-numeric" Width="130" Minimum="0" Maximum="5000"
+                                                           FormatString="0" ParsingNumberStyle="Integer"
+                                                           Value="{Binding StartCount}" />
+                                            <TextBlock Text="{Binding StartCountLabel}" VerticalAlignment="Center" Classes="form-hint" />
+                                        </StackPanel>
+
+                                        <TextBlock Text="{Binding StartLine}" FontStyle="Italic" />
+
+                                        <ItemsControl ItemsSource="{Binding Rows}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Spacing="10" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="designer:DesignRowViewModel">
+                                                    <StackPanel Spacing="4">
+                                                        <Grid ColumnDefinitions="84,Auto,*,Auto,Auto" ColumnSpacing="8">
+                                                            <TextBlock Grid.Column="0" Text="{Binding Label}" FontWeight="SemiBold"
+                                                                       VerticalAlignment="Center" />
+                                                            <ComboBox Grid.Column="1" ItemsSource="{Binding ColorOptions}"
+                                                                      SelectedItem="{Binding ColorOption}" Width="120"
+                                                                      ToolTip.Tip="{loc:Loc Designer_Row_Color}">
+                                                                <ComboBox.ItemTemplate>
+                                                                    <DataTemplate x:DataType="designer:YarnColorOption">
+                                                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                                                            <Ellipse Width="12" Height="12" VerticalAlignment="Center">
+                                                                                <Ellipse.Fill>
+                                                                                    <SolidColorBrush Color="{Binding Hex, Converter={StaticResource HexToColor}}" />
+                                                                                </Ellipse.Fill>
+                                                                            </Ellipse>
+                                                                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                                                        </StackPanel>
+                                                                    </DataTemplate>
+                                                                </ComboBox.ItemTemplate>
+                                                            </ComboBox>
+                                                            <TextBox Grid.Column="2" Classes="form-input" Text="{Binding Text}"
+                                                                     FontFamily="monospace"
+                                                                     PlaceholderText="{loc:Loc Designer_Row_Placeholder}" />
+                                                            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4">
+                                                                <TextBlock Text="×" VerticalAlignment="Center" />
+                                                                <NumericUpDown Classes="form-numeric" Width="100" Minimum="1" Maximum="200"
+                                                                               FormatString="0" ParsingNumberStyle="Integer"
+                                                                               Value="{Binding Times}"
+                                                                               ToolTip.Tip="{loc:Loc Designer_Row_Times}" />
+                                                            </StackPanel>
+                                                            <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="2">
+                                                                <Button Classes="row-tool" Content="↑" Command="{Binding MoveUpCommand}"
+                                                                        ToolTip.Tip="{loc:Loc Designer_Row_MoveUp}" />
+                                                                <Button Classes="row-tool" Content="↓" Command="{Binding MoveDownCommand}"
+                                                                        ToolTip.Tip="{loc:Loc Designer_Row_MoveDown}" />
+                                                                <Button Classes="row-tool" Content="✎" Command="{Binding ToggleNoteCommand}"
+                                                                        ToolTip.Tip="{loc:Loc Designer_Row_Note}" />
+                                                                <Button Classes="row-tool" Content="＋" Command="{Binding InsertBelowCommand}"
+                                                                        ToolTip.Tip="{loc:Loc Designer_Row_InsertBelow}" />
+                                                                <Button Classes="row-tool" Content="⧉" Command="{Binding DuplicateCommand}"
+                                                                        ToolTip.Tip="{loc:Loc Designer_Row_Duplicate}" />
+                                                                <Button Classes="row-tool" Content="✕" Command="{Binding DeleteCommand}"
+                                                                        ToolTip.Tip="{loc:Loc Designer_Row_Delete}" />
+                                                            </StackPanel>
+                                                        </Grid>
+
+                                                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="92 0 0 0">
+                                                            <TextBlock Text="{Binding StatusText}" FontSize="12"
+                                                                       Foreground="{DynamicResource SuccessBrush}"
+                                                                       IsVisible="{Binding !HasError}" />
+                                                            <TextBlock Text="{Binding ErrorText}" FontSize="12" TextWrapping="Wrap"
+                                                                       Foreground="{DynamicResource ErrorBrush}"
+                                                                       IsVisible="{Binding HasError}" />
+                                                            <Button Classes="cancel-btn" Padding="8 2" FontSize="12"
+                                                                    Command="{Binding ApplyFixCommand}"
+                                                                    IsVisible="{Binding HasFix}"
+                                                                    Content="{Binding FixLabel}" />
+                                                        </StackPanel>
+
+                                                        <TextBox Classes="form-input" Margin="92 0 0 0"
+                                                                 Text="{Binding Note}" AcceptsReturn="True" TextWrapping="Wrap"
+                                                                 IsVisible="{Binding IsNoteVisible}"
+                                                                 PlaceholderText="{loc:Loc Designer_Row_NotePlaceholder}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+
+                                        <Grid ColumnDefinitions="Auto,*">
+                                            <Button Classes="cancel-btn" Command="{Binding AddRowCommand}"
+                                                    Content="{loc:Loc Designer_Part_AddRow}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Dimensions}" Classes="form-hint"
+                                                       HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Button Classes="cancel-btn" HorizontalAlignment="Left" Command="{Binding AddPartCommand}"
+                            Content="{loc:Loc Designer_AddPart}" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

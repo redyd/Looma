@@ -31,6 +31,7 @@ public partial class PatternsDetailViewModel(
     IDataRefreshService refreshService) : PageViewModelBase
 {
     private int _patternId;
+    private Pattern? _pattern;
 
     [ObservableProperty]
     public partial string Name { get; set; } = string.Empty;
@@ -63,6 +64,8 @@ public partial class PatternsDetailViewModel(
     public partial ObservableCollection<PatternProjectViewModel> Projects { get; set; } = [];
 
     public bool HasUrl => !string.IsNullOrWhiteSpace(Url);
+    public bool CanDesign => Type is PatternType.Crochet or PatternType.Tricot;
+    public string DesignButtonText => Translation[_pattern?.Design is null ? "PatternsDetail_CreateDesign" : "PatternsDetail_EditDesign"];
     public bool HasDocuments => Documents.Count > 0;
     public bool HasProjects => Projects.Count > 0;
     public string NoteDisplay => string.IsNullOrWhiteSpace(Note) ? Translation["Common_NoNote"] : Note!;
@@ -114,6 +117,7 @@ public partial class PatternsDetailViewModel(
     private void ApplyPattern(Pattern pattern)
     {
         ErrorMessage = null;
+        _pattern = pattern;
         Name = pattern.Name;
         Url = pattern.Url;
         Note = pattern.Note;
@@ -135,6 +139,8 @@ public partial class PatternsDetailViewModel(
         }));
 
         OnPropertyChanged(nameof(HasUrl));
+        OnPropertyChanged(nameof(CanDesign));
+        OnPropertyChanged(nameof(DesignButtonText));
         OnPropertyChanged(nameof(HasDocuments));
         OnPropertyChanged(nameof(HasProjects));
         OnPropertyChanged(nameof(NoteDisplay));
@@ -241,6 +247,13 @@ public partial class PatternsDetailViewModel(
         {
             IsBusy = false;
         }
+    }
+
+    [RelayCommand]
+    private void OpenDesigner()
+    {
+        if (_pattern is { } pattern && CanDesign)
+            nav.NavigateTo<PatternDesignerViewModel>(vm => vm.Load(pattern));
     }
 
     [RelayCommand]
