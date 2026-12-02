@@ -85,6 +85,7 @@ public static class DependencyInjection
         services.AddTransient<PatternsFormViewModel>();
         services.AddTransient<PatternsDetailViewModel>();
         services.AddTransient<PatternDesignerViewModel>();
+        services.AddTransient<PatternFollowViewModel>();
         services.AddTransient<PatternsListViewModel>();
 
         // DOCUMENTS

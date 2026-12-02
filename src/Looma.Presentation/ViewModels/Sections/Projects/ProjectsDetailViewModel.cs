@@ -52,6 +52,10 @@ public partial class ProjectsDetailViewModel(
     public IReadOnlyList<StockAdjustmentMode> WoolAdjustmentModes { get; } = Enum.GetValues<StockAdjustmentMode>().ToList();
     public IReadOnlyList<StockAdjustmentMode> WoolDisplayModes { get; } = Enum.GetValues<StockAdjustmentMode>().ToList();
 
+    /// <summary>Le patron du projet a été conçu dans Looma : on peut le suivre rang par rang.</summary>
+    [ObservableProperty]
+    public partial bool CanFollowPattern { get; set; }
+
     public void Load(Project project)
     {
         ApplyProject(project);
@@ -111,6 +115,8 @@ public partial class ProjectsDetailViewModel(
     {
         _project = project;
         ErrorMessage = null;
+        CanFollowPattern = project.Pattern is { Type: PatternType.Crochet or PatternType.Tricot, Design: { } design }
+                           && design.Parts.Any(p => p.Rows.Count > 0);
 
         RefreshProjectDisplay(project);
         RefreshProjectWools(project);
@@ -279,6 +285,13 @@ public partial class ProjectsDetailViewModel(
     [RelayCommand]
     private void FinishProject() =>
         nav.NavigateTo<ProjectsFinishViewModel>(vm => vm.Load(Display.ProjectId));
+
+    [RelayCommand]
+    private void FollowPattern()
+    {
+        if (_project is { } project && CanFollowPattern)
+            nav.NavigateTo<PatternFollowViewModel>(vm => vm.Load(project));
+    }
 
     [RelayCommand]
     private void OpenPattern()

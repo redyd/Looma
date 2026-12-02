@@ -1,0 +1,147 @@
+<!--
+    Copyright (c) 2026 SOEUR Timëo. All rights reserved.
+    This file is part of Looma, licensed under the AGPL-3.0.
+    See LICENSE in the project root for full license text.
+-->
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:Looma.Views.Markup"
+             xmlns:vm="using:Looma.Presentation.ViewModels.Sections.Patterns"
+             xmlns:domain="clr-namespace:Looma.Domain.Designer;assembly=Looma.Domain"
+             xmlns:chart="clr-namespace:Looma.Views.UserControls.Designer"
+             x:Class="Looma.Views.Views.Sections.Patterns.PatternFollowView"
+             x:DataType="vm:PatternFollowViewModel"
+             Focusable="True">
+
+    <UserControl.Styles>
+        <Style Selector="Border.follow-row">
+            <Setter Property="Padding" Value="8 4" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Opacity" Value="0.45" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Border.follow-row.current">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="Background" Value="{DynamicResource SelectionRowSelectedBackgroundBrush}" />
+            <Setter Property="Padding" Value="10 8" />
+        </Style>
+        <Style Selector="Border.follow-row.current TextBlock.row-text">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.error">
+            <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel>
+        <!-- En-tête : retour, titre -->
+        <Border DockPanel.Dock="Top" Padding="24 16"
+                BorderBrush="{DynamicResource DetailHeaderBorderBrush}" BorderThickness="0 0 0 1"
+                Background="{DynamicResource DetailHeaderBackgroundBrush}">
+            <Grid ColumnDefinitions="Auto,*">
+                <Button Classes="cancel-btn" Command="{Binding GoBackCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <LucideIcon Kind="ChevronLeft" Size="16" VerticalAlignment="Center"
+                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        <TextBlock Text="{loc:Loc Common_Back}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <TextBlock Grid.Column="1" Text="{Binding Title}" FontSize="20" FontWeight="SemiBold"
+                           Foreground="{DynamicResource DetailTitleForegroundBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 0 80 0" />
+            </Grid>
+        </Border>
+
+        <TextBlock DockPanel.Dock="Top" Classes="form-hint" Margin="32" Text="{loc:Loc Follow_NoRows}"
+                   IsVisible="{Binding !HasParts}" />
+
+        <DockPanel Margin="24 16" IsVisible="{Binding HasParts}">
+            <!-- Onglets par partie -->
+            <ListBox DockPanel.Dock="Top" ItemsSource="{Binding Parts}" SelectedItem="{Binding SelectedPart}"
+                     IsVisible="{Binding HasSeveralParts}" Background="Transparent" Margin="0 0 0 12">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="domain:DesignPart">
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="8 2" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Barre : précédent · position + rang courant · suivant -->
+            <Border DockPanel.Dock="Top" Classes="form-section" Padding="12" Margin="0 0 0 12">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Button Classes="cancel-btn" Padding="20 10" FontSize="15" Command="{Binding PreviousCommand}"
+                            Content="{loc:Loc Follow_Previous}" />
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
+                        <TextBlock Text="{Binding PositionText}" Classes="form-hint" HorizontalAlignment="Center" />
+                        <TextBlock Text="{Binding CurrentText}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap"
+                                   TextAlignment="Center" HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource AccentBrush}" Classes.error="{Binding IsCurrentError}" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Classes="form-submit" Padding="20 10" FontSize="15" Command="{Binding NextCommand}"
+                            Content="{loc:Loc Follow_Next}" />
+                </Grid>
+            </Border>
+
+            <TextBlock DockPanel.Dock="Bottom" Classes="form-hint" HorizontalAlignment="Center" Margin="0 12 0 0"
+                       Text="{loc:Loc Follow_KeyboardHint}" />
+
+            <Grid ColumnDefinitions="3*,16,2*">
+                <!-- Diagramme, rang courant mis en évidence -->
+                <Border Classes="form-section" Padding="12">
+                    <chart:PatternChartView Model="{Binding Chart}" Technique="{Binding Technique}" FocusRow="{Binding Current}" />
+                </Border>
+
+                <!-- Liste des rangs -->
+                <Border Grid.Column="2" Classes="form-section" Padding="12">
+                    <ScrollViewer x:Name="RowsScroller" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{Binding StartLine}" FontStyle="Italic" Opacity="0.45" Margin="8 4" />
+                            <ItemsControl x:Name="RowsList" ItemsSource="{Binding Rows}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:FollowRowViewModel">
+                                        <Border Classes="follow-row" Classes.current="{Binding IsCurrent}"
+                                                Background="Transparent" Tapped="OnRowTapped">
+                                            <StackPanel Spacing="2">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <Ellipse Width="9" Height="9" VerticalAlignment="Center" IsVisible="{Binding HasDot}"
+                                                             Fill="{Binding Dot, Converter={StaticResource HexToColor}}" />
+                                                    <TextBlock Classes="row-text" Classes.error="{Binding IsError}" Text="{Binding Text}"
+                                                               TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding Position}" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"
+                                                           IsVisible="{Binding Position, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                                <TextBlock Text="{Binding Note}" FontStyle="Italic" Opacity="0.7" TextWrapping="Wrap"
+                                                           Margin="12 0 0 0" IsVisible="{Binding HasNote}" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <ItemsControl ItemsSource="{Binding Photos}" Margin="0 8 0 0">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <Border Width="110" Height="110" Margin="0 0 8 8" CornerRadius="6" ClipToBounds="True">
+                                            <Image Source="{Binding Converter={StaticResource StringToUri}}" Stretch="UniformToFill" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </DockPanel>
+    </DockPanel>
+</UserControl>

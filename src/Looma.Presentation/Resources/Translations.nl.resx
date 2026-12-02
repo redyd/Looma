@@ -2114,4 +2114,31 @@
   <data name="Designer_Sheet_Yarn" xml:space="preserve">
     <value>Garen</value>
   </data>
+  <data name="Follow_Title" xml:space="preserve">
+    <value>Volgen · {0}</value>
+  </data>
+  <data name="Follow_Position" xml:space="preserve">
+    <value>{0} · rij {1} / {2}</value>
+  </data>
+  <data name="Follow_RepeatPosition" xml:space="preserve">
+    <value>rij {0} ({1}/{2})</value>
+  </data>
+  <data name="Follow_Previous" xml:space="preserve">
+    <value>← Vorige</value>
+  </data>
+  <data name="Follow_Next" xml:space="preserve">
+    <value>Volgende →</value>
+  </data>
+  <data name="Follow_KeyboardHint" xml:space="preserve">
+    <value>Pijltjestoetsen ← → of de spatiebalk wisselen van rij. De voortgang wordt bewaard.</value>
+  </data>
+  <data name="Follow_NoRows" xml:space="preserve">
+    <value>Dit patroon heeft nog geen rijen om te volgen.</value>
+  </data>
+  <data name="Follow_Notifications_UnableToSave" xml:space="preserve">
+    <value>Kan de voortgang niet opslaan.</value>
+  </data>
+  <data name="ProjectsDetail_FollowPattern" xml:space="preserve">
+    <value>Patroon volgen</value>
+  </data>
 </root>

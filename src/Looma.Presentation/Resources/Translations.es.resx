@@ -2114,4 +2114,31 @@
   <data name="Designer_Sheet_Yarn" xml:space="preserve">
     <value>Lana</value>
   </data>
+  <data name="Follow_Title" xml:space="preserve">
+    <value>Seguir · {0}</value>
+  </data>
+  <data name="Follow_Position" xml:space="preserve">
+    <value>{0} · fila {1} / {2}</value>
+  </data>
+  <data name="Follow_RepeatPosition" xml:space="preserve">
+    <value>fila {0} ({1}/{2})</value>
+  </data>
+  <data name="Follow_Previous" xml:space="preserve">
+    <value>← Anterior</value>
+  </data>
+  <data name="Follow_Next" xml:space="preserve">
+    <value>Siguiente →</value>
+  </data>
+  <data name="Follow_KeyboardHint" xml:space="preserve">
+    <value>Flechas ← → o la barra espaciadora para cambiar de fila. Se guarda el progreso.</value>
+  </data>
+  <data name="Follow_NoRows" xml:space="preserve">
+    <value>Este patrón aún no tiene filas que seguir.</value>
+  </data>
+  <data name="Follow_Notifications_UnableToSave" xml:space="preserve">
+    <value>No se pudo guardar el progreso.</value>
+  </data>
+  <data name="ProjectsDetail_FollowPattern" xml:space="preserve">
+    <value>Seguir el patrón</value>
+  </data>
 </root>

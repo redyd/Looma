@@ -2114,4 +2114,31 @@
   <data name="Designer_Sheet_Yarn" xml:space="preserve">
     <value>Yarn</value>
   </data>
+  <data name="Follow_Title" xml:space="preserve">
+    <value>Follow · {0}</value>
+  </data>
+  <data name="Follow_Position" xml:space="preserve">
+    <value>{0} · row {1} / {2}</value>
+  </data>
+  <data name="Follow_RepeatPosition" xml:space="preserve">
+    <value>row {0} ({1}/{2})</value>
+  </data>
+  <data name="Follow_Previous" xml:space="preserve">
+    <value>← Previous</value>
+  </data>
+  <data name="Follow_Next" xml:space="preserve">
+    <value>Next →</value>
+  </data>
+  <data name="Follow_KeyboardHint" xml:space="preserve">
+    <value>Arrow keys ← → or the space bar change the row. Your progress is kept.</value>
+  </data>
+  <data name="Follow_NoRows" xml:space="preserve">
+    <value>This pattern has no rows to follow yet.</value>
+  </data>
+  <data name="Follow_Notifications_UnableToSave" xml:space="preserve">
+    <value>Unable to save your progress.</value>
+  </data>
+  <data name="ProjectsDetail_FollowPattern" xml:space="preserve">
+    <value>Follow the pattern</value>
+  </data>
 </root>

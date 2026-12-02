@@ -2114,4 +2114,31 @@
   <data name="Designer_Sheet_Yarn" xml:space="preserve">
     <value>Garn</value>
   </data>
+  <data name="Follow_Title" xml:space="preserve">
+    <value>Folgen · {0}</value>
+  </data>
+  <data name="Follow_Position" xml:space="preserve">
+    <value>{0} · Reihe {1} / {2}</value>
+  </data>
+  <data name="Follow_RepeatPosition" xml:space="preserve">
+    <value>Reihe {0} ({1}/{2})</value>
+  </data>
+  <data name="Follow_Previous" xml:space="preserve">
+    <value>← Zurück</value>
+  </data>
+  <data name="Follow_Next" xml:space="preserve">
+    <value>Weiter →</value>
+  </data>
+  <data name="Follow_KeyboardHint" xml:space="preserve">
+    <value>Pfeiltasten ← → oder Leertaste wechseln die Reihe. Der Fortschritt wird gespeichert.</value>
+  </data>
+  <data name="Follow_NoRows" xml:space="preserve">
+    <value>Diese Anleitung hat noch keine Reihen zum Folgen.</value>
+  </data>
+  <data name="Follow_Notifications_UnableToSave" xml:space="preserve">
+    <value>Fortschritt konnte nicht gespeichert werden.</value>
+  </data>
+  <data name="ProjectsDetail_FollowPattern" xml:space="preserve">
+    <value>Anleitung folgen</value>
+  </data>
 </root>

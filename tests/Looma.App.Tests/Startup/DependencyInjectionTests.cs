@@ -13,7 +13,7 @@ namespace Looma.App.Tests.Startup;
 public sealed class DependencyInjectionTests
 {
     [Fact]
-    public void Pattern_designer_resolves_with_all_its_services()
+    public void Pattern_designer_and_follow_screens_resolve_with_all_their_services()
     {
         var services = new ServiceCollection();
         services.AddPresentation();
@@ -24,5 +24,6 @@ public sealed class DependencyInjectionTests
         using var provider = services.BuildServiceProvider();
 
         provider.GetRequiredService<PatternDesignerViewModel>().Should().NotBeNull();
+        provider.GetRequiredService<PatternFollowViewModel>().Should().NotBeNull();
     }
 }
