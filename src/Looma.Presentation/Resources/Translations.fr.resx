@@ -1827,7 +1827,7 @@
     <value>Parties</value>
   </data>
   <data name="Designer_AddPart" xml:space="preserve">
-    <value>+ Ajouter une partie</value>
+    <value>Ajouter une partie</value>
   </data>
   <data name="Designer_Help_Toggle" xml:space="preserve">
     <value>Mots-clés</value>
@@ -1848,7 +1848,7 @@
     <value>Supprimer la partie</value>
   </data>
   <data name="Designer_Part_AddRow" xml:space="preserve">
-    <value>+ Rang</value>
+    <value>Rang</value>
   </data>
   <data name="Designer_Part_StartCountRound" xml:space="preserve">
     <value>mailles de départ (0 = cercle magique)</value>
@@ -1992,7 +1992,7 @@
     <value>Ex. changer de couleur</value>
   </data>
   <data name="Designer_Block_Edit" xml:space="preserve">
-    <value>＋ points</value>
+    <value>points</value>
   </data>
   <data name="Designer_Block_Restart" xml:space="preserve">
     <value>Recommencer ce rang avec les blocs</value>
@@ -2170,5 +2170,17 @@
   </data>
   <data name="Designer_Photos_MoveRight" xml:space="preserve">
     <value>Déplacer après</value>
+  </data>
+  <data name="Designer_Mode_Text" xml:space="preserve">
+    <value>Texte</value>
+  </data>
+  <data name="Designer_Mode_Blocks" xml:space="preserve">
+    <value>Blocs</value>
+  </data>
+  <data name="Designer_Preview_Toggle" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
+  <data name="Designer_Mode_Label" xml:space="preserve">
+    <value>Saisie</value>
   </data>
 </root>

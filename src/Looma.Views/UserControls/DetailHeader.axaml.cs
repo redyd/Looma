@@ -23,6 +23,16 @@ public partial class DetailHeader : UserControl
     public static readonly StyledProperty<object?> TitleContentProperty =
         AvaloniaProperty.Register<DetailHeader, object?>(nameof(TitleContent));
 
+    /// <summary>Boutons propres à la page, placés avant Modifier / Supprimer (masqués si leur commande est absente).</summary>
+    public static readonly StyledProperty<object?> ActionsContentProperty =
+        AvaloniaProperty.Register<DetailHeader, object?>(nameof(ActionsContent));
+
+    public object? ActionsContent
+    {
+        get => GetValue(ActionsContentProperty);
+        set => SetValue(ActionsContentProperty, value);
+    }
+
     public ICommand? GoBackCommand
     {
         get => GetValue(GoBackCommandProperty);

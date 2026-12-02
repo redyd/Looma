@@ -1827,7 +1827,7 @@
     <value>Partes</value>
   </data>
   <data name="Designer_AddPart" xml:space="preserve">
-    <value>+ Añadir una parte</value>
+    <value>Añadir una parte</value>
   </data>
   <data name="Designer_Help_Toggle" xml:space="preserve">
     <value>Palabras clave</value>
@@ -1848,7 +1848,7 @@
     <value>Eliminar la parte</value>
   </data>
   <data name="Designer_Part_AddRow" xml:space="preserve">
-    <value>+ Fila</value>
+    <value>Fila</value>
   </data>
   <data name="Designer_Part_StartCountRound" xml:space="preserve">
     <value>puntos iniciales (0 = anillo mágico)</value>
@@ -1992,7 +1992,7 @@
     <value>Ej. cambiar de color</value>
   </data>
   <data name="Designer_Block_Edit" xml:space="preserve">
-    <value>＋ puntos</value>
+    <value>puntos</value>
   </data>
   <data name="Designer_Block_Restart" xml:space="preserve">
     <value>Rehacer esta fila con bloques</value>
@@ -2170,5 +2170,17 @@
   </data>
   <data name="Designer_Photos_MoveRight" xml:space="preserve">
     <value>Mover después</value>
+  </data>
+  <data name="Designer_Mode_Text" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="Designer_Mode_Blocks" xml:space="preserve">
+    <value>Bloques</value>
+  </data>
+  <data name="Designer_Preview_Toggle" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="Designer_Mode_Label" xml:space="preserve">
+    <value>Edición</value>
   </data>
 </root>

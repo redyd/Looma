@@ -15,6 +15,18 @@ See LICENSE in the project root for full license text.
         <Setter Property="Cursor" Value="Hand" />
     </Style>
 
+    <!-- Icône + libellé dans un bouton : l'icône prend la couleur du texte du bouton -->
+    <Style Selector="StackPanel.icon-text">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="Spacing" Value="8" />
+    </Style>
+    <Style Selector="StackPanel.icon-text > :is(Control)">
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button LucideIcon">
+        <Setter Property="Size" Value="16" />
+    </Style>
+
     <!-- SEGMENTED -->
 
     <Style Selector="Border.segmented-group">

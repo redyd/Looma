@@ -5,7 +5,8 @@
 -->
 
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:u="https://irihi.tech/ursa">
 
     <Style Selector="Border.form-divider">
         <Setter Property="Height" Value="1" />
@@ -40,8 +41,19 @@
     </Style>
 
     <!-- Champs Semi : bordure visible sur les sections teintées (couleurs = jetons du thème) -->
-    <Style Selector="TextBox, ComboBox, NumericUpDown, AutoCompleteBox, DatePicker, CalendarDatePicker, TimePicker">
+    <Style Selector="TextBox, ComboBox, NumericUpDown, u|NumericIntUpDown, u|NumericDoubleUpDown, u|NumericDecimalUpDown, AutoCompleteBox, DatePicker, CalendarDatePicker, TimePicker">
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="{DynamicResource FormControlBorderBrush}" />
+    </Style>
+    <!-- …mais pas sur la zone de saisie interne des contrôles composés (sinon double bordure) -->
+    <Style Selector="NumericUpDown /template/ TextBox, u|NumericIntUpDown /template/ TextBox, u|NumericDoubleUpDown /template/ TextBox, u|NumericDecimalUpDown /template/ TextBox">
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <!-- Saisie numérique : champ net, sans flèches (clavier, molette et ↑/↓ restent disponibles) -->
+    <Style Selector="NumericUpDown">
+        <Setter Property="ShowButtonSpinner" Value="False" />
+    </Style>
+    <Style Selector="u|NumericUpDown">
+        <Setter Property="ShowButtonSpinner" Value="False" />
     </Style>
 </Styles>

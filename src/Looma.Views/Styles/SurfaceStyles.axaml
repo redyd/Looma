@@ -262,4 +262,24 @@
         <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
     </Style>
 
+    <!-- En-tête de page (retour / titre / actions) -->
+    <Style Selector="Border.page-header">
+        <Setter Property="Padding" Value="24 12" />
+        <Setter Property="MinHeight" Value="64" />
+        <Setter Property="Background" Value="{DynamicResource DetailHeaderBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DetailHeaderBorderBrush}" />
+        <Setter Property="BorderThickness" Value="0 0 0 1" />
+    </Style>
+
+    <!-- Bulle flottante (confirmation, menu) -->
+    <Style Selector="Border.popover">
+        <Setter Property="Background" Value="{DynamicResource SurfaceCardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SurfaceCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource DefaultCornerRadius}" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="Margin" Value="8" />
+        <Setter Property="BoxShadow" Value="0 8 24 0 #1F000000" />
+    </Style>
+
 </Styles>

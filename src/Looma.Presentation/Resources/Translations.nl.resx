@@ -1827,7 +1827,7 @@
     <value>Delen</value>
   </data>
   <data name="Designer_AddPart" xml:space="preserve">
-    <value>+ Deel toevoegen</value>
+    <value>Deel toevoegen</value>
   </data>
   <data name="Designer_Help_Toggle" xml:space="preserve">
     <value>Trefwoorden</value>
@@ -1848,7 +1848,7 @@
     <value>Deel verwijderen</value>
   </data>
   <data name="Designer_Part_AddRow" xml:space="preserve">
-    <value>+ Rij</value>
+    <value>Rij</value>
   </data>
   <data name="Designer_Part_StartCountRound" xml:space="preserve">
     <value>beginsteken (0 = magische ring)</value>
@@ -1992,7 +1992,7 @@
     <value>Bijv. van kleur wisselen</value>
   </data>
   <data name="Designer_Block_Edit" xml:space="preserve">
-    <value>＋ steken</value>
+    <value>steken</value>
   </data>
   <data name="Designer_Block_Restart" xml:space="preserve">
     <value>Deze rij opnieuw beginnen met blokken</value>
@@ -2170,5 +2170,17 @@
   </data>
   <data name="Designer_Photos_MoveRight" xml:space="preserve">
     <value>Naar achteren</value>
+  </data>
+  <data name="Designer_Mode_Text" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="Designer_Mode_Blocks" xml:space="preserve">
+    <value>Blokken</value>
+  </data>
+  <data name="Designer_Preview_Toggle" xml:space="preserve">
+    <value>Voorbeeld</value>
+  </data>
+  <data name="Designer_Mode_Label" xml:space="preserve">
+    <value>Invoer</value>
   </data>
 </root>

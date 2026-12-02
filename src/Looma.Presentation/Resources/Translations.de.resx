@@ -1827,7 +1827,7 @@
     <value>Teile</value>
   </data>
   <data name="Designer_AddPart" xml:space="preserve">
-    <value>+ Teil hinzufügen</value>
+    <value>Teil hinzufügen</value>
   </data>
   <data name="Designer_Help_Toggle" xml:space="preserve">
     <value>Schlüsselwörter</value>
@@ -1848,7 +1848,7 @@
     <value>Teil entfernen</value>
   </data>
   <data name="Designer_Part_AddRow" xml:space="preserve">
-    <value>+ Reihe</value>
+    <value>Reihe</value>
   </data>
   <data name="Designer_Part_StartCountRound" xml:space="preserve">
     <value>Anfangsmaschen (0 = Fadenring)</value>
@@ -1992,7 +1992,7 @@
     <value>Z. B. Farbe wechseln</value>
   </data>
   <data name="Designer_Block_Edit" xml:space="preserve">
-    <value>＋ Maschen</value>
+    <value>Maschen</value>
   </data>
   <data name="Designer_Block_Restart" xml:space="preserve">
     <value>Diese Reihe mit Blöcken neu beginnen</value>
@@ -2170,5 +2170,17 @@
   </data>
   <data name="Designer_Photos_MoveRight" xml:space="preserve">
     <value>Nach hinten</value>
+  </data>
+  <data name="Designer_Mode_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Designer_Mode_Blocks" xml:space="preserve">
+    <value>Blöcke</value>
+  </data>
+  <data name="Designer_Preview_Toggle" xml:space="preserve">
+    <value>Vorschau</value>
+  </data>
+  <data name="Designer_Mode_Label" xml:space="preserve">
+    <value>Eingabe</value>
   </data>
 </root>

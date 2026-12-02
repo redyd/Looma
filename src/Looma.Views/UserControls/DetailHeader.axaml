@@ -13,21 +13,16 @@
              x:Class="Looma.Views.UserControls.DetailHeader"
              x:Name="This">
 
-    <Border Padding="24 16"
-            BorderBrush="{DynamicResource DetailHeaderBorderBrush}"
-            BorderThickness="0 0 0 1"
-            Background="{DynamicResource DetailHeaderBackgroundBrush}">
-        <Grid ColumnDefinitions="Auto,*,Auto">
+    <!-- En-tête de page : retour, titre, actions de la page puis Modifier / Supprimer -->
+    <Border Classes="page-header">
+        <Grid ColumnDefinitions="*,Auto,*">
 
-            <Button Grid.Column="0"
+            <Button Grid.Column="0" HorizontalAlignment="Left"
                     Command="{Binding GoBackCommand, ElementName=This}"
-                    Theme="{DynamicResource OutlineButton}" Classes="Tertiary">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <LucideIcon Kind="ChevronLeft"
-                                Size="16"
-                                Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                VerticalAlignment="Center" />
-                    <TextBlock Text="{loc:Loc Common_Back}" VerticalAlignment="Center" />
+                    Theme="{DynamicResource BorderlessButton}" Classes="Tertiary">
+                <StackPanel Classes="icon-text">
+                    <LucideIcon Kind="ArrowLeft" />
+                    <TextBlock Text="{loc:Loc Common_Back}" />
                 </StackPanel>
             </Button>
 
@@ -36,34 +31,43 @@
                               HorizontalAlignment="Center"
                               VerticalAlignment="Center" />
 
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
-                <Button Content="{loc:Loc Common_Edit}"
-                        Command="{Binding EditCommand, ElementName=This}"
-                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary" />
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                <ContentPresenter Content="{Binding ActionsContent, ElementName=This}" VerticalAlignment="Center" />
 
-                <Panel>
-                    <Button x:Name="DeleteButton"
-                            Content="{loc:Loc Common_Delete}"
-                            Click="OnDeleteClicked"
-                            Classes="Danger" />
+                <Button Command="{Binding EditCommand, ElementName=This}"
+                        IsVisible="{Binding EditCommand, ElementName=This, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary">
+                    <StackPanel Classes="icon-text">
+                        <LucideIcon Kind="Pencil" />
+                        <TextBlock Text="{loc:Loc Common_Edit}" />
+                    </StackPanel>
+                </Button>
+
+                <Panel IsVisible="{Binding DeleteCommand, ElementName=This, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Button x:Name="DeleteButton" Click="OnDeleteClicked" Classes="Danger">
+                        <StackPanel Classes="icon-text">
+                            <LucideIcon Kind="Trash" />
+                            <TextBlock Text="{loc:Loc Common_Delete}" />
+                        </StackPanel>
+                    </Button>
 
                     <Popup x:Name="DeletePopup"
                            PlacementTarget="{Binding #DeleteButton}"
-                           Placement="BottomEdgeAlignedLeft"
-                           HorizontalOffset="-220">
-                        <Border Classes="form-container" Padding="16" Width="280">
+                           Placement="BottomEdgeAlignedRight"
+                           VerticalOffset="6">
+                        <Border Classes="popover" Width="300">
                             <StackPanel Spacing="12">
-                                <TextBlock Text="{loc:Loc Common_DeleteQuestion}"
-                                           FontWeight="SemiBold"
-                                           Foreground="{DynamicResource FormLabelForegroundBrush}" />
-                                <TextBlock Text="{loc:Loc Common_PermanentAction}" Classes="form-hint" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <LucideIcon Kind="TriangleAlert" Size="18" Foreground="{DynamicResource DangerButtonForegroundBrush}" />
+                                    <TextBlock Text="{loc:Loc Common_DeleteQuestion}" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource FormLabelForegroundBrush}" />
+                                </StackPanel>
+                                <TextBlock Text="{loc:Loc Common_PermanentAction}" Classes="form-hint" TextWrapping="Wrap" />
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                                    <Button Content="{loc:Loc Common_Cancel}"
-                                            Click="OnCancelClicked"
-                                            Theme="{DynamicResource OutlineButton}" Classes="Tertiary" />
-                                    <Button Content="{loc:Loc Common_Delete}"
-                                            Click="OnConfirmClicked"
-                                            Classes="Danger" />
+                                    <Button Content="{loc:Loc Common_Cancel}" Click="OnCancelClicked"
+                                            Theme="{DynamicResource BorderlessButton}" Classes="Tertiary" />
+                                    <Button Content="{loc:Loc Common_Delete}" Click="OnConfirmClicked"
+                                            Theme="{DynamicResource SolidButton}" Classes="Danger" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -73,5 +77,5 @@
 
         </Grid>
     </Border>
-    
+
 </UserControl>

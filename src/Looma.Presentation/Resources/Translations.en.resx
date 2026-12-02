@@ -1827,7 +1827,7 @@
     <value>Parts</value>
   </data>
   <data name="Designer_AddPart" xml:space="preserve">
-    <value>+ Add a part</value>
+    <value>Add a part</value>
   </data>
   <data name="Designer_Help_Toggle" xml:space="preserve">
     <value>Keywords</value>
@@ -1848,7 +1848,7 @@
     <value>Remove part</value>
   </data>
   <data name="Designer_Part_AddRow" xml:space="preserve">
-    <value>+ Row</value>
+    <value>Row</value>
   </data>
   <data name="Designer_Part_StartCountRound" xml:space="preserve">
     <value>starting stitches (0 = magic ring)</value>
@@ -1992,7 +1992,7 @@
     <value>E.g. change colour</value>
   </data>
   <data name="Designer_Block_Edit" xml:space="preserve">
-    <value>＋ stitches</value>
+    <value>stitches</value>
   </data>
   <data name="Designer_Block_Restart" xml:space="preserve">
     <value>Restart this row with blocks</value>
@@ -2170,5 +2170,17 @@
   </data>
   <data name="Designer_Photos_MoveRight" xml:space="preserve">
     <value>Move later</value>
+  </data>
+  <data name="Designer_Mode_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Designer_Mode_Blocks" xml:space="preserve">
+    <value>Blocks</value>
+  </data>
+  <data name="Designer_Preview_Toggle" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Designer_Mode_Label" xml:space="preserve">
+    <value>Editing</value>
   </data>
 </root>

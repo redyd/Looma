@@ -11,14 +11,20 @@
              x:Class="Looma.Views.UserControls.Designer.PatternChartView">
     <!-- Diagramme zoomable : − / % / + et Ctrl + molette (pincement du pavé tactile), défilement dans le cadre -->
     <DockPanel>
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right" Margin="0 0 0 4">
-            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Padding="10 2" Content="−" Click="OnZoomOut"
-                    ToolTip.Tip="{loc:Loc Designer_Chart_ZoomOut}" />
-            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Padding="8 2" MinWidth="64" HorizontalContentAlignment="Center" Click="OnZoomReset"
-                    x:Name="ZoomLabel" ToolTip.Tip="{loc:Loc Designer_Chart_ZoomReset}" />
-            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Padding="10 2" Content="+" Click="OnZoomIn"
-                    ToolTip.Tip="{loc:Loc Designer_Chart_ZoomIn}" />
-        </StackPanel>
+        <Border DockPanel.Dock="Top" Classes="segmented-group" HorizontalAlignment="Right" Margin="0 0 0 6" Padding="2">
+            <StackPanel Orientation="Horizontal" Spacing="2">
+                <Button Theme="{DynamicResource BorderlessButton}" Classes="Tertiary icon-btn" Click="OnZoomOut"
+                        ToolTip.Tip="{loc:Loc Designer_Chart_ZoomOut}">
+                    <LucideIcon Kind="ZoomOut" />
+                </Button>
+                <Button Theme="{DynamicResource BorderlessButton}" Classes="Tertiary" Height="28" MinWidth="60" Padding="8 0"
+                        FontSize="12" Click="OnZoomReset" x:Name="ZoomLabel" ToolTip.Tip="{loc:Loc Designer_Chart_ZoomReset}" />
+                <Button Theme="{DynamicResource BorderlessButton}" Classes="Tertiary icon-btn" Click="OnZoomIn"
+                        ToolTip.Tip="{loc:Loc Designer_Chart_ZoomIn}">
+                    <LucideIcon Kind="ZoomIn" />
+                </Button>
+            </StackPanel>
+        </Border>
         <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" MaxHeight="640">
             <d:PatternChart x:Name="Chart" HorizontalAlignment="Center" />
         </ScrollViewer>

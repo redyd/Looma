@@ -39,6 +39,7 @@
         <StyleInclude Source="avares://Looma.Views/Styles/Navigation.axaml" />
         <StyleInclude Source="avares://Looma.Views/Styles/EntityCards.axaml" />
         <StyleInclude Source="avares://Looma.Views/Styles/SelectionLists.axaml" />
+        <StyleInclude Source="avares://Looma.Views/Styles/Designer.axaml" />
     </Application.Styles>
 
     <Application.DataTemplates>
