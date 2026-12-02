@@ -70,5 +70,5 @@ public partial class PatternsListViewModel(
 
     [RelayCommand]
     private void CreateDesign() =>
-        nav.NavigateTo<PatternsFormViewModel>(vm => vm.InitCreateDesign());
+        nav.NavigateTo<PatternDesignerViewModel>(vm => vm.InitCreate());
 }

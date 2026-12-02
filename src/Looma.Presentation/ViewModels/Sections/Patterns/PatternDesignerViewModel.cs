@@ -9,6 +9,7 @@ using Looma.Domain.Core;
 using Looma.Domain.Designer;
 using Looma.Domain.Entities;
 using Looma.Domain.IServices;
+using Looma.Domain.Request;
 using Looma.Presentation.Navigation;
 using Looma.Presentation.Notifications;
 using Looma.Presentation.Services;
@@ -34,6 +35,14 @@ public partial class PatternDesignerViewModel(
     public PatternType Technique { get; private set; }
 
     public bool IsSupported => Technique is PatternType.Crochet or PatternType.Tricot;
+
+    /// <summary>« Créer mon patron » : le patron n'existe pas encore, il est créé au premier enregistrement.</summary>
+    public bool IsCreating => _patternId == 0;
+
+    /// <summary>Création : on choisit d'abord la technique (elle détermine les points disponibles).</summary>
+    [ObservableProperty] public partial bool IsChoosingTechnique { get; set; }
+
+    public bool IsEditorVisible => IsSupported && !IsChoosingTechnique;
 
     public IReadOnlyList<YarnColorOption> ColorOptions { get; } =
     [
@@ -65,6 +74,34 @@ public partial class PatternDesignerViewModel(
     /// <summary>Aide du mode texte : syntaxe puis points de la technique.</summary>
     public IReadOnlyList<StitchDef> HelpStitches => Stitches.For(Technique);
 
+    public void InitCreate()
+    {
+        _patternId = 0;
+        PatternName = string.Empty;
+        Title = Translation["Designer_CreateTitle"];
+        Technique = PatternType.Crochet;
+        IsChoosingTechnique = true;
+        OnPropertyChanged(nameof(IsCreating));
+        OnPropertyChanged(nameof(IsEditorVisible));
+    }
+
+    [RelayCommand]
+    private void ChooseTechnique(PatternType technique)
+    {
+        _loading = true;
+        Technique = technique;
+        _original = new PatternDesign { Parts = [NewPart(1)] };
+        Parts.Clear();
+        foreach (var part in _original.Parts) Parts.Add(new DesignPartViewModel(this, part));
+        IsChoosingTechnique = false;
+        OnPropertyChanged(nameof(IsSupported));
+        OnPropertyChanged(nameof(IsEditorVisible));
+        OnPropertyChanged(nameof(GaugeStitchesLabel));
+        OnPropertyChanged(nameof(HelpStitches));
+        _loading = false;
+        IsDirty = true;
+    }
+
     public void Load(Pattern pattern)
     {
         _loading = true;
@@ -87,6 +124,8 @@ public partial class PatternDesignerViewModel(
             Parts.Add(new DesignPartViewModel(this, part));
 
         OnPropertyChanged(nameof(IsSupported));
+        OnPropertyChanged(nameof(IsCreating));
+        OnPropertyChanged(nameof(IsEditorVisible));
         OnPropertyChanged(nameof(GaugeStitchesLabel));
         OnPropertyChanged(nameof(HelpStitches));
         _loading = false;
@@ -125,6 +164,7 @@ public partial class PatternDesignerViewModel(
     }
 
     partial void OnDescriptionChanged(string? value) => MarkDirty();
+    partial void OnPatternNameChanged(string value) => MarkDirty();
     partial void OnYarnChanged(string? value) => MarkDirty();
     partial void OnToolChanged(string? value) => MarkDirty();
     partial void OnGaugeStitchesChanged(int value) => GaugeChanged();
@@ -177,10 +217,12 @@ public partial class PatternDesignerViewModel(
 
     private async Task<bool> SaveCoreAsync()
     {
-        if (_patternId == 0 || !IsSupported) return false;
+        if (!IsSupported || IsChoosingTechnique) return false;
         IsBusy = true;
         try
         {
+            if (IsCreating && !await CreatePatternAsync()) return false;
+
             var design = BuildDesign();
             var result = await patternService.UpdateDesignAsync(_patternId, design);
             if (result.Failed)
@@ -200,11 +242,28 @@ public partial class PatternDesignerViewModel(
         }
     }
 
+    private async Task<bool> CreatePatternAsync()
+    {
+        var name = string.IsNullOrWhiteSpace(PatternName) ? Translation["Designer_DefaultPatternName"] : PatternName.Trim();
+        var created = await patternService.AddAsync(new CreatePatternRequest(name, null, null, Technique, true));
+        if (created.Failed || created.Value is null)
+        {
+            notifications.Error(created.Error ?? Translation["Designer_Notifications_UnableToSave"]);
+            return false;
+        }
+
+        _patternId = created.Value.Id;
+        PatternName = created.Value.Name;
+        Title = Translation.Format("Designer_Title", created.Value.Name);
+        OnPropertyChanged(nameof(IsCreating));
+        return true;
+    }
+
     /// <summary>Quitter enregistre d'abord : on ne perd jamais une saisie en revenant en arrière.</summary>
     [RelayCommand]
     private async Task GoBackAsync()
     {
-        if (IsDirty && IsSupported && !await SaveCoreAsync()) return;
+        if (IsDirty && IsEditorVisible && !await SaveCoreAsync()) return;
         nav.GoBack();
     }
 }

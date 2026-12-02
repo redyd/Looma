@@ -25,7 +25,6 @@ public partial class PatternsFormViewModel(
 {
     private bool _isEdit;
     private int _patternId;
-    private bool _openDesignerAfterCreate;
 
     public DocumentsPickerFormViewModel Documents => documents;
 
@@ -58,8 +57,7 @@ public partial class PatternsFormViewModel(
     [ObservableProperty]
     public partial string? ErrorMessage { get; set; }
 
-    [ObservableProperty]
-    public partial IReadOnlyList<PatternType> PatternTypes { get; set; } = [.. Enum.GetValues<PatternType>()];
+    public IReadOnlyList<PatternType> PatternTypes { get; } = [.. Enum.GetValues<PatternType>()];
     public bool IsCreateMode => !_isEdit;
     public bool IsEditMode => _isEdit;
     private bool CanSave() => DocumentsLoaded && !string.IsNullOrWhiteSpace(Name);
@@ -115,10 +113,7 @@ public partial class PatternsFormViewModel(
             }
 
             notifications.Success(BuildSuccessMessage(wasEdit, hasDocumentChanges));
-            if (!wasEdit && _openDesignerAfterCreate)
-                nav.NavigateTo<PatternDesignerViewModel>(vm => vm.Load(savedPattern));
-            else
-                nav.GoBack();
+            nav.GoBack();
         }
         catch (Exception ex)
         {
@@ -134,21 +129,9 @@ public partial class PatternsFormViewModel(
     [RelayCommand]
     private void Cancel() => nav.GoBack();
 
-    /// <summary>« Créer mon patron » : patron personnel, tricot ou crochet, puis ouverture du designer.</summary>
-    public void InitCreateDesign()
-    {
-        InitCreate();
-        _openDesignerAfterCreate = true;
-        Title = Translation["PatternsForm_CreateDesignTitle"];
-        PatternTypes = [PatternType.Crochet, PatternType.Tricot];
-        IsPersonal = true;
-    }
-
     public void InitCreate()
     {
         _isEdit = false;
-        _openDesignerAfterCreate = false;
-        PatternTypes = [.. Enum.GetValues<PatternType>()];
         _patternId = 0;
         Title = Translation["PatternsForm_CreateTitle"];
 

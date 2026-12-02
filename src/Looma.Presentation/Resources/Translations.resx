@@ -2014,9 +2014,6 @@
   <data name="Patterns_CreateDesign" xml:space="preserve">
     <value>Create my pattern</value>
   </data>
-  <data name="PatternsForm_CreateDesignTitle" xml:space="preserve">
-    <value>Create my pattern</value>
-  </data>
   <data name="Designer_TextMode" xml:space="preserve">
     <value>Text mode</value>
   </data>
@@ -2064,5 +2061,14 @@
   </data>
   <data name="Designer_Block_Restart" xml:space="preserve">
     <value>Restart this row with blocks</value>
+  </data>
+  <data name="Designer_CreateTitle" xml:space="preserve">
+    <value>Create my pattern</value>
+  </data>
+  <data name="Designer_ChooseTechnique" xml:space="preserve">
+    <value>Which technique for this pattern?</value>
+  </data>
+  <data name="Designer_DefaultPatternName" xml:space="preserve">
+    <value>My pattern</value>
   </data>
 </root>

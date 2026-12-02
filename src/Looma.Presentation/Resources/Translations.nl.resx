@@ -1949,9 +1949,6 @@
   <data name="Patterns_CreateDesign" xml:space="preserve">
     <value>Mijn patroon maken</value>
   </data>
-  <data name="PatternsForm_CreateDesignTitle" xml:space="preserve">
-    <value>Mijn patroon maken</value>
-  </data>
   <data name="Designer_TextMode" xml:space="preserve">
     <value>Tekstmodus</value>
   </data>
@@ -1999,5 +1996,14 @@
   </data>
   <data name="Designer_Block_Restart" xml:space="preserve">
     <value>Deze rij opnieuw beginnen met blokken</value>
+  </data>
+  <data name="Designer_CreateTitle" xml:space="preserve">
+    <value>Mijn patroon maken</value>
+  </data>
+  <data name="Designer_ChooseTechnique" xml:space="preserve">
+    <value>Welke techniek voor dit patroon?</value>
+  </data>
+  <data name="Designer_DefaultPatternName" xml:space="preserve">
+    <value>Mijn patroon</value>
   </data>
 </root>

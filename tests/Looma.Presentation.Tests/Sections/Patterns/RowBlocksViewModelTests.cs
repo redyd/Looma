@@ -171,31 +171,49 @@ public sealed class RowBlocksViewModelTests
     }
 
     [Fact]
-    public async Task Create_my_pattern_offers_knitting_and_crochet_then_opens_the_designer()
+    public async Task Create_my_pattern_opens_the_designer_which_creates_the_pattern_on_first_save()
     {
         var nav = new FakeNavigationService();
-        var patterns = new FakePatternService { AddResult = ResultT<Pattern>.Ok(TestData.Pattern(id: 12, name: "Doudou")) };
+        var patterns = new FakePatternService { AddResult = ResultT<Pattern>.Ok(TestData.Pattern(id: 12, name: "Doudou", type: PatternType.Tricot)) };
         nav.ViewModelFactory = t => t == typeof(PatternDesignerViewModel)
             ? new PatternDesignerViewModel(nav, patterns, new FakeWoolService(), _settings, new FakeNotificationService())
             : null!;
-        var list = new PatternsListViewModel(nav, patterns, new FakeNotificationService(), new FakeRefreshService());
-        list.CreateDesignCommand.Execute(null);
-        nav.NavigatedTypes.Should().Equal(typeof(PatternsFormViewModel));
+        new PatternsListViewModel(nav, patterns, new FakeNotificationService(), new FakeRefreshService())
+            .CreateDesignCommand.Execute(null);
 
-        var documents = new FakeDocumentService();
-        var notifications = new FakeNotificationService();
-        var form = new PatternsFormViewModel(nav, patterns, documents, notifications,
-            new Looma.Presentation.ViewModels.Shared.Documents.DocumentsPickerFormViewModel(documents, new FakeDocumentFilePicker(), notifications));
-        form.InitCreateDesign();
-        form.PatternTypes.Should().Equal(PatternType.Crochet, PatternType.Tricot);
-        form.IsPersonal.Should().BeTrue();
-        form.Title.Should().Be("Créer mon patron");
+        var vm = nav.CurrentPage.Should().BeOfType<PatternDesignerViewModel>().Subject;
+        vm.Title.Should().Be("Créer mon patron");
+        (vm.IsCreating, vm.IsChoosingTechnique, vm.IsEditorVisible).Should().Be((true, true, false));
 
-        form.Name = "Doudou";
-        await form.SaveCommand.ExecuteAsync(null);
+        vm.ChooseTechniqueCommand.Execute(PatternType.Tricot);
+        vm.IsEditorVisible.Should().BeTrue();
+        vm.Parts.Single().StartLine.Should().Be("Monter 20 m.");
+        vm.Parts[0].Rows.Should().BeEmpty();
+        vm.Parts[0].AddRowCommand.Execute(null);
+        vm.Parts[0].Rows[0].Blocks.Palette.Select(p => p.Label).Should().Contain("end");
 
-        patterns.AddRequests.Single().Should().Be(new CreatePatternRequest("Doudou", null, null, PatternType.Crochet, true));
-        nav.GoBackCount.Should().Be(0);
-        nav.CurrentPage.Should().BeOfType<PatternDesignerViewModel>().Which.PatternName.Should().Be("Doudou");
+        vm.PatternName = "Doudou";
+        await vm.SaveCommand.ExecuteAsync(null);
+
+        patterns.AddRequests.Single().Should().Be(new CreatePatternRequest("Doudou", null, null, PatternType.Tricot, true));
+        patterns.DesignUpdates.Single().PatternId.Should().Be(12);
+        (vm.IsCreating, vm.Title).Should().Be((false, "Conception · Doudou"));
+
+        await vm.SaveCommand.ExecuteAsync(null);
+        patterns.AddRequests.Should().HaveCount(1, "the pattern is created only once");
+    }
+
+    [Fact]
+    public async Task Leaving_while_choosing_the_technique_creates_nothing()
+    {
+        var nav = new FakeNavigationService();
+        var patterns = new FakePatternService();
+        var vm = new PatternDesignerViewModel(nav, patterns, new FakeWoolService(), _settings, new FakeNotificationService());
+        vm.InitCreate();
+
+        await vm.GoBackCommand.ExecuteAsync(null);
+
+        patterns.AddRequests.Should().BeEmpty();
+        nav.GoBackCount.Should().Be(1);
     }
 }

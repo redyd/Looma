@@ -1949,9 +1949,6 @@
   <data name="Patterns_CreateDesign" xml:space="preserve">
     <value>Mein Muster erstellen</value>
   </data>
-  <data name="PatternsForm_CreateDesignTitle" xml:space="preserve">
-    <value>Mein Muster erstellen</value>
-  </data>
   <data name="Designer_TextMode" xml:space="preserve">
     <value>Textmodus</value>
   </data>
@@ -1999,5 +1996,14 @@
   </data>
   <data name="Designer_Block_Restart" xml:space="preserve">
     <value>Diese Reihe mit Blöcken neu beginnen</value>
+  </data>
+  <data name="Designer_CreateTitle" xml:space="preserve">
+    <value>Mein Muster erstellen</value>
+  </data>
+  <data name="Designer_ChooseTechnique" xml:space="preserve">
+    <value>Welche Technik für dieses Muster?</value>
+  </data>
+  <data name="Designer_DefaultPatternName" xml:space="preserve">
+    <value>Mein Muster</value>
   </data>
 </root>
