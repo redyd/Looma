@@ -16,6 +16,9 @@ public class ProjectEntity
     public string? Image { get; set; }
     public Status Status { get; set; }
 
+    /// <summary>JSON { idPartie: rangCourant } du suivi du patron.</summary>
+    public string? PatternProgress { get; set; }
+
     public int? PatternId { get; set; }
     public PatternEntity? PatternEntity { get; set; }
 

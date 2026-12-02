@@ -1754,4 +1754,10 @@
   <data name="Designer_Stitch_Dec" xml:space="preserve">
     <value>disminución: {0} {1} cerrados juntos</value>
   </data>
+  <data name="Errors_InvalidPatternDesign" xml:space="preserve">
+    <value>El patrón contiene valores no válidos.</value>
+  </data>
+  <data name="Errors_InvalidPatternProgress" xml:space="preserve">
+    <value>El número de fila debe ser al menos 1.</value>
+  </data>
 </root>

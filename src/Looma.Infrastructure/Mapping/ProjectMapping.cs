@@ -19,6 +19,7 @@ public static class ProjectMapping
             BeginDate = entity.BeginDate,
             EndDate = entity.EndDate,
             Pattern = entity.PatternEntity?.ToDomainWithoutProjects(),
+            PatternProgress = DesignJson.ReadProgress(entity.PatternProgress),
             Wools = entity.WoolsForProjects
                 .Select(w => new WoolUsage
                 {
@@ -47,6 +48,7 @@ public static class ProjectMapping
             Documents = entity.Documents.Select(d => d.ToDomain()).ToList(),
             Projects = [],
             IsPersonal = entity.IsPersonal,
-            Type = entity.Type
+            Type = entity.Type,
+            Design = DesignJson.ReadDesign(entity.Design)
         };
 }

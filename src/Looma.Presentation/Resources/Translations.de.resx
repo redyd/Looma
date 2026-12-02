@@ -1754,4 +1754,10 @@
   <data name="Designer_Stitch_Dec" xml:space="preserve">
     <value>Abnahme: {0} {1} zusammen abgemascht</value>
   </data>
+  <data name="Errors_InvalidPatternDesign" xml:space="preserve">
+    <value>Das Muster enthält ungültige Werte.</value>
+  </data>
+  <data name="Errors_InvalidPatternProgress" xml:space="preserve">
+    <value>Die Reihennummer muss mindestens 1 sein.</value>
+  </data>
 </root>

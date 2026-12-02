@@ -3,8 +3,10 @@
 // See LICENSE in the project root for full license text.
 
 using Looma.Domain.Core;
+using Looma.Domain.Designer;
 using Looma.Domain.Entities;
 using Looma.Domain.IServices;
+using Looma.Domain.Localization;
 using Looma.Domain.Logging;
 using Looma.Domain.Refresh;
 using Looma.Domain.Repositories;
@@ -32,6 +34,16 @@ public sealed class PatternService(IPatternRepository repository, IDomainLogger 
     {
         var result = await ExecuteAsync($"Patterns.Update({request.Id})", () => repository.UpdateAsync(request));
         PublishIfSucceeded(result, RefreshScope.Patterns | RefreshScope.Projects, $"Pattern {request.Id} updated.");
+        return result;
+    }
+
+    public async Task<ResultT<Pattern>> UpdateDesignAsync(int patternId, PatternDesign? design)
+    {
+        if (design is not null && !design.IsValid())
+            return ResultT<Pattern>.Failure(Localizer.Get("Errors_InvalidPatternDesign"));
+
+        var result = await ExecuteAsync($"Patterns.UpdateDesign({patternId})", () => repository.UpdateDesignAsync(patternId, design));
+        PublishIfSucceeded(result, RefreshScope.Patterns | RefreshScope.Projects, $"Pattern {patternId} design updated.");
         return result;
     }
 

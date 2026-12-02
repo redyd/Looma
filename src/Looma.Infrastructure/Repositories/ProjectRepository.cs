@@ -124,6 +124,8 @@ public class ProjectRepository(LoomaDbContext context, AppPaths pathManager) : I
             entity.Note = NormalizeOptional(request.Note);
             entity.BeginDate = request.BeginDate;
             entity.EndDate = request.EndDate;
+            if (entity.PatternId != request.PatternId)
+                entity.PatternProgress = null; // la progression suivait les parties de l'ancien patron
             entity.PatternId = request.PatternId;
             SyncWools(entity, woolIds);
 
@@ -137,6 +139,25 @@ public class ProjectRepository(LoomaDbContext context, AppPaths pathManager) : I
         catch (Exception ex)
         {
             return ResultT<Project>.Failure(Localizer.Format("Errors_UnableToUpdateProject", request.Id, ex.Message));
+        }
+    }
+
+    public async Task<Result> UpdatePatternProgressAsync(int projectId, Guid partId, int row)
+    {
+        try
+        {
+            var entity = await context.Projects.FirstOrDefaultAsync(p => p.ProjectId == projectId);
+            if (entity is null)
+                return Result.NotFound(Localizer.Format("Errors_ProjectNotFound", projectId));
+
+            var progress = new Dictionary<Guid, int>(DesignJson.ReadProgress(entity.PatternProgress)) { [partId] = row };
+            entity.PatternProgress = DesignJson.WriteProgress(progress);
+            await context.SaveChangesAsync();
+            return Result.Ok();
+        }
+        catch (Exception ex)
+        {
+            return Result.Failure(Localizer.Format("Errors_UnableToUpdateProject", projectId, ex.Message));
         }
     }
 
@@ -217,7 +238,8 @@ public class ProjectRepository(LoomaDbContext context, AppPaths pathManager) : I
             EndDate = project.EndDate,
             Pattern = project.Pattern,
             Wools = project.Wools,
-            Files = project.Files.Select(ApplyFileMetadata).ToList()
+            Files = project.Files.Select(ApplyFileMetadata).ToList(),
+            PatternProgress = project.PatternProgress
         };
 
     private Document ApplyFileMetadata(Document document)

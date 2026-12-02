@@ -19,4 +19,7 @@ public class Project
 
     public IReadOnlyList<WoolUsage> Wools { get; init; } = [];
     public IReadOnlyList<Document> Files { get; init; } = [];
+
+    /// <summary>Suivi du patron : rang physique courant par partie (id de partie du design).</summary>
+    public IReadOnlyDictionary<Guid, int> PatternProgress { get; init; } = new Dictionary<Guid, int>();
 }

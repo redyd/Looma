@@ -82,6 +82,12 @@ public class ProjectService(
         }
     }
 
+    // Pas de rafraîchissement : la progression n'apparaît dans aucune liste et change à chaque rang suivi.
+    public Task<Result> UpdatePatternProgressAsync(int projectId, Guid partId, int row) =>
+        row < 1
+            ? Task.FromResult(Result.Failure(Localizer.Get("Errors_InvalidPatternProgress")))
+            : ExecuteAsync($"Projects.UpdatePatternProgress({projectId})", () => repo.UpdatePatternProgressAsync(projectId, partId, row));
+
     private async Task<Result> CompleteProjectAsync(int projectId, IEnumerable<Wool> wools)
     {
         Logger.Log(DomainLogLevel.Information, $"Projects.Complete({projectId}) started.");

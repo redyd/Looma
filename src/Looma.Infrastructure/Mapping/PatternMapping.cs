@@ -22,6 +22,7 @@ public static class PatternMapping
             Projects = entity.Projects.Select(p => p.ToPatternProjectDomain()).ToList(),
             IsPersonal = entity.IsPersonal,
             Type = entity.Type,
+            Design = DesignJson.ReadDesign(entity.Design),
         };
 
     public static PatternProject ToPatternProjectDomain(this ProjectEntity entity) =>

@@ -3,6 +3,7 @@
 // See LICENSE in the project root for full license text.
 
 using Looma.Domain.Core;
+using Looma.Domain.Designer;
 
 namespace Looma.Domain.Entities;
 
@@ -20,4 +21,7 @@ public class Pattern
 
     public required IReadOnlyList<Document> Documents { get; init; }
     public required IReadOnlyList<PatternProject> Projects { get; init; }
+
+    /// <summary>Contenu conçu dans Looma ; null pour un patron externe.</summary>
+    public PatternDesign? Design { get; init; }
 }

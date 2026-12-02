@@ -15,4 +15,5 @@ public interface IProjectService
     Task<ResultT<Project>> AddAsync(CreateProjectRequest request);
     Task<ResultT<Project>> UpdateAsync(UpdateProjectRequest request);
     Task<Result> DeleteAsync(int id);
+    Task<Result> UpdatePatternProgressAsync(int projectId, Guid partId, int row);
 }

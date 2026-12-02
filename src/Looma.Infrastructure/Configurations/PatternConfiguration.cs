@@ -20,5 +20,6 @@ public class PatternConfiguration : IEntityTypeConfiguration<PatternEntity>
         builder.Property(p => p.EndDate).HasColumnType("TEXT");
         builder.Property(p => p.IsPersonal).IsRequired();
         builder.Property(p => p.Type).HasConversion<string>().IsRequired();
+        builder.Property(p => p.Design).HasColumnType("TEXT");
     }
 }

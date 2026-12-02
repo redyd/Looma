@@ -63,6 +63,9 @@ namespace Looma.Infrastructure.Migrations
                     b.Property<DateOnly?>("BeginDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Design")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateOnly?>("EndDate")
                         .HasColumnType("TEXT");
 
@@ -112,6 +115,9 @@ namespace Looma.Infrastructure.Migrations
 
                     b.Property<int?>("PatternId")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("PatternProgress")
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");

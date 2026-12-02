@@ -14,6 +14,7 @@ public class ProjectConfiguration : IEntityTypeConfiguration<ProjectEntity>
     {
         builder.HasKey(p => p.ProjectId);
         builder.Property(p => p.Name).IsRequired();
+        builder.Property(p => p.PatternProgress).HasColumnType("TEXT");
         builder
             .HasOne(p => p.PatternEntity)
             .WithMany(p => p.Projects)

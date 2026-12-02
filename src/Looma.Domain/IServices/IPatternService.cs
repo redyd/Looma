@@ -3,6 +3,7 @@
 // See LICENSE in the project root for full license text.
 
 using Looma.Domain.Core;
+using Looma.Domain.Designer;
 using Looma.Domain.Entities;
 using Looma.Domain.Request;
 
@@ -14,6 +15,7 @@ public interface IPatternService
     Task<ResultT<Pattern>> GetByIdAsync(int id);
     Task<ResultT<Pattern>> AddAsync(CreatePatternRequest request);
     Task<ResultT<Pattern>> UpdateAsync(UpdatePatternRequest request);
+    Task<ResultT<Pattern>> UpdateDesignAsync(int patternId, PatternDesign? design);
     Task<Result> AddDocumentAsync(int patternId, Guid documentId);
     Task<Result> RemoveDocumentAsync(int patternId, Guid documentId);
     Task<Result> DeleteAsync(int id);

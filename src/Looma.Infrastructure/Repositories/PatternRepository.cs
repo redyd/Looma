@@ -3,6 +3,7 @@
 // See LICENSE in the project root for full license text.
 
 using Looma.Domain.Core;
+using Looma.Domain.Designer;
 using Looma.Domain.Entities;
 using Looma.Domain.Repositories;
 using Looma.Domain.Request;
@@ -136,6 +137,27 @@ public class PatternRepository(LoomaDbContext context, AppPaths pathManager) : I
         }
     }
 
+    public async Task<ResultT<Pattern>> UpdateDesignAsync(int patternId, PatternDesign? design)
+    {
+        try
+        {
+            var entity = await context.Patterns
+                .Include(p => p.Documents)
+                .Include(p => p.Projects)
+                .FirstOrDefaultAsync(p => p.PatternId == patternId);
+            if (entity is null)
+                return ResultT<Pattern>.NotFound(Localizer.Format("Errors_PatternNotFound", patternId));
+
+            entity.Design = DesignJson.WriteDesign(design);
+            await context.SaveChangesAsync();
+            return ResultT<Pattern>.Ok(ApplyFileMetadata(entity.ToDomain()));
+        }
+        catch (Exception ex)
+        {
+            return ResultT<Pattern>.Failure(Localizer.Format("Errors_UnableToUpdatePattern", patternId, ex.Message));
+        }
+    }
+
     public async Task<Result> AddDocumentAsync(int patternId, Guid documentId)
     {
         try
@@ -245,7 +267,8 @@ public class PatternRepository(LoomaDbContext context, AppPaths pathManager) : I
             IsPersonal = pattern.IsPersonal,
             Type = pattern.Type,
             BeginDate = pattern.BeginDate,
-            EndDate = pattern.EndDate
+            EndDate = pattern.EndDate,
+            Design = pattern.Design
         };
 
     private Document ApplyFileMetadata(Document document)

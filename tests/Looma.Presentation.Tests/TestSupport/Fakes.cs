@@ -321,6 +321,14 @@ internal sealed class FakePatternService : IPatternService
         return Task.FromResult(UpdateResult);
     }
 
+    public List<(int PatternId, Looma.Domain.Designer.PatternDesign? Design)> DesignUpdates { get; } = [];
+
+    public Task<ResultT<Pattern>> UpdateDesignAsync(int patternId, Looma.Domain.Designer.PatternDesign? design)
+    {
+        DesignUpdates.Add((patternId, design));
+        return Task.FromResult(UpdateResult);
+    }
+
     public Task<Result> AddDocumentAsync(int patternId, Guid documentId) => Task.FromResult(AddDocumentResult);
     public Task<Result> RemoveDocumentAsync(int patternId, Guid documentId) => Task.FromResult(RemoveDocumentResult);
 
@@ -368,6 +376,14 @@ internal sealed class FakeProjectService : IProjectService
     {
         DeleteIds.Add(id);
         return Task.FromResult(DeleteResult);
+    }
+
+    public List<(int ProjectId, Guid PartId, int Row)> ProgressUpdates { get; } = [];
+
+    public Task<Result> UpdatePatternProgressAsync(int projectId, Guid partId, int row)
+    {
+        ProgressUpdates.Add((projectId, partId, row));
+        return Task.FromResult(Result.Ok());
     }
 }
 

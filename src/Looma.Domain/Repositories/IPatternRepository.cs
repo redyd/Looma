@@ -3,6 +3,7 @@
 // See LICENSE in the project root for full license text.
 
 using Looma.Domain.Core;
+using Looma.Domain.Designer;
 using Looma.Domain.Entities;
 using Looma.Domain.Request;
 
@@ -36,6 +37,11 @@ public interface IPatternRepository
     /// <param name="request">The request containing the updated pattern's information.</param>
     /// <returns>The updated pattern wrapped in a ResultT.</returns>
     Task<ResultT<Pattern>> UpdateAsync(UpdatePatternRequest request);
+
+    /// <summary>
+    /// Replaces the designed content of a pattern (null removes it).
+    /// </summary>
+    Task<ResultT<Pattern>> UpdateDesignAsync(int patternId, PatternDesign? design);
 
     /// <summary>
     /// Adds a document to a pattern in the database.

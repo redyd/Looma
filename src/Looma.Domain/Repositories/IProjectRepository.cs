@@ -43,4 +43,9 @@ public interface IProjectRepository
     /// <param name="id">The ID of the project to delete.</param>
     /// <returns>A Result indicating the success or failure of the operation.</returns>
     Task<Result> DeleteAsync(int id);
+
+    /// <summary>
+    /// Stores the current physical row of a pattern part while following the project's pattern.
+    /// </summary>
+    Task<Result> UpdatePatternProgressAsync(int projectId, Guid partId, int row);
 }

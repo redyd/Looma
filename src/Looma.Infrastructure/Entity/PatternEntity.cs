@@ -16,6 +16,9 @@ public class PatternEntity
     public DateOnly? EndDate { get; set; }
     public PatternType Type { get; set; }
     public bool IsPersonal { get; set; }
+
+    /// <summary>JSON versionné du <c>PatternDesign</c> (cf. <c>DesignJson</c>) ; null = patron externe.</summary>
+    public string? Design { get; set; }
     
     // RELATIONS
     public ICollection<DocumentEntity> Documents { get; set; } = new List<DocumentEntity>();
