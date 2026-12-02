@@ -1616,4 +1616,142 @@
   <data name="Settings_Notifications_UnableToOpenSupportLink" xml:space="preserve">
     <value>Impossible d'ouvrir le lien de soutien : {0}</value>
   </data>
+  <data name="Designer_Errors_EmptyRow" xml:space="preserve">
+    <value>Rang vide</value>
+  </data>
+  <data name="Designer_Errors_UnknownStitch" xml:space="preserve">
+    <value>Point inconnu : « {0} ». Points disponibles : {1}</value>
+  </data>
+  <data name="Designer_Errors_MissingParen" xml:space="preserve">
+    <value>« ) » manquant</value>
+  </data>
+  <data name="Designer_Errors_MissingRepeatCount" xml:space="preserve">
+    <value>Nombre de répétitions manquant après « ) » : « x6 » ou « xfin »</value>
+  </data>
+  <data name="Designer_Errors_MissingQuote" xml:space="preserve">
+    <value>Guillemet fermant manquant</value>
+  </data>
+  <data name="Designer_Errors_IncDecRange" xml:space="preserve">
+    <value>« {0} » : le nombre de mailles d'une augmentation/diminution va de 2 à 9</value>
+  </data>
+  <data name="Designer_Errors_Unexpected" xml:space="preserve">
+    <value>« {0} » inattendu</value>
+  </data>
+  <data name="Designer_Errors_UnexpectedChar" xml:space="preserve">
+    <value>Caractère inattendu : « {0} »</value>
+  </data>
+  <data name="Designer_Errors_StitchCountAtLeastOne" xml:space="preserve">
+    <value>Le nombre de mailles doit être au moins 1</value>
+  </data>
+  <data name="Designer_Errors_RowIncomplete" xml:space="preserve">
+    <value>Rang incomplet</value>
+  </data>
+  <data name="Designer_Errors_StitchExpectedAfter" xml:space="preserve">
+    <value>Point attendu après « {0} »</value>
+  </data>
+  <data name="Designer_Errors_RepeatAtLeastOne" xml:space="preserve">
+    <value>Il faut au moins 1 répétition</value>
+  </data>
+  <data name="Designer_Errors_RowTooLong" xml:space="preserve">
+    <value>Rang trop long (plus de {0} mailles)</value>
+  </data>
+  <data name="Designer_Errors_FillOnlyAtRowLevel" xml:space="preserve">
+    <value>« xfin » n'est possible qu'au niveau du rang</value>
+  </data>
+  <data name="Designer_Errors_SingleFill" xml:space="preserve">
+    <value>Un seul « xfin » par rang</value>
+  </data>
+  <data name="Designer_Errors_FillConsumesNothing" xml:space="preserve">
+    <value>« xfin » impossible : la répétition ne consomme aucune maille</value>
+  </data>
+  <data name="Designer_Errors_FillUneven" xml:space="preserve">
+    <value>La répétition de {0} m. ne tombe pas juste sur les {1} m. restantes</value>
+  </data>
+  <data name="Designer_Errors_CountMismatch" xml:space="preserve">
+    <value>Ce rang utilise {0} m. alors qu'il y en a {1}</value>
+  </data>
+  <data name="Designer_Errors_CountMismatchRow" xml:space="preserve">
+    <value>Ce rang utilise {0} m. alors qu'il y en a {1} (rang {2})</value>
+  </data>
+  <data name="Designer_Notation_Times" xml:space="preserve">
+    <value>{0} fois</value>
+  </data>
+  <data name="Designer_Notation_UntilEnd" xml:space="preserve">
+    <value>jusqu'à la fin</value>
+  </data>
+  <data name="Designer_Stitch_Ml" xml:space="preserve">
+    <value>maille en l'air</value>
+  </data>
+  <data name="Designer_Stitch_Mc" xml:space="preserve">
+    <value>maille coulée</value>
+  </data>
+  <data name="Designer_Stitch_Ms" xml:space="preserve">
+    <value>maille serrée</value>
+  </data>
+  <data name="Designer_Stitch_Db" xml:space="preserve">
+    <value>demi-bride</value>
+  </data>
+  <data name="Designer_Stitch_Br" xml:space="preserve">
+    <value>bride</value>
+  </data>
+  <data name="Designer_Stitch_Msar" xml:space="preserve">
+    <value>maille serrée dans le brin arrière</value>
+  </data>
+  <data name="Designer_Stitch_Msav" xml:space="preserve">
+    <value>maille serrée dans le brin avant</value>
+  </data>
+  <data name="Designer_Stitch_Brrav" xml:space="preserve">
+    <value>bride en relief avant</value>
+  </data>
+  <data name="Designer_Stitch_Brrar" xml:space="preserve">
+    <value>bride en relief arrière</value>
+  </data>
+  <data name="Designer_Stitch_Ecr" xml:space="preserve">
+    <value>maille écrevisse (ms de gauche à droite)</value>
+  </data>
+  <data name="Designer_Stitch_Pop" xml:space="preserve">
+    <value>pop-corn : 5 br dans la même maille, refermées ensemble</value>
+  </data>
+  <data name="Designer_Stitch_Picot" xml:space="preserve">
+    <value>picot : 3 ml refermées par 1 mc (ne compte pas)</value>
+  </data>
+  <data name="Designer_Stitch_Saut" xml:space="preserve">
+    <value>sauter 1 maille</value>
+  </data>
+  <data name="Designer_Stitch_End" xml:space="preserve">
+    <value>maille endroit</value>
+  </data>
+  <data name="Designer_Stitch_Env" xml:space="preserve">
+    <value>maille envers</value>
+  </data>
+  <data name="Designer_Stitch_KnitInc" xml:space="preserve">
+    <value>augmentation intercalaire</value>
+  </data>
+  <data name="Designer_Stitch_Jete" xml:space="preserve">
+    <value>jeté</value>
+  </data>
+  <data name="Designer_Stitch_K2tog" xml:space="preserve">
+    <value>2 mailles tricotées ensemble (diminution penchée à droite)</value>
+  </data>
+  <data name="Designer_Stitch_Ssk" xml:space="preserve">
+    <value>surjet simple (diminution penchée à gauche)</value>
+  </data>
+  <data name="Designer_Stitch_K3tog" xml:space="preserve">
+    <value>3 mailles tricotées ensemble</value>
+  </data>
+  <data name="Designer_Stitch_Slip" xml:space="preserve">
+    <value>glisser 1 maille sans la tricoter</value>
+  </data>
+  <data name="Designer_Stitch_Twisted" xml:space="preserve">
+    <value>maille endroit torse</value>
+  </data>
+  <data name="Designer_Stitch_BindOff" xml:space="preserve">
+    <value>rabattre 1 maille</value>
+  </data>
+  <data name="Designer_Stitch_Inc" xml:space="preserve">
+    <value>augmentation : {0} {1} dans la même maille</value>
+  </data>
+  <data name="Designer_Stitch_Dec" xml:space="preserve">
+    <value>diminution : {0} {1} écoulées ensemble</value>
+  </data>
 </root>

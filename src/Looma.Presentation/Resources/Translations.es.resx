@@ -1616,4 +1616,142 @@
   <data name="Settings_Notifications_UnableToOpenSupportLink" xml:space="preserve">
     <value>No se puede abrir el enlace de apoyo: {0}</value>
   </data>
+  <data name="Designer_Errors_EmptyRow" xml:space="preserve">
+    <value>Fila vacía</value>
+  </data>
+  <data name="Designer_Errors_UnknownStitch" xml:space="preserve">
+    <value>Punto desconocido: «{0}». Puntos disponibles: {1}</value>
+  </data>
+  <data name="Designer_Errors_MissingParen" xml:space="preserve">
+    <value>Falta «)»</value>
+  </data>
+  <data name="Designer_Errors_MissingRepeatCount" xml:space="preserve">
+    <value>Falta el número de repeticiones tras «)»: «x6» o «xfin»</value>
+  </data>
+  <data name="Designer_Errors_MissingQuote" xml:space="preserve">
+    <value>Falta la comilla de cierre</value>
+  </data>
+  <data name="Designer_Errors_IncDecRange" xml:space="preserve">
+    <value>«{0}»: un aumento/disminución va de 2 a 9 puntos</value>
+  </data>
+  <data name="Designer_Errors_Unexpected" xml:space="preserve">
+    <value>«{0}» inesperado</value>
+  </data>
+  <data name="Designer_Errors_UnexpectedChar" xml:space="preserve">
+    <value>Carácter inesperado: «{0}»</value>
+  </data>
+  <data name="Designer_Errors_StitchCountAtLeastOne" xml:space="preserve">
+    <value>El número de puntos debe ser al menos 1</value>
+  </data>
+  <data name="Designer_Errors_RowIncomplete" xml:space="preserve">
+    <value>Fila incompleta</value>
+  </data>
+  <data name="Designer_Errors_StitchExpectedAfter" xml:space="preserve">
+    <value>Se esperaba un punto tras «{0}»</value>
+  </data>
+  <data name="Designer_Errors_RepeatAtLeastOne" xml:space="preserve">
+    <value>Se necesita al menos 1 repetición</value>
+  </data>
+  <data name="Designer_Errors_RowTooLong" xml:space="preserve">
+    <value>Fila demasiado larga (más de {0} puntos)</value>
+  </data>
+  <data name="Designer_Errors_FillOnlyAtRowLevel" xml:space="preserve">
+    <value>«xfin» solo es posible a nivel de fila</value>
+  </data>
+  <data name="Designer_Errors_SingleFill" xml:space="preserve">
+    <value>Solo un «xfin» por fila</value>
+  </data>
+  <data name="Designer_Errors_FillConsumesNothing" xml:space="preserve">
+    <value>«xfin» imposible: la repetición no consume ningún punto</value>
+  </data>
+  <data name="Designer_Errors_FillUneven" xml:space="preserve">
+    <value>La repetición de {0} p. no encaja exactamente en los {1} p. restantes</value>
+  </data>
+  <data name="Designer_Errors_CountMismatch" xml:space="preserve">
+    <value>Esta fila usa {0} p. pero hay {1}</value>
+  </data>
+  <data name="Designer_Errors_CountMismatchRow" xml:space="preserve">
+    <value>Esta fila usa {0} p. pero hay {1} (fila {2})</value>
+  </data>
+  <data name="Designer_Notation_Times" xml:space="preserve">
+    <value>{0} veces</value>
+  </data>
+  <data name="Designer_Notation_UntilEnd" xml:space="preserve">
+    <value>hasta el final</value>
+  </data>
+  <data name="Designer_Stitch_Ml" xml:space="preserve">
+    <value>cadeneta</value>
+  </data>
+  <data name="Designer_Stitch_Mc" xml:space="preserve">
+    <value>punto raso</value>
+  </data>
+  <data name="Designer_Stitch_Ms" xml:space="preserve">
+    <value>punto bajo</value>
+  </data>
+  <data name="Designer_Stitch_Db" xml:space="preserve">
+    <value>punto medio alto</value>
+  </data>
+  <data name="Designer_Stitch_Br" xml:space="preserve">
+    <value>punto alto</value>
+  </data>
+  <data name="Designer_Stitch_Msar" xml:space="preserve">
+    <value>punto bajo por la hebra trasera</value>
+  </data>
+  <data name="Designer_Stitch_Msav" xml:space="preserve">
+    <value>punto bajo por la hebra delantera</value>
+  </data>
+  <data name="Designer_Stitch_Brrav" xml:space="preserve">
+    <value>punto alto en relieve por delante</value>
+  </data>
+  <data name="Designer_Stitch_Brrar" xml:space="preserve">
+    <value>punto alto en relieve por detrás</value>
+  </data>
+  <data name="Designer_Stitch_Ecr" xml:space="preserve">
+    <value>punto cangrejo (punto bajo de izquierda a derecha)</value>
+  </data>
+  <data name="Designer_Stitch_Pop" xml:space="preserve">
+    <value>punto palomita: 5 puntos altos en el mismo punto, cerrados juntos</value>
+  </data>
+  <data name="Designer_Stitch_Picot" xml:space="preserve">
+    <value>piquito: 3 cadenetas cerradas con 1 punto raso (no cuenta)</value>
+  </data>
+  <data name="Designer_Stitch_Saut" xml:space="preserve">
+    <value>saltar 1 punto</value>
+  </data>
+  <data name="Designer_Stitch_End" xml:space="preserve">
+    <value>punto derecho</value>
+  </data>
+  <data name="Designer_Stitch_Env" xml:space="preserve">
+    <value>punto revés</value>
+  </data>
+  <data name="Designer_Stitch_KnitInc" xml:space="preserve">
+    <value>aumento intercalado</value>
+  </data>
+  <data name="Designer_Stitch_Jete" xml:space="preserve">
+    <value>lazada</value>
+  </data>
+  <data name="Designer_Stitch_K2tog" xml:space="preserve">
+    <value>2 puntos juntos (disminución inclinada a la derecha)</value>
+  </data>
+  <data name="Designer_Stitch_Ssk" xml:space="preserve">
+    <value>disminución sencilla (inclinada a la izquierda)</value>
+  </data>
+  <data name="Designer_Stitch_K3tog" xml:space="preserve">
+    <value>3 puntos juntos</value>
+  </data>
+  <data name="Designer_Stitch_Slip" xml:space="preserve">
+    <value>deslizar 1 punto</value>
+  </data>
+  <data name="Designer_Stitch_Twisted" xml:space="preserve">
+    <value>punto derecho retorcido</value>
+  </data>
+  <data name="Designer_Stitch_BindOff" xml:space="preserve">
+    <value>cerrar 1 punto</value>
+  </data>
+  <data name="Designer_Stitch_Inc" xml:space="preserve">
+    <value>aumento: {0} {1} en el mismo punto</value>
+  </data>
+  <data name="Designer_Stitch_Dec" xml:space="preserve">
+    <value>disminución: {0} {1} cerrados juntos</value>
+  </data>
 </root>

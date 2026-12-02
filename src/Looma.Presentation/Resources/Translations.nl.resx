@@ -1616,4 +1616,142 @@
   <data name="Settings_Notifications_UnableToOpenSupportLink" xml:space="preserve">
     <value>Kan de ondersteuningslink niet openen: {0}</value>
   </data>
+  <data name="Designer_Errors_EmptyRow" xml:space="preserve">
+    <value>Lege rij</value>
+  </data>
+  <data name="Designer_Errors_UnknownStitch" xml:space="preserve">
+    <value>Onbekende steek: "{0}". Beschikbare steken: {1}</value>
+  </data>
+  <data name="Designer_Errors_MissingParen" xml:space="preserve">
+    <value>Ontbrekende ")"</value>
+  </data>
+  <data name="Designer_Errors_MissingRepeatCount" xml:space="preserve">
+    <value>Aantal herhalingen ontbreekt na ")": "x6" of "xfin"</value>
+  </data>
+  <data name="Designer_Errors_MissingQuote" xml:space="preserve">
+    <value>Afsluitend aanhalingsteken ontbreekt</value>
+  </data>
+  <data name="Designer_Errors_IncDecRange" xml:space="preserve">
+    <value>"{0}": een meerdering/mindering telt 2 tot 9 steken</value>
+  </data>
+  <data name="Designer_Errors_Unexpected" xml:space="preserve">
+    <value>Onverwacht "{0}"</value>
+  </data>
+  <data name="Designer_Errors_UnexpectedChar" xml:space="preserve">
+    <value>Onverwacht teken: "{0}"</value>
+  </data>
+  <data name="Designer_Errors_StitchCountAtLeastOne" xml:space="preserve">
+    <value>Het aantal steken moet minstens 1 zijn</value>
+  </data>
+  <data name="Designer_Errors_RowIncomplete" xml:space="preserve">
+    <value>Onvolledige rij</value>
+  </data>
+  <data name="Designer_Errors_StitchExpectedAfter" xml:space="preserve">
+    <value>Steek verwacht na "{0}"</value>
+  </data>
+  <data name="Designer_Errors_RepeatAtLeastOne" xml:space="preserve">
+    <value>Minstens 1 herhaling nodig</value>
+  </data>
+  <data name="Designer_Errors_RowTooLong" xml:space="preserve">
+    <value>Rij te lang (meer dan {0} steken)</value>
+  </data>
+  <data name="Designer_Errors_FillOnlyAtRowLevel" xml:space="preserve">
+    <value>"xfin" kan alleen op rijniveau</value>
+  </data>
+  <data name="Designer_Errors_SingleFill" xml:space="preserve">
+    <value>Slechts één "xfin" per rij</value>
+  </data>
+  <data name="Designer_Errors_FillConsumesNothing" xml:space="preserve">
+    <value>"xfin" onmogelijk: de herhaling gebruikt geen steken</value>
+  </data>
+  <data name="Designer_Errors_FillUneven" xml:space="preserve">
+    <value>De herhaling van {0} st. past niet precies op de resterende {1} st.</value>
+  </data>
+  <data name="Designer_Errors_CountMismatch" xml:space="preserve">
+    <value>Deze rij gebruikt {0} st. terwijl er {1} zijn</value>
+  </data>
+  <data name="Designer_Errors_CountMismatchRow" xml:space="preserve">
+    <value>Deze rij gebruikt {0} st. terwijl er {1} zijn (rij {2})</value>
+  </data>
+  <data name="Designer_Notation_Times" xml:space="preserve">
+    <value>{0} keer</value>
+  </data>
+  <data name="Designer_Notation_UntilEnd" xml:space="preserve">
+    <value>tot het einde</value>
+  </data>
+  <data name="Designer_Stitch_Ml" xml:space="preserve">
+    <value>losse</value>
+  </data>
+  <data name="Designer_Stitch_Mc" xml:space="preserve">
+    <value>halve vaste</value>
+  </data>
+  <data name="Designer_Stitch_Ms" xml:space="preserve">
+    <value>vaste</value>
+  </data>
+  <data name="Designer_Stitch_Db" xml:space="preserve">
+    <value>half stokje</value>
+  </data>
+  <data name="Designer_Stitch_Br" xml:space="preserve">
+    <value>stokje</value>
+  </data>
+  <data name="Designer_Stitch_Msar" xml:space="preserve">
+    <value>vaste in de achterste lus</value>
+  </data>
+  <data name="Designer_Stitch_Msav" xml:space="preserve">
+    <value>vaste in de voorste lus</value>
+  </data>
+  <data name="Designer_Stitch_Brrav" xml:space="preserve">
+    <value>reliëfstokje voor</value>
+  </data>
+  <data name="Designer_Stitch_Brrar" xml:space="preserve">
+    <value>reliëfstokje achter</value>
+  </data>
+  <data name="Designer_Stitch_Ecr" xml:space="preserve">
+    <value>kreeftsteek (vaste van links naar rechts)</value>
+  </data>
+  <data name="Designer_Stitch_Pop" xml:space="preserve">
+    <value>popcornsteek: 5 stokjes in dezelfde steek, samen gesloten</value>
+  </data>
+  <data name="Designer_Stitch_Picot" xml:space="preserve">
+    <value>picot: 3 lossen gesloten met 1 halve vaste (telt niet)</value>
+  </data>
+  <data name="Designer_Stitch_Saut" xml:space="preserve">
+    <value>1 steek overslaan</value>
+  </data>
+  <data name="Designer_Stitch_End" xml:space="preserve">
+    <value>rechte steek</value>
+  </data>
+  <data name="Designer_Stitch_Env" xml:space="preserve">
+    <value>averechte steek</value>
+  </data>
+  <data name="Designer_Stitch_KnitInc" xml:space="preserve">
+    <value>meerdering tussen de steken</value>
+  </data>
+  <data name="Designer_Stitch_Jete" xml:space="preserve">
+    <value>omslag</value>
+  </data>
+  <data name="Designer_Stitch_K2tog" xml:space="preserve">
+    <value>2 steken samen breien (naar rechts hellende mindering)</value>
+  </data>
+  <data name="Designer_Stitch_Ssk" xml:space="preserve">
+    <value>overhaling (naar links hellende mindering)</value>
+  </data>
+  <data name="Designer_Stitch_K3tog" xml:space="preserve">
+    <value>3 steken samen breien</value>
+  </data>
+  <data name="Designer_Stitch_Slip" xml:space="preserve">
+    <value>1 steek afhalen</value>
+  </data>
+  <data name="Designer_Stitch_Twisted" xml:space="preserve">
+    <value>gedraaide rechte steek</value>
+  </data>
+  <data name="Designer_Stitch_BindOff" xml:space="preserve">
+    <value>1 steek afkanten</value>
+  </data>
+  <data name="Designer_Stitch_Inc" xml:space="preserve">
+    <value>meerdering: {0} {1} in dezelfde steek</value>
+  </data>
+  <data name="Designer_Stitch_Dec" xml:space="preserve">
+    <value>mindering: {0} {1} samen afgewerkt</value>
+  </data>
 </root>
