@@ -21,4 +21,5 @@ public class ThemeOverrideDto
     public ElementColors? Elements { get; set; }
     public NotificationColors? Notifications { get; set; }
     public ChartColors? Charts { get; set; }
+    public SheetColors? Sheet { get; set; }
 }

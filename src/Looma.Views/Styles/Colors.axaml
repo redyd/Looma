@@ -187,6 +187,18 @@
     <SolidColorBrush x:Key="ChartSeries7Brush">#0891B2</SolidColorBrush>
     <SolidColorBrush x:Key="ChartSeries8Brush">#9333EA</SolidColorBrush>
 
+    <!-- Fiche patron (aperçu A4 + PDF) : couleurs du papier -->
+    <SolidColorBrush x:Key="SheetPaperBrush">#FFFFFF</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetPageEdgeBrush">#28000000</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetTextBrush">#4A4A4A</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetMutedTextBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetAccentBrush">#DB2777</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetFaintBrush">#A89BA0</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetErrorBrush">#DC2626</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetErrorFillBrush">#FEE2E2</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetRuleBrush">#FBCFE8</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetGuideBrush">#F9A8D4</SolidColorBrush>
+
     <!-- Notifications -->
     <SolidColorBrush x:Key="NotificationTitleForegroundBrush">#4A4A4A</SolidColorBrush>
     <SolidColorBrush x:Key="NotificationMessageForegroundBrush">#4A4A4A</SolidColorBrush>

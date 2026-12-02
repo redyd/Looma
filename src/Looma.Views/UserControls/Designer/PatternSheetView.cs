@@ -21,6 +21,7 @@ public sealed class PatternSheetView : Control
         AvaloniaProperty.Register<PatternSheetView, SheetDocument?>(nameof(Document));
 
     private IReadOnlyList<SKPicture> _pages = [];
+    private SheetPalette _palette = DesignerPalettes.Sheet();
 
     static PatternSheetView()
     {
@@ -36,9 +37,20 @@ public sealed class PatternSheetView : Control
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        if (change.Property != DocumentProperty) return;
+        if (change.Property == DocumentProperty) Repaginate();
+    }
+
+    public PatternSheetView()
+    {
+        ResourcesChanged += (_, _) => Repaginate(); // thème JSON appliqué depuis les paramètres
+    }
+
+    private void Repaginate()
+    {
+        _palette = DesignerPalettes.Sheet();
         // les anciennes pages peuvent encore être dans une opération de dessin en cours : on laisse le GC les libérer
-        _pages = Document is { } doc ? SheetPainter.Paginate(doc) : [];
+        _pages = Document is { } doc ? SheetPainter.Paginate(doc, _palette) : [];
+        InvalidateMeasure();
         InvalidateVisual();
     }
 
@@ -53,10 +65,10 @@ public sealed class PatternSheetView : Control
 
     public override void Render(DrawingContext context)
     {
-        if (_pages.Count > 0) context.Custom(new DrawOperation(new Rect(Bounds.Size), _pages, Scale(Bounds.Width)));
+        if (_pages.Count > 0) context.Custom(new DrawOperation(new Rect(Bounds.Size), _pages, Scale(Bounds.Width), _palette));
     }
 
-    private sealed class DrawOperation(Rect bounds, IReadOnlyList<SKPicture> pages, double scale) : ICustomDrawOperation
+    private sealed class DrawOperation(Rect bounds, IReadOnlyList<SKPicture> pages, double scale, SheetPalette palette) : ICustomDrawOperation
     {
         public Rect Bounds => bounds;
 
@@ -72,9 +84,9 @@ public sealed class PatternSheetView : Control
             using var lease = feature.Lease();
             var canvas = lease.SkCanvas;
             using var paper = new SKPaint();
-            paper.Color = SKColors.White;
+            paper.Color = palette.Paper;
             using var edge = new SKPaint();
-            edge.Color = SKColors.Black.WithAlpha(40);
+            edge.Color = palette.Edge;
             edge.Style = SKPaintStyle.Stroke;
             canvas.Save();
             canvas.ClipRect(bounds.ToSKRect());

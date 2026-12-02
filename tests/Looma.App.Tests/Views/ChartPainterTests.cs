@@ -41,7 +41,7 @@ public class ChartPainterTests
             canvas.Clear(SKColors.White);
             canvas.Scale(scale);
             canvas.Translate(-b.Left, -b.Top);
-            ChartPainter.Paint(canvas, model, tech, ChartPalette.Default, focus: name == "bear" ? 3 : null);
+            ChartPainter.Paint(canvas, model, tech, DesignerPalettes.Sheet().Chart, focus: name == "bear" ? 3 : null);
         }
 
         bitmap.Pixels.Count(p => p != SKColors.White).Should().BeGreaterThan(bitmap.Pixels.Length / 100);

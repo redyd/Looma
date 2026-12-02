@@ -13,7 +13,7 @@ namespace Looma.Views.UserControls.Designer;
 /// <summary>
 /// Met en page une <see cref="SheetDocument"/> sur des pages A4 (points PDF, marges 15 mm).
 /// Une seule mise en page pour l'aperçu à l'écran et l'export PDF : ce qu'on voit est ce qui s'imprime.
-/// La fiche est du papier : couleurs fixes (<see cref="ChartPalette.Default"/>), indépendantes du thème.
+/// La fiche est du papier : couleurs des clés <c>Sheet*</c> du thème (<see cref="SheetPalette"/>).
 /// </summary>
 public static class SheetPainter
 {
@@ -27,12 +27,9 @@ public static class SheetPainter
     private const float LineFactor = 1.4f;
     private const float MaxChartUnit = 14; // points par maille au plus
 
-    private static readonly ChartPalette Palette = ChartPalette.Default;
-    private static readonly SKColor Ink = Palette.Text;
-    private static readonly SKColor Rule = SKColor.Parse("#fbcfe8");
 
     /// <summary>Pages de la fiche, chacune enregistrée comme une image vectorielle (à disposer par l'appelant).</summary>
-    public static IReadOnlyList<SKPicture> Paginate(SheetDocument doc)
+    public static IReadOnlyList<SKPicture> Paginate(SheetDocument doc, SheetPalette palette)
     {
         var pages = new List<SKPicture>();
         using var recorder = new SKPictureRecorder();
@@ -62,10 +59,10 @@ public static class SheetPainter
             switch (block)
             {
                 case SheetTitle t:
-                    DrawLine(canvas, [new SheetRun(t.Kicker, Tone: SheetTone.Accent)], Margin, ref y, SmallSize, paint);
-                    DrawLine(canvas, [new SheetRun(t.Title, Bold: true, Tone: SheetTone.Accent)], Margin, ref y, 22, paint);
+                    DrawLine(canvas, palette, [new SheetRun(t.Kicker, Tone: SheetTone.Accent)], Margin, ref y, SmallSize, paint);
+                    DrawLine(canvas, palette, [new SheetRun(t.Title, Bold: true, Tone: SheetTone.Accent)], Margin, ref y, 22, paint);
                     y += 4;
-                    paint.Color = Rule;
+                    paint.Color = palette.Rule;
                     canvas.DrawRect(Margin, y, ContentWidth, 1.5f, paint);
                     y += 14;
                     break;
@@ -73,8 +70,8 @@ public static class SheetPainter
                 case SheetHeading h:
                     Reserve(BodySize * LineFactor * 4); // pas de titre seul en bas de page
                     y += 8;
-                    DrawLine(canvas, [new SheetRun(h.Text, Bold: true, Tone: SheetTone.Accent)], Margin, ref y, 13, paint);
-                    paint.Color = Rule;
+                    DrawLine(canvas, palette, [new SheetRun(h.Text, Bold: true, Tone: SheetTone.Accent)], Margin, ref y, 13, paint);
+                    paint.Color = palette.Rule;
                     canvas.DrawRect(Margin, y + 1, ContentWidth, 0.8f, paint);
                     y += 7;
                     break;
@@ -84,7 +81,7 @@ public static class SheetPainter
                     foreach (var line in Wrap(p.Runs, size, ContentWidth - (float)p.Indent))
                     {
                         Reserve(size * LineFactor);
-                        DrawLine(canvas, line, Margin + (float)p.Indent, ref y, size, paint);
+                        DrawLine(canvas, palette, line, Margin + (float)p.Indent, ref y, size, paint);
                     }
                     y += 2;
                     break;
@@ -99,10 +96,10 @@ public static class SheetPainter
                         for (var j = i; j < Math.Min(i + 2, l.Stitches.Count); j++)
                         {
                             var x = Margin + (j - i) * half;
-                            DrawSymbolIcon(canvas, l.Technique, l.Stitches[j], new SKRect(x, y, x + 16, y + cell), paint);
+                            DrawSymbolIcon(canvas, palette, l.Technique, l.Stitches[j], new SKRect(x, y, x + 16, y + cell), paint);
                             var lines = Wrap([new SheetRun($"{l.Stitches[j].Abbr} : ", Bold: true), new SheetRun(l.Stitches[j].Name)], BodySize, half - 26);
                             var ly = y + Math.Max(0, (cell - lines.Count * BodySize * LineFactor) / 2);
-                            foreach (var line in lines) DrawLine(canvas, line, x + 20, ref ly, BodySize, paint);
+                            foreach (var line in lines) DrawLine(canvas, palette, line, x + 20, ref ly, BodySize, paint);
                             height = Math.Max(height, ly - y);
                         }
                         y += height;
@@ -139,26 +136,26 @@ public static class SheetPainter
                     var chartH = box.Height * chartUnit;
                     Reserve(chartH + 40);
                     var titleY = y;
-                    DrawLine(canvas, [new SheetRun(c.Name, Bold: true, Tone: SheetTone.Accent)], Margin, ref y, 11, paint);
+                    DrawLine(canvas, palette, [new SheetRun(c.Name, Bold: true, Tone: SheetTone.Accent)], Margin, ref y, 11, paint);
                     if (c.Dimensions is { } dims)
                     {
                         var dy = titleY;
                         var width = Measure(new SheetRun(dims, Tone: SheetTone.Muted), SmallSize);
-                        DrawLine(canvas, [new SheetRun(dims, Tone: SheetTone.Muted)], Margin + ContentWidth - width, ref dy, SmallSize, paint);
+                        DrawLine(canvas, palette, [new SheetRun(dims, Tone: SheetTone.Muted)], Margin + ContentWidth - width, ref dy, SmallSize, paint);
                     }
                     y += 4;
                     canvas.Save();
                     canvas.Translate(Margin + (ContentWidth - box.Width * chartUnit) / 2, y);
                     canvas.Scale(chartUnit);
                     canvas.Translate(-box.Left, -box.Top);
-                    ChartPainter.Paint(canvas, c.Model, c.Technique, Palette);
+                    ChartPainter.Paint(canvas, c.Model, c.Technique, palette.Chart);
                     canvas.Restore();
                     y += chartH + 4;
                     if (c.Note is { } note)
                         foreach (var line in Wrap([new SheetRun(note, Tone: SheetTone.Muted)], SmallSize, ContentWidth))
                         {
                             var lw = line.Sum(r => Measure(r, SmallSize));
-                            DrawLine(canvas, line, Margin + (ContentWidth - lw) / 2, ref y, SmallSize, paint);
+                            DrawLine(canvas, palette, line, Margin + (ContentWidth - lw) / 2, ref y, SmallSize, paint);
                         }
                     y += 14;
                     break;
@@ -169,9 +166,9 @@ public static class SheetPainter
     }
 
     /// <summary>Écrit la fiche en PDF vectoriel.</summary>
-    public static void WritePdf(SheetDocument doc, Stream stream)
+    public static void WritePdf(SheetDocument doc, Stream stream, SheetPalette palette)
     {
-        var pages = Paginate(doc);
+        var pages = Paginate(doc, palette);
         try
         {
             using var pdf = SKDocument.CreatePdf(stream, new SKDocumentPdfMetadata { Title = doc.Title, Creator = "Looma" });
@@ -198,12 +195,12 @@ public static class SheetPainter
 
     // ---------- texte ----------
 
-    private static SKColor ColorOf(SheetTone tone) => tone switch
+    private static SKColor ColorOf(SheetPalette palette, SheetTone tone) => tone switch
     {
-        SheetTone.Muted => Palette.Alternate,
-        SheetTone.Error => Palette.Error,
-        SheetTone.Accent => Palette.Accent,
-        _ => Ink
+        SheetTone.Muted => palette.Chart.Alternate,
+        SheetTone.Error => palette.Chart.Error,
+        SheetTone.Accent => palette.Chart.Accent,
+        _ => palette.Chart.Text
     };
 
     private static readonly ConcurrentDictionary<(bool, bool, int), SKTypeface> Typefaces = new();
@@ -279,7 +276,7 @@ public static class SheetPainter
             }
     }
 
-    private static void DrawLine(SKCanvas canvas, IReadOnlyList<SheetRun> runs, float x, ref float y, float size, SKPaint paint)
+    private static void DrawLine(SKCanvas canvas, SheetPalette palette, IReadOnlyList<SheetRun> runs, float x, ref float y, float size, SKPaint paint)
     {
         var baseline = y + size;
         foreach (var run in runs)
@@ -291,7 +288,7 @@ public static class SheetPainter
                 x += DotWidth;
             }
             using var font = FontOf(run, size);
-            paint.Color = ColorOf(run.Tone);
+            paint.Color = ColorOf(palette, run.Tone);
             canvas.DrawText(run.Text, x, baseline, SKTextAlign.Left, font, paint);
             x += font.MeasureText(run.Text);
         }
@@ -301,7 +298,7 @@ public static class SheetPainter
     // ---------- légende ----------
 
     /// <summary>Le symbole seul : case tricot, ou tige verticale (port de SymbolIcon du prototype).</summary>
-    private static void DrawSymbolIcon(SKCanvas canvas, PatternType tech, StitchDef stitch, SKRect box, SKPaint paint)
+    private static void DrawSymbolIcon(SKCanvas canvas, SheetPalette palette, PatternType tech, StitchDef stitch, SKRect box, SKPaint paint)
     {
         if (ChartSymbols.Of(tech, stitch.Abbr) is not { } def) return;
         canvas.Save();
@@ -315,16 +312,16 @@ public static class SheetPainter
             var s = box.Width;
             canvas.Translate(box.MidX, box.MidY);
             canvas.Scale(s);
-            paint.Color = SKColors.White;
+            paint.Color = palette.Paper;
             canvas.DrawRect(-0.5f, -0.5f, 1, 1, paint);
             stroke.StrokeWidth = 0.05f;
-            stroke.Color = Palette.Guide;
+            stroke.Color = palette.Chart.Guide;
             canvas.DrawRect(-0.5f, -0.5f, 1, 1, stroke);
             if (cellDef.Path.Length > 0)
             {
                 using var path = SKPath.ParseSvgPathData(cellDef.Path);
                 stroke.StrokeWidth = 0.08f;
-                stroke.Color = Ink;
+                stroke.Color = palette.Chart.Text;
                 canvas.DrawPath(path, cellDef.Fill ? paint : stroke);
             }
         }
@@ -340,7 +337,7 @@ public static class SheetPainter
             static List<ChartPoint> Legs(int n, double y) =>
                 Enumerable.Range(0, Math.Max(1, n)).Select(k => new ChartPoint(n > 1 ? -0.5 + (double)k / (n - 1) : 0, y)).ToList();
             ChartPainter.DrawSymbol(canvas, def, Legs(stitch.Consumes, baseY), Legs(stitch.Produces, baseY - h),
-                new ChartPoint(0, 1.5), new ChartPoint(1, 0), Palette.Accent, stroke, paint);
+                new ChartPoint(0, 1.5), new ChartPoint(1, 0), palette.Chart.Accent, stroke, paint);
         }
         canvas.Restore();
     }

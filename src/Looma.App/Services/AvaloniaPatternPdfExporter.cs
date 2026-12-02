@@ -35,11 +35,12 @@ public sealed class AvaloniaPatternPdfExporter(TranslationService translation) :
 
         // fichier temporaire puis renommage : jamais de PDF à moitié écrit à la place de l'ancien
         var temp = path + ".tmp";
+        var palette = DesignerPalettes.Sheet(); // ressources lues sur le thread UI
         try
         {
             await Task.Run(() =>
             {
-                using (var stream = File.Create(temp)) SheetPainter.WritePdf(document, stream);
+                using (var stream = File.Create(temp)) SheetPainter.WritePdf(document, stream, palette);
                 File.Move(temp, path, overwrite: true);
             });
             return ResultT<string?>.Ok(path);

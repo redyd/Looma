@@ -51,6 +51,7 @@ public class ThemeService
         ApplyGroup(resources, dto.Elements);
         ApplyGroup(resources, dto.Notifications);
         ApplyGroup(resources, dto.Charts);
+        ApplyGroup(resources, dto.Sheet);
     }
 
     public string? GetThemeName(string jsonPath)
@@ -173,7 +174,8 @@ public class ThemeService
             Ribbons = BuildGroup<RibbonColors>(resources),
             Elements = BuildGroup<ElementColors>(resources),
             Notifications = BuildGroup<NotificationColors>(resources),
-            Charts = BuildGroup<ChartColors>(resources)
+            Charts = BuildGroup<ChartColors>(resources),
+            Sheet = BuildGroup<SheetColors>(resources)
         };
     }
 
@@ -231,7 +233,8 @@ public class ThemeService
             typeof(RibbonColors),
             typeof(ElementColors),
             typeof(NotificationColors),
-            typeof(ChartColors)
+            typeof(ChartColors),
+            typeof(SheetColors)
         };
 
         return groupTypes.SelectMany(type => type.GetProperties().Select(prop => prop.Name));

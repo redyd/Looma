@@ -58,11 +58,11 @@ public sealed class SheetPainterTests : IDisposable
     public void Pdf_is_written_with_every_page()
     {
         var doc = Bear(extraRows: 80);
-        var pages = SheetPainter.Paginate(doc);
+        var pages = SheetPainter.Paginate(doc, DesignerPalettes.Sheet());
         pages.Count.Should().BeGreaterThan(1);
 
         using var stream = new MemoryStream();
-        SheetPainter.WritePdf(doc, stream);
+        SheetPainter.WritePdf(doc, stream, DesignerPalettes.Sheet());
         var pdf = System.Text.Encoding.ASCII.GetString(stream.ToArray());
         pdf.Should().StartWith("%PDF");
         System.Text.RegularExpressions.Regex.Count(pdf, @"/Type\s*/Page\b").Should().Be(pages.Count);

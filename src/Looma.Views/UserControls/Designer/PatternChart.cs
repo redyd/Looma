@@ -40,6 +40,7 @@ public sealed class PatternChart : Control
     public PatternChart()
     {
         ActualThemeVariantChanged += (_, _) => InvalidateVisual();
+        ResourcesChanged += (_, _) => InvalidateVisual(); // thème JSON appliqué depuis les paramètres
     }
 
     public ChartModel? Model
@@ -72,19 +73,7 @@ public sealed class PatternChart : Control
     public override void Render(DrawingContext context)
     {
         if (Model is { } model)
-            context.Custom(new DrawOperation(new Rect(Bounds.Size), model, Technique, FocusRow, UnitSize * Zoom, ThemePalette()));
-    }
-
-    // couleurs du thème ; les couleurs de fil restent celles du patron
-    private ChartPalette ThemePalette()
-    {
-        var d = ChartPalette.Default;
-        SKColor Brush(string key, SKColor fallback) =>
-            this.TryFindResource(key, ActualThemeVariant, out var r) && r is ISolidColorBrush b ? b.Color.ToSKColor() : fallback;
-        return new ChartPalette(
-            Brush("AccentBrush", d.Accent), Brush("TextSecondaryBrush", d.Alternate), Brush("ErrorBrush", d.Error),
-            Brush("FormHintForegroundBrush", d.Muted), Brush("BorderBrush", d.Guide), Brush("TextPrimaryBrush", d.Text),
-            Brush("TextOnPrimaryBrush", d.OnAccent), Brush("BackgroundCardBrush", d.Background));
+            context.Custom(new DrawOperation(new Rect(Bounds.Size), model, Technique, FocusRow, UnitSize * Zoom, DesignerPalettes.Screen(this)));
     }
 
     private sealed class DrawOperation(Rect bounds, ChartModel model, PatternType technique, int? focus, double scale, ChartPalette palette)

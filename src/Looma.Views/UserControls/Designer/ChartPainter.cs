@@ -10,16 +10,13 @@ using SkiaSharp;
 namespace Looma.Views.UserControls.Designer;
 
 /// <summary>
-/// Couleurs d'un diagramme. <see cref="Default"/> = couleurs fixes (PDF) ; à l'écran, le contrôle les prend dans le thème.
-/// <see cref="Alternate"/> = teintes alternées d'un rang à l'autre quand le rang n'a pas de couleur de fil.
+/// Couleurs d'un diagramme, toutes issues des clés du thème (<see cref="DesignerPalettes"/>).
+/// <see cref="Alternate"/> = teinte alternée d'un rang à l'autre quand le rang n'a pas de couleur de fil ;
+/// <see cref="ErrorFill"/> = fond d'une case tricot en erreur.
 /// </summary>
 public sealed record ChartPalette(
-    SKColor Accent, SKColor Alternate, SKColor Error, SKColor Muted, SKColor Guide, SKColor Text, SKColor OnAccent, SKColor Background)
-{
-    public static readonly ChartPalette Default = new(
-        SKColor.Parse("#db2777"), SKColor.Parse("#7a6e72"), SKColor.Parse("#dc2626"), SKColor.Parse("#a89ba0"),
-        SKColor.Parse("#f9a8d4"), SKColor.Parse("#4a4a4a"), SKColors.White, SKColors.White);
-}
+    SKColor Accent, SKColor Alternate, SKColor Error, SKColor ErrorFill, SKColor Muted, SKColor Guide, SKColor Text, SKColor OnAccent,
+    SKColor Background);
 
 /// <summary>
 /// Dessine un <see cref="ChartModel"/> sur un canvas Skia, en unités « maille » : l'appelant applique l'échelle
@@ -92,7 +89,7 @@ public static class ChartPainter
         {
             var rect = SKRect.Create((float)c.X, (float)c.Y, 1, 1);
             var yarn = YarnHex(c.Color);
-            fill.Color = Fade(c.Error ? SKColor.Parse("#fee2e2") : yarn.Alpha > 0 ? yarn.WithAlpha(115) : palette.Background, Op(c.Row));
+            fill.Color = Fade(c.Error ? palette.ErrorFill : yarn.Alpha > 0 ? yarn.WithAlpha(115) : palette.Background, Op(c.Row));
             canvas.DrawRect(rect, fill);
             Stroke(palette.Guide, 0.04f, Op(c.Row));
             canvas.DrawRect(rect, stroke);
