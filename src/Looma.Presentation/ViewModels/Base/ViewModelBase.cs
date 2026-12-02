@@ -8,7 +8,8 @@ using Looma.Presentation.Services;
 
 namespace Looma.Presentation.ViewModels.Base;
 
-public abstract class ViewModelBase : ObservableObject
+/// <summary>Base des écrans : <see cref="ObservableValidator"/> pour afficher les erreurs de saisie sous les champs.</summary>
+public abstract class ViewModelBase : ObservableValidator
 {
     public TranslationService Translation => TranslationService.Current;
 

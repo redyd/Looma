@@ -23,6 +23,7 @@
             <converters:EnumDisplayNameConverter x:Key="EnumDisplayName" />
             <converters:EnumToBoolConverter x:Key="EnumToBool" />
             <converters:StringToUriConverter x:Key="StringToUri" />
+            <converters:DateOffsetToDateConverter x:Key="DateOffsetToDate" />
         </ResourceDictionary>
     </Application.Resources>
 

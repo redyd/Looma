@@ -13,6 +13,8 @@ using Looma.Domain.Request;
 using Looma.Domain.IServices;
 using Looma.Presentation.ViewModels.Shared.Documents;
 
+using Looma.Presentation.Validation;
+
 namespace Looma.Presentation.ViewModels.Sections.Patterns;
 
 public partial class PatternsFormViewModel(
@@ -30,6 +32,8 @@ public partial class PatternsFormViewModel(
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+    [NotifyDataErrorInfo]
+    [RequiredField]
     public partial string Name { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -152,6 +156,9 @@ public partial class PatternsFormViewModel(
 
         OnPropertyChanged(nameof(IsCreateMode));
         OnPropertyChanged(nameof(IsEditMode));
+
+        // Un formulaire qui s'ouvre ne signale pas encore les champs vides.
+        ClearErrors();
     }
 
     public async Task InitEdit(int id, string name, string? url, string? note, PatternType? type, bool? isPersonal,
@@ -192,6 +199,9 @@ public partial class PatternsFormViewModel(
 
         OnPropertyChanged(nameof(IsCreateMode));
         OnPropertyChanged(nameof(IsEditMode));
+
+        // Un formulaire qui s'ouvre ne signale pas encore les champs vides.
+        ClearErrors();
     }
 
     private string BuildSuccessMessage(bool wasEdit, bool hasDocumentChanges) =>

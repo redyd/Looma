@@ -100,5 +100,5 @@ public sealed class MainViewModelTests
             updater,
             interaction);
 
-    private sealed class DummyPageViewModel : PageViewModelBase;
+    internal sealed class DummyPageViewModel : PageViewModelBase;
 }

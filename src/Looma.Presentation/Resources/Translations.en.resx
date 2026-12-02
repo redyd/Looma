@@ -2183,4 +2183,13 @@
   <data name="Designer_Mode_Label" xml:space="preserve">
     <value>Editing</value>
   </data>
+  <data name="Validation_Required" xml:space="preserve">
+    <value>This field is required.</value>
+  </data>
+  <data name="Validation_PositiveNumber" xml:space="preserve">
+    <value>Enter a number greater than 0.</value>
+  </data>
+  <data name="Documents_FileOptionalOnCreate" xml:space="preserve">
+    <value>(optional when creating)</value>
+  </data>
 </root>

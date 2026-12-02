@@ -7,11 +7,27 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:loc="clr-namespace:Looma.Views.Markup"
+             xmlns:u="https://irihi.tech/ursa"
              xmlns:vm="using:Looma.Presentation.ViewModels.Sections.Stocks"
              xmlns:cp="using:Avalonia.Controls"
              xmlns:system="clr-namespace:System;assembly=System.Runtime"
              x:Class="Looma.Views.Views.Sections.Stocks.WoolFormView"
              x:DataType="vm:WoolFormViewModel">
+
+    <DockPanel>
+        <!-- Barre d'actions toujours visible -->
+        <Border DockPanel.Dock="Bottom" Classes="form-footer">
+            <Panel Width="800" HorizontalAlignment="Center">
+        <StackPanel Classes="form-actions">
+            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                    Content="{loc:Loc Common_Cancel}"
+                    Command="{Binding CancelCommand}" />
+            <Button Theme="{DynamicResource SolidButton}"
+                    Content="{Binding Title}"
+                    Command="{Binding SaveCommand}" />
+        </StackPanel>
+            </Panel>
+        </Border>
 
     <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                   VerticalScrollBarVisibility="Auto">
@@ -29,6 +45,9 @@
                         <TextBlock Classes="form-subtitle"
                                    Text="{loc:Loc WoolForm_Subtitle}" />
                     </StackPanel>
+
+                    <u:Banner Type="Error" Classes="Bordered" Content="{Binding ErrorMessage}" Margin="0 0 0 8"
+                              IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
 
                     <!-- Section détails -->
                     <Border Classes="form-section">
@@ -78,9 +97,8 @@
                                     <StackPanel Orientation="Horizontal" Spacing="4">
                                         <TextBlock Classes="form-label" Text="{loc:Loc Common_Weight}" />
                                         <TextBlock Classes="field-required" Text="*" />
-                                        <TextBlock Classes="form-label" Opacity="0.5" Text="(g)" />
                                     </StackPanel>
-                                    <TextBox
+                                    <TextBox InnerRightContent="g"
                                              Text="{Binding Weight}"
                                              PlaceholderText="{loc:Loc Common_Example100}" />
                                 </StackPanel>
@@ -89,9 +107,8 @@
                                     <StackPanel Orientation="Horizontal" Spacing="4">
                                         <TextBlock Classes="form-label" Text="{loc:Loc Common_Length}" />
                                         <TextBlock Classes="field-required" Text="*" />
-                                        <TextBlock Classes="form-label" Opacity="0.5" Text="(m)" />
                                     </StackPanel>
-                                    <TextBox
+                                    <TextBox InnerRightContent="m"
                                              Text="{Binding Length}"
                                              PlaceholderText="{loc:Loc Common_Example200}" />
                                 </StackPanel>
@@ -102,7 +119,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                     <TextBlock Classes="form-label" Text="{loc:Loc WoolForm_NeedleSize}" />
                                     <TextBlock Classes="field-required" Text="*" />
-                                    <TextBlock Classes="form-label" Opacity="0.5" Text="(mm)" />
+                                    <TextBlock Classes="form-hint" VerticalAlignment="Center" Text="(mm)" />
                                 </StackPanel>
                                 <ComboBox
                                           ItemsSource="{Binding NeedleRanges}"
@@ -206,21 +223,10 @@
                     </Border>
 
                     <!-- Boutons -->
-                    <StackPanel Classes="form-actions">
-                        <TextBlock Classes="form-error"
-                                   Text="{Binding ErrorMessage}"
-                                   IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
-                                Content="{loc:Loc Common_Cancel}"
-                                Command="{Binding CancelCommand}" />
-                        <Button Theme="{DynamicResource SolidButton}"
-                                Content="{Binding Title}"
-                                Command="{Binding SaveCommand}" />
-                    </StackPanel>
-
                 </StackPanel>
             </Border>
 
         </StackPanel>
     </ScrollViewer>
+    </DockPanel>
 </UserControl>

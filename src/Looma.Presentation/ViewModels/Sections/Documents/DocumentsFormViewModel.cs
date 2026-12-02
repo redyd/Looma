@@ -10,6 +10,8 @@ using Looma.Presentation.Navigation;
 using Looma.Presentation.Notifications;
 using Looma.Presentation.ViewModels.Base;
 
+using Looma.Presentation.Validation;
+
 namespace Looma.Presentation.ViewModels.Sections.Documents;
 
 public partial class DocumentsFormViewModel(
@@ -22,6 +24,8 @@ public partial class DocumentsFormViewModel(
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+    [NotifyDataErrorInfo]
+    [RequiredField]
     public partial string Nickname { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -34,6 +38,9 @@ public partial class DocumentsFormViewModel(
         Title = Translation["DocumentsForm_EditTitle"];
         Nickname = nickname;
         SourcePath = null;
+
+        // Un formulaire qui s'ouvre ne signale pas encore les champs vides.
+        ClearErrors();
     }
 
     public string SelectedFileName =>

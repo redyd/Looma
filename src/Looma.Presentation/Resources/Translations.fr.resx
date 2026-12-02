@@ -2183,4 +2183,13 @@
   <data name="Designer_Mode_Label" xml:space="preserve">
     <value>Saisie</value>
   </data>
+  <data name="Validation_Required" xml:space="preserve">
+    <value>Ce champ est obligatoire.</value>
+  </data>
+  <data name="Validation_PositiveNumber" xml:space="preserve">
+    <value>Saisissez un nombre supérieur à 0.</value>
+  </data>
+  <data name="Documents_FileOptionalOnCreate" xml:space="preserve">
+    <value>(optionnel à la création)</value>
+  </data>
 </root>

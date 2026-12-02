@@ -14,6 +14,8 @@ using Looma.Presentation.Navigation;
 using Looma.Presentation.ViewModels.Base;
 using Looma.Domain.IServices;
 
+using Looma.Presentation.Validation;
+
 namespace Looma.Presentation.ViewModels.Sections.Stocks;
 
 public partial class WoolFormViewModel(INavigationService nav, IWoolService woolService, INotificationService notifications)
@@ -24,22 +26,32 @@ public partial class WoolFormViewModel(INavigationService nav, IWoolService wool
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+    [NotifyDataErrorInfo]
+    [RequiredField]
     public partial string Name { get; set; } = string.Empty;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+    [NotifyDataErrorInfo]
+    [RequiredField]
     public partial string Brand { get; set; } = string.Empty;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+    [NotifyDataErrorInfo]
+    [RequiredField]
     public partial string Material { get; set; } = string.Empty;
     
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+    [NotifyDataErrorInfo]
+    [PositiveNumber]
     public partial string Weight { get; set; } = string.Empty;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+    [NotifyDataErrorInfo]
+    [PositiveNumber]
     public partial string Length { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -96,6 +108,9 @@ public partial class WoolFormViewModel(INavigationService nav, IWoolService wool
         SelectedColor = Colors.Gray;
         AllColors.Clear();
         ErrorMessage = null;
+
+        // Un formulaire qui s'ouvre ne signale pas encore les champs vides.
+        ClearErrors();
     }
 
     public void InitEdit(Wool? wool)
@@ -132,6 +147,9 @@ public partial class WoolFormViewModel(INavigationService nav, IWoolService wool
         {
             SelectedColor = Colors.Gray;
         }
+
+        // Un formulaire qui s'ouvre ne signale pas encore les champs vides.
+        ClearErrors();
     }
 
     private bool CanSave() =>

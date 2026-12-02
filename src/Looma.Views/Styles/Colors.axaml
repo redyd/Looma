@@ -223,4 +223,6 @@
     <CornerRadius x:Key="LargeCornerRadius">16</CornerRadius>
     <Thickness x:Key="DefaultPadding">16,8</Thickness>
     <Thickness x:Key="LargePadding">20,12</Thickness>
+    <!-- Ursa : champ date bordé comme les autres champs -->
+    <Thickness x:Key="CalendarDatePickerBorderThickness">1</Thickness>
 </ResourceDictionary>

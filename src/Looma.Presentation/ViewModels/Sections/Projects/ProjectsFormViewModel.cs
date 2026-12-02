@@ -18,6 +18,8 @@ using Looma.Presentation.ViewModels.Base;
 using Looma.Presentation.ViewModels.Shared.Documents;
 using Looma.Presentation.ViewModels.Shared.Projects;
 
+using Looma.Presentation.Validation;
+
 namespace Looma.Presentation.ViewModels.Sections.Projects;
 
 public partial class ProjectsFormViewModel(
@@ -55,6 +57,8 @@ public partial class ProjectsFormViewModel(
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+    [NotifyDataErrorInfo]
+    [RequiredField]
     public partial string Name { get; set; } = string.Empty;
 
     [ObservableProperty] public partial Status Status { get; set; } = Status.InProgress;
@@ -114,6 +118,9 @@ public partial class ProjectsFormViewModel(
             Name = pattern.Name;
         }
         _ = LoadChoicesAsync();
+
+        // Un formulaire qui s'ouvre ne signale pas encore les champs vides.
+        ClearErrors();
     }
 
     public void InitEdit(Project project)
@@ -137,6 +144,9 @@ public partial class ProjectsFormViewModel(
             _selectedWoolIds.Add(woolId);
         InitImagesEdit(project);
         _ = LoadChoicesAsync();
+
+        // Un formulaire qui s'ouvre ne signale pas encore les champs vides.
+        ClearErrors();
     }
 
     private async Task LoadChoicesAsync()

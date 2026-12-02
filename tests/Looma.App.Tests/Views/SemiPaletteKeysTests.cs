@@ -21,7 +21,7 @@ public sealed partial class SemiPaletteKeysTests
             .Where(p => p.PropertyType.Namespace == typeof(ThemeOverrideDto).Namespace)
             .SelectMany(g => g.PropertyType.GetProperties().Select(p => p.Name)).ToHashSet();
 
-        SemiPalette.Map.Keys.Should().Contain("SemiColorPrimary").And.OnlyContain(k => k.StartsWith("SemiColor"));
+        SemiPalette.Map.Keys.Should().Contain("SemiColorPrimary").And.NotContain(defaults, "on recolore la librairie, pas nos propres clés");
         SemiPalette.Map.Values.Should().BeSubsetOf(defaults).And.BeSubsetOf(configurable);
     }
 

@@ -7,9 +7,25 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:loc="clr-namespace:Looma.Views.Markup"
+             xmlns:u="https://irihi.tech/ursa"
              xmlns:vm="using:Looma.Presentation.ViewModels.Sections.Documents"
              x:Class="Looma.Views.Views.Sections.Documents.DocumentsFormView"
              x:DataType="vm:DocumentsFormViewModel">
+
+    <DockPanel>
+        <!-- Barre d'actions toujours visible -->
+        <Border DockPanel.Dock="Bottom" Classes="form-footer">
+            <Panel Width="780" HorizontalAlignment="Center">
+        <StackPanel Classes="form-actions">
+            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                    Content="{loc:Loc Common_Cancel}"
+                    Command="{Binding CancelCommand}" />
+            <Button Theme="{DynamicResource SolidButton}"
+                    Content="{Binding Title}"
+                    Command="{Binding SaveCommand}" />
+        </StackPanel>
+            </Panel>
+        </Border>
 
     <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                   VerticalScrollBarVisibility="Auto">
@@ -36,7 +52,7 @@
                             <StackPanel Classes="form-field">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                     <TextBlock Classes="form-label" Text="{loc:Loc Documents_NameDocument}" />
-                                    <TextBlock Classes="form-label" Opacity="0.5" Text="(optionnel à la création)" />
+                                    <TextBlock Classes="form-hint" VerticalAlignment="Center" Text="{loc:Loc Documents_FileOptionalOnCreate}" />
                                 </StackPanel>
                                 <TextBox
                                          Text="{Binding Nickname}"
@@ -45,17 +61,9 @@
                         </StackPanel>
                     </Border>
 
-                    <StackPanel Classes="form-actions">
-                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
-                                Content="{loc:Loc Common_Cancel}"
-                                Command="{Binding CancelCommand}" />
-                        <Button Theme="{DynamicResource SolidButton}"
-                                Content="{Binding Title}"
-                                Command="{Binding SaveCommand}" />
-                    </StackPanel>
-
                 </StackPanel>
             </Border>
         </StackPanel>
     </ScrollViewer>
+    </DockPanel>
 </UserControl>

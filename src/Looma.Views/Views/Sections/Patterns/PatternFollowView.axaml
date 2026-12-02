@@ -10,49 +10,44 @@
              xmlns:vm="using:Looma.Presentation.ViewModels.Sections.Patterns"
              xmlns:domain="clr-namespace:Looma.Domain.Designer;assembly=Looma.Domain"
              xmlns:chart="clr-namespace:Looma.Views.UserControls.Designer"
+             xmlns:uc="clr-namespace:Looma.Views.UserControls"
              x:Class="Looma.Views.Views.Sections.Patterns.PatternFollowView"
              x:DataType="vm:PatternFollowViewModel"
              Focusable="True">
 
     <UserControl.Styles>
         <Style Selector="Border.follow-row">
-            <Setter Property="Padding" Value="8 4" />
-            <Setter Property="CornerRadius" Value="6" />
-            <Setter Property="Opacity" Value="0.45" />
+            <Setter Property="Padding" Value="12 6" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="BorderThickness" Value="3 0 0 0" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Opacity" Value="0.55" />
             <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Border.follow-row:pointerover">
+            <Setter Property="Opacity" Value="0.85" />
         </Style>
         <Style Selector="Border.follow-row.current">
             <Setter Property="Opacity" Value="1" />
             <Setter Property="Background" Value="{DynamicResource SelectionRowSelectedBackgroundBrush}" />
-            <Setter Property="Padding" Value="10 8" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionRowSelectedBorderBrush}" />
+            <Setter Property="Padding" Value="12 10" />
         </Style>
         <Style Selector="Border.follow-row.current TextBlock.row-text">
             <Setter Property="FontSize" Value="16" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
         <Style Selector="TextBlock.error">
-            <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource NotificationErrorAccentBrush}" />
         </Style>
     </UserControl.Styles>
 
     <DockPanel>
-        <!-- En-tête : retour, titre -->
-        <Border DockPanel.Dock="Top" Padding="24 16"
-                BorderBrush="{DynamicResource DetailHeaderBorderBrush}" BorderThickness="0 0 0 1"
-                Background="{DynamicResource DetailHeaderBackgroundBrush}">
-            <Grid ColumnDefinitions="Auto,*">
-                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Command="{Binding GoBackCommand}">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <LucideIcon Kind="ChevronLeft" Size="16" VerticalAlignment="Center"
-                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                        <TextBlock Text="{loc:Loc Common_Back}" VerticalAlignment="Center" />
-                    </StackPanel>
-                </Button>
-                <TextBlock Grid.Column="1" Text="{Binding Title}" FontSize="20" FontWeight="SemiBold"
-                           Foreground="{DynamicResource DetailTitleForegroundBrush}"
-                           HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 0 80 0" />
-            </Grid>
-        </Border>
+        <uc:DetailHeader DockPanel.Dock="Top" GoBackCommand="{Binding GoBackCommand}">
+            <uc:DetailHeader.TitleContent>
+                <TextBlock Text="{Binding Title}" Classes="page-heading" />
+            </uc:DetailHeader.TitleContent>
+        </uc:DetailHeader>
 
         <TextBlock DockPanel.Dock="Top" Classes="form-hint" Margin="32" Text="{loc:Loc Follow_NoRows}"
                    IsVisible="{Binding !HasParts}" />
@@ -60,41 +55,49 @@
         <DockPanel Margin="24 16" IsVisible="{Binding HasParts}">
             <!-- Onglets par partie -->
             <ListBox DockPanel.Dock="Top" ItemsSource="{Binding Parts}" SelectedItem="{Binding SelectedPart}"
-                     IsVisible="{Binding HasSeveralParts}" Background="Transparent" Margin="0 0 0 12">
-                <ListBox.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel />
-                    </ItemsPanelTemplate>
-                </ListBox.ItemsPanel>
+                     Theme="{DynamicResource ButtonRadioGroupListBox}" HorizontalAlignment="Center"
+                     IsVisible="{Binding HasSeveralParts}" Margin="0 0 0 16">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="domain:DesignPart">
-                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="8 2" />
+                        <TextBlock Text="{Binding Name}" />
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
 
             <!-- Barre : précédent · position + rang courant · suivant -->
-            <Border DockPanel.Dock="Top" Classes="form-section" Padding="12" Margin="0 0 0 12">
-                <Grid ColumnDefinitions="Auto,*,Auto">
-                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Padding="20 10" FontSize="15" Command="{Binding PreviousCommand}"
-                            Content="{loc:Loc Follow_Previous}" />
-                    <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
-                        <TextBlock Text="{Binding PositionText}" Classes="form-hint" HorizontalAlignment="Center" />
+            <Border DockPanel.Dock="Top" Classes="form-section" Padding="16" Margin="0 0 0 16">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                    <Button Theme="{DynamicResource OutlineButton}" Classes="Large" Command="{Binding PreviousCommand}">
+                        <StackPanel Classes="icon-text">
+                            <LucideIcon Kind="ChevronLeft" Size="18" />
+                            <TextBlock Text="{loc:Loc Follow_Previous}" />
+                        </StackPanel>
+                    </Button>
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="4">
+                        <Border Classes="surface-chip" HorizontalAlignment="Center" Padding="10 2">
+                            <TextBlock Text="{Binding PositionText}" Classes="caption" FontWeight="Medium" />
+                        </Border>
                         <TextBlock Text="{Binding CurrentText}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap"
                                    TextAlignment="Center" HorizontalAlignment="Center"
-                                   Foreground="{DynamicResource AccentBrush}" Classes.error="{Binding IsCurrentError}" />
+                                   Foreground="{DynamicResource TextPrimaryBrush}" Classes.error="{Binding IsCurrentError}" />
                     </StackPanel>
-                    <Button Grid.Column="2" Theme="{DynamicResource SolidButton}" Padding="20 10" FontSize="15" Command="{Binding NextCommand}"
-                            Content="{loc:Loc Follow_Next}" />
+                    <Button Grid.Column="2" Theme="{DynamicResource SolidButton}" Classes="Large" Command="{Binding NextCommand}">
+                        <StackPanel Classes="icon-text">
+                            <TextBlock Text="{loc:Loc Follow_Next}" />
+                            <LucideIcon Kind="ChevronRight" Size="18" />
+                        </StackPanel>
+                    </Button>
                 </Grid>
             </Border>
 
-            <TextBlock DockPanel.Dock="Bottom" Classes="form-hint" HorizontalAlignment="Center" Margin="0 12 0 0"
-                       Text="{loc:Loc Follow_KeyboardHint}" />
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" Margin="0 12 0 0">
+                <LucideIcon Kind="Keyboard" Size="14" Foreground="{DynamicResource FormHintForegroundBrush}" />
+                <TextBlock Classes="form-hint" Text="{loc:Loc Follow_KeyboardHint}" VerticalAlignment="Center" />
+            </StackPanel>
 
-            <Grid ColumnDefinitions="3*,16,2*">
+            <Grid ColumnDefinitions="3*,20,2*">
                 <!-- Diagramme, rang courant mis en évidence -->
-                <Border Classes="form-section" Padding="12">
+                <Border Classes="form-section" Padding="16">
                     <chart:PatternChartView Model="{Binding Chart}" Technique="{Binding Technique}" FocusRow="{Binding Current}" />
                 </Border>
 
@@ -102,7 +105,7 @@
                 <Border Grid.Column="2" Classes="form-section" Padding="12">
                     <ScrollViewer x:Name="RowsScroller" VerticalScrollBarVisibility="Auto">
                         <StackPanel Spacing="4">
-                            <TextBlock Text="{Binding StartLine}" FontStyle="Italic" Opacity="0.45" Margin="8 4" />
+                            <TextBlock Text="{Binding StartLine}" Classes="caption" FontStyle="Italic" Margin="12 4" />
                             <ItemsControl x:Name="RowsList" ItemsSource="{Binding Rows}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="vm:FollowRowViewModel">
@@ -115,9 +118,9 @@
                                                     <TextBlock Classes="row-text" Classes.error="{Binding IsError}" Text="{Binding Text}"
                                                                TextWrapping="Wrap" />
                                                 </StackPanel>
-                                                <TextBlock Text="{Binding Position}" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"
+                                                <TextBlock Text="{Binding Position}" FontWeight="SemiBold" Foreground="{DynamicResource SectionTitleForegroundBrush}"
                                                            IsVisible="{Binding Position, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                                                <TextBlock Text="{Binding Note}" FontStyle="Italic" Opacity="0.7" TextWrapping="Wrap"
+                                                <TextBlock Text="{Binding Note}" Classes="caption" FontStyle="Italic" TextWrapping="Wrap"
                                                            Margin="12 0 0 0" IsVisible="{Binding HasNote}" />
                                             </StackPanel>
                                         </Border>
@@ -132,7 +135,7 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="x:String">
-                                        <Border Width="110" Height="110" Margin="0 0 8 8" CornerRadius="6" ClipToBounds="True">
+                                        <Border Classes="photo-frame" Width="110" Height="110" Margin="0 0 8 8">
                                             <Image Source="{Binding Converter={StaticResource StringToUri}}" Stretch="Uniform" />
                                         </Border>
                                     </DataTemplate>

@@ -2183,4 +2183,13 @@
   <data name="Designer_Mode_Label" xml:space="preserve">
     <value>Invoer</value>
   </data>
+  <data name="Validation_Required" xml:space="preserve">
+    <value>Dit veld is verplicht.</value>
+  </data>
+  <data name="Validation_PositiveNumber" xml:space="preserve">
+    <value>Voer een getal groter dan 0 in.</value>
+  </data>
+  <data name="Documents_FileOptionalOnCreate" xml:space="preserve">
+    <value>(optioneel bij aanmaken)</value>
+  </data>
 </root>

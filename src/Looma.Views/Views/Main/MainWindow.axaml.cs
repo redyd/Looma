@@ -126,6 +126,8 @@ public partial class MainWindow : Window
     private static bool IsInsideSelectionControl(Control source) =>
         IsOrIsInside<ComboBox>(source) ||
         IsOrIsInside<DatePicker>(source) ||
+        IsOrIsInside<Ursa.Controls.DatePicker>(source) ||
+        IsOrIsInside<Ursa.Controls.NumericUpDown>(source) ||
         IsOrIsInside<NumericUpDown>(source) ||
         IsInsideControlNamed(source, "ColorPicker");
 

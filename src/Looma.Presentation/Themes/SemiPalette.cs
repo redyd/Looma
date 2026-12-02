@@ -70,6 +70,9 @@ public static class SemiPalette
         ["SemiColorDisabledFill"] = "BackgroundHoverBrush",
         ["SemiColorDisabledBorder"] = "FormControlBorderBrush",
         ["SemiColorDisabledBackground"] = "BackgroundBrush",
+        // Jetons de contrôle Ursa qui ne dérivent pas d'un SemiColor* : champs date bordés comme les autres
+        ["CalendarDatePickerBorderBrush"] = "FormControlBorderBrush",
+        ["CalendarDatePickerFocusBorderBrush"] = "FormControlFocusBorderBrush",
     };
 
     public static void Apply(Application app)

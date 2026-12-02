@@ -7,10 +7,26 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:loc="clr-namespace:Looma.Views.Markup"
+             xmlns:u="https://irihi.tech/ursa"
              xmlns:vm="using:Looma.Presentation.ViewModels.Sections.Projects"
              xmlns:userControls="clr-namespace:Looma.Views.UserControls"
              x:Class="Looma.Views.Views.Sections.Projects.ProjectsFinishView"
              x:DataType="vm:ProjectsFinishViewModel">
+
+    <DockPanel>
+        <!-- Barre d'actions toujours visible -->
+        <Border DockPanel.Dock="Bottom" Classes="form-footer">
+            <Panel Width="760" HorizontalAlignment="Center">
+        <StackPanel Classes="form-actions">
+            <Button Content="{loc:Loc Common_Cancel}"
+                    Command="{Binding CancelCommand}"
+                    Theme="{DynamicResource OutlineButton}" Classes="Tertiary" />
+            <Button Content="{loc:Loc Common_Confirm}"
+                    Command="{Binding ConfirmCommand}"
+                    Theme="{DynamicResource SolidButton}" />
+        </StackPanel>
+            </Panel>
+        </Border>
 
     <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                   VerticalScrollBarVisibility="Auto">
@@ -27,14 +43,16 @@
                         <TextBlock Classes="form-subtitle" Text="{Binding ProjectName}" />
                     </StackPanel>
 
+                    <u:Banner Type="Error" Classes="Bordered" Content="{Binding ErrorMessage}" Margin="0 0 0 8"
+                              IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
                     <Border Classes="form-section">
                         <StackPanel Spacing="12">
                             <TextBlock Classes="section-title" Text="{loc:Loc ProjectsFinish_Summary}" />
 
                             <StackPanel Classes="form-field">
                                 <TextBlock Classes="form-label" Text="{loc:Loc ProjectsFinish_ProjectEndDate}" />
-                                <DatePicker SelectedDate="{Binding EndDate, Mode=TwoWay}"
-                                            />
+                                <u:DatePicker SelectedDate="{Binding EndDate, Mode=TwoWay, Converter={StaticResource DateOffsetToDate}}" HorizontalAlignment="Stretch" />
                             </StackPanel>
 
                             <StackPanel Classes="form-field">
@@ -143,19 +161,9 @@
                         </StackPanel>
                     </Border>
 
-                    <StackPanel Orientation="Horizontal"
-                                HorizontalAlignment="Right"
-                                Spacing="12">
-                        <Button Content="{loc:Loc Common_Cancel}"
-                                Command="{Binding CancelCommand}"
-                                Theme="{DynamicResource OutlineButton}" Classes="Tertiary" />
-                        <Button Content="{loc:Loc Common_Confirm}"
-                                Command="{Binding ConfirmCommand}"
-                                Theme="{DynamicResource SolidButton}" />
-                    </StackPanel>
-
                 </StackPanel>
             </Border>
         </StackPanel>
     </ScrollViewer>
+    </DockPanel>
 </UserControl>

@@ -7,6 +7,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:loc="clr-namespace:Looma.Views.Markup"
+             xmlns:u="https://irihi.tech/ursa"
              xmlns:vm="using:Looma.Presentation.ViewModels.Sections.Projects"
              xmlns:shared="clr-namespace:Looma.Presentation.ViewModels.Shared;assembly=Looma.Presentation"
              xmlns:documents="clr-namespace:Looma.Presentation.ViewModels.Shared.Documents;assembly=Looma.Presentation"
@@ -14,6 +15,21 @@
              xmlns:userControls="clr-namespace:Looma.Views.UserControls"
              x:Class="Looma.Views.Views.Sections.Projects.ProjectsFormView"
              x:DataType="vm:ProjectsFormViewModel">
+
+    <DockPanel>
+        <!-- Barre d'actions toujours visible -->
+        <Border DockPanel.Dock="Bottom" Classes="form-footer">
+            <Panel Width="900" HorizontalAlignment="Center">
+        <StackPanel Classes="form-actions">
+            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                    Content="{loc:Loc Common_Cancel}"
+                    Command="{Binding CancelCommand}" />
+            <Button Theme="{DynamicResource SolidButton}"
+                    Content="{Binding Title}"
+                    Command="{Binding SaveCommand}" />
+        </StackPanel>
+            </Panel>
+        </Border>
 
     <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                   VerticalScrollBarVisibility="Auto">
@@ -30,6 +46,9 @@
                         <TextBlock Classes="form-subtitle"
                                    Text="{loc:Loc ProjectsForm_Subtitle}" />
                     </StackPanel>
+
+                    <u:Banner Type="Error" Classes="Bordered" Content="{Binding ErrorMessage}" Margin="0 0 0 8"
+                              IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
 
                     <Border Classes="form-section">
                         <StackPanel Spacing="0">
@@ -64,14 +83,12 @@
                             <Grid ColumnDefinitions="*,16,*">
                                 <StackPanel Grid.Column="0" Classes="form-field">
                                     <TextBlock Classes="form-label" Text="{loc:Loc Common_BeginDate}" />
-                                    <DatePicker SelectedDate="{Binding BeginDate, Mode=TwoWay}"
-                                                />
+                                    <u:DatePicker SelectedDate="{Binding BeginDate, Mode=TwoWay, Converter={StaticResource DateOffsetToDate}}" HorizontalAlignment="Stretch" />
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="2" Classes="form-field">
                                     <TextBlock Classes="form-label" Text="{loc:Loc Common_EndDate}" />
-                                    <DatePicker SelectedDate="{Binding EndDate, Mode=TwoWay}"
-                                                />
+                                    <u:DatePicker SelectedDate="{Binding EndDate, Mode=TwoWay, Converter={StaticResource DateOffsetToDate}}" HorizontalAlignment="Stretch" />
                                 </StackPanel>
                             </Grid>
 
@@ -472,25 +489,9 @@
                         </StackPanel>
                     </Border>
 
-                    <Border Classes="alert-error"
-                            Padding="12"
-                            IsVisible="{Binding HasError}">
-                        <TextBlock Text="{Binding ErrorMessage}"
-                                   TextWrapping="Wrap"
-                                   Foreground="{DynamicResource WarningTextForegroundBrush}" />
-                    </Border>
-
-                    <StackPanel Classes="form-actions">
-                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
-                                Content="{loc:Loc Common_Cancel}"
-                                Command="{Binding CancelCommand}" />
-                        <Button Theme="{DynamicResource SolidButton}"
-                                Content="{Binding Title}"
-                                Command="{Binding SaveCommand}" />
-                    </StackPanel>
-
                 </StackPanel>
             </Border>
         </StackPanel>
     </ScrollViewer>
+    </DockPanel>
 </UserControl>
