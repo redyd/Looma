@@ -121,7 +121,7 @@ public partial class PatternDesignerViewModel(
         GaugeRows = _original.Gauge?.Rows ?? 0;
         Parts.Clear();
         foreach (var part in _original.Parts)
-            Parts.Add(new DesignPartViewModel(this, part));
+            Parts.Add(new DesignPartViewModel(this, part, _original.SchematicPartIds?.Contains(part.Id) ?? true));
 
         OnPropertyChanged(nameof(IsSupported));
         OnPropertyChanged(nameof(IsCreating));
@@ -193,6 +193,17 @@ public partial class PatternDesignerViewModel(
     }
 
     [RelayCommand]
+    private void DrawAll() => SetDrawn(true);
+
+    [RelayCommand]
+    private void DrawNone() => SetDrawn(false);
+
+    private void SetDrawn(bool drawn)
+    {
+        foreach (var part in Parts) part.IsDrawn = drawn;
+    }
+
+    [RelayCommand]
     private void ToggleHelp() => IsHelpVisible = !IsHelpVisible;
 
     public PatternDesign BuildDesign()
@@ -208,7 +219,8 @@ public partial class PatternDesignerViewModel(
             Tool = string.IsNullOrWhiteSpace(Tool) ? null : Tool.Trim(),
             Gauge = Gauge,
             Parts = parts,
-            SchematicPartIds = _original.SchematicPartIds?.Where(id => parts.Any(p => p.Id == id)).ToList()
+            // null = toutes : une partie ajoutée plus tard est dessinée par défaut
+            SchematicPartIds = Parts.All(p => p.IsDrawn) ? null : Parts.Where(p => p.IsDrawn).Select(p => p.Id).ToList()
         };
     }
 

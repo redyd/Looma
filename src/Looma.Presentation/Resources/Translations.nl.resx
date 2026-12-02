@@ -2006,4 +2006,43 @@
   <data name="Designer_DefaultPatternName" xml:space="preserve">
     <value>Mijn patroon</value>
   </data>
+  <data name="Designer_Section_Charts" xml:space="preserve">
+    <value>Schema's</value>
+  </data>
+  <data name="Designer_Charts_Hint" xml:space="preserve">
+    <value>Onderdelen die in het patroonblad worden getekend.</value>
+  </data>
+  <data name="Designer_Charts_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Designer_Charts_None" xml:space="preserve">
+    <value>Geen</value>
+  </data>
+  <data name="Designer_Chart_EmptyRow" xml:space="preserve">
+    <value>Lege rij</value>
+  </data>
+  <data name="Designer_Chart_NoteRound" xml:space="preserve">
+    <value>Bovenaanzicht, toer per toer vanuit het midden.</value>
+  </data>
+  <data name="Designer_Chart_NoteSlice" xml:space="preserve">
+    <value>Bovenaanzicht vanuit het midden: de eerste 2 toeren volledig, daarna één herhaling ({0} keer uitvoeren).</value>
+  </data>
+  <data name="Designer_Chart_NoteRows" xml:space="preserve">
+    <value>Rijen gestapeld van onder naar boven.</value>
+  </data>
+  <data name="Designer_Chart_NoteGrid" xml:space="preserve">
+    <value>Raster: één vakje per steek, rijen van onder naar boven.</value>
+  </data>
+  <data name="Designer_Chart_ZoomIn" xml:space="preserve">
+    <value>Inzoomen</value>
+  </data>
+  <data name="Designer_Chart_ZoomOut" xml:space="preserve">
+    <value>Uitzoomen</value>
+  </data>
+  <data name="Designer_Chart_ZoomReset" xml:space="preserve">
+    <value>Ware grootte</value>
+  </data>
+  <data name="Designer_Chart_ZoomPercent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
 </root>

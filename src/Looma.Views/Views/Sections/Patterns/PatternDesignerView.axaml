@@ -11,6 +11,7 @@
              xmlns:designer="clr-namespace:Looma.Presentation.ViewModels.Shared.Designer;assembly=Looma.Presentation"
              xmlns:domain="clr-namespace:Looma.Domain.Designer;assembly=Looma.Domain"
              xmlns:core="clr-namespace:Looma.Domain.Core;assembly=Looma.Domain"
+             xmlns:chart="clr-namespace:Looma.Views.UserControls.Designer"
              x:Class="Looma.Views.Views.Sections.Patterns.PatternDesignerView"
              x:DataType="vm:PatternDesignerViewModel">
 
@@ -424,6 +425,50 @@
 
                     <Button Classes="cancel-btn" HorizontalAlignment="Left" Command="{Binding AddPartCommand}"
                             Content="{loc:Loc Designer_AddPart}" />
+
+                    <!-- Schémas : parties dessinées -->
+                    <Border Classes="form-section">
+                        <StackPanel Spacing="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel>
+                                    <TextBlock Classes="section-title" Text="{loc:Loc Designer_Section_Charts}" />
+                                    <TextBlock Classes="form-hint" Text="{loc:Loc Designer_Charts_Hint}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                    <Button Classes="cancel-btn" Command="{Binding DrawAllCommand}" Content="{loc:Loc Designer_Charts_All}" />
+                                    <Button Classes="cancel-btn" Command="{Binding DrawNoneCommand}" Content="{loc:Loc Designer_Charts_None}" />
+                                </StackPanel>
+                            </Grid>
+                            <ItemsControl ItemsSource="{Binding Parts}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="designer:DesignPartViewModel">
+                                        <CheckBox Content="{Binding Name}" IsChecked="{Binding IsDrawn}" Margin="0 0 16 0" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <ItemsControl ItemsSource="{Binding Parts}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="designer:DesignPartViewModel">
+                                        <StackPanel Spacing="6" Margin="0 8" IsVisible="{Binding IsDrawn}">
+                                            <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding Chart, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" />
+                                                <TextBlock Grid.Column="1" Classes="form-hint" Text="{Binding Dimensions}" />
+                                            </Grid>
+                                            <chart:PatternChartView Model="{Binding Chart}" Technique="{Binding Designer.Technique}"
+                                                                    IsVisible="{Binding Chart, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                            <TextBlock Classes="form-hint" Text="{Binding ChartNote}" HorizontalAlignment="Center"
+                                                       TextWrapping="Wrap" IsVisible="{Binding Chart, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>

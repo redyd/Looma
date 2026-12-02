@@ -2071,4 +2071,43 @@
   <data name="Designer_DefaultPatternName" xml:space="preserve">
     <value>My pattern</value>
   </data>
+  <data name="Designer_Section_Charts" xml:space="preserve">
+    <value>Charts</value>
+  </data>
+  <data name="Designer_Charts_Hint" xml:space="preserve">
+    <value>Parts drawn in the pattern sheet.</value>
+  </data>
+  <data name="Designer_Charts_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Designer_Charts_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Designer_Chart_EmptyRow" xml:space="preserve">
+    <value>Empty row</value>
+  </data>
+  <data name="Designer_Chart_NoteRound" xml:space="preserve">
+    <value>Top view, row by row from the centre.</value>
+  </data>
+  <data name="Designer_Chart_NoteSlice" xml:space="preserve">
+    <value>Top view from the centre: the first 2 rows in full, then a single repeat (work it {0} times).</value>
+  </data>
+  <data name="Designer_Chart_NoteRows" xml:space="preserve">
+    <value>Rows stacked from bottom to top.</value>
+  </data>
+  <data name="Designer_Chart_NoteGrid" xml:space="preserve">
+    <value>Grid: one square per stitch, rows from bottom to top.</value>
+  </data>
+  <data name="Designer_Chart_ZoomIn" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="Designer_Chart_ZoomOut" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="Designer_Chart_ZoomReset" xml:space="preserve">
+    <value>Actual size</value>
+  </data>
+  <data name="Designer_Chart_ZoomPercent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
 </root>

@@ -19,9 +19,10 @@ public partial class DesignPartViewModel : ViewModelBase
     private readonly IReadOnlyList<Guid>? _imageIds;
     private readonly bool _ready; // les rangs n'existent pas encore pendant la construction
 
-    public DesignPartViewModel(PatternDesignerViewModel designer, DesignPart part)
+    public DesignPartViewModel(PatternDesignerViewModel designer, DesignPart part, bool isDrawn = true)
     {
         Designer = designer;
+        IsDrawn = isDrawn;
         Id = part.Id;
         _imageIds = part.ImageIds;
         Name = part.Name;
@@ -47,11 +48,22 @@ public partial class DesignPartViewModel : ViewModelBase
     [ObservableProperty] public partial string StartLine { get; set; } = string.Empty;
     [ObservableProperty] public partial string? Dimensions { get; set; }
 
+    /// <summary>Partie dessinée dans la section schémas de la fiche.</summary>
+    [ObservableProperty] public partial bool IsDrawn { get; set; }
+
+    [ObservableProperty] public partial ChartModel? Chart { get; set; }
+    [ObservableProperty] public partial string? ChartNote { get; set; }
+
     public string StartCountLabel => Construction == Construction.Round
         ? Translation["Designer_Part_StartCountRound"]
         : Translation[Designer.Technique == PatternType.Tricot ? "Designer_Part_StartCountCastOn" : "Designer_Part_StartCountChain"];
 
     partial void OnNameChanged(string value)
+    {
+        if (_ready) Designer.MarkDirty();
+    }
+
+    partial void OnIsDrawnChanged(bool value)
     {
         if (_ready) Designer.MarkDirty();
     }
@@ -98,6 +110,15 @@ public partial class DesignPartViewModel : ViewModelBase
             ? Translation["Designer_Start_MagicRing"]
             : Translation.Format(tech == PatternType.Tricot ? "Designer_Start_CastOn" : "Designer_Start_Chain", StartCount);
         Dimensions = FormatDimensions(PatternEngine.Dimensions(computed.Counts, Designer.Gauge, Construction));
+        Chart = ChartLayout.Build(part, tech);
+        ChartNote = Chart switch
+        {
+            null => null,
+            { Slices: > 0 } c => Translation.Format("Designer_Chart_NoteSlice", c.Slices),
+            { Mode: ChartMode.Round } => Translation["Designer_Chart_NoteRound"],
+            { Mode: ChartMode.Rows } => Translation["Designer_Chart_NoteRows"],
+            _ => Translation["Designer_Chart_NoteGrid"]
+        };
     }
 
     private string? FormatDimensions(PartDimensions? d)

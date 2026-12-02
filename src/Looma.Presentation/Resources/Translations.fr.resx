@@ -2006,4 +2006,43 @@
   <data name="Designer_DefaultPatternName" xml:space="preserve">
     <value>Mon patron</value>
   </data>
+  <data name="Designer_Section_Charts" xml:space="preserve">
+    <value>Schémas</value>
+  </data>
+  <data name="Designer_Charts_Hint" xml:space="preserve">
+    <value>Parties dessinées dans la fiche du patron.</value>
+  </data>
+  <data name="Designer_Charts_All" xml:space="preserve">
+    <value>Toutes</value>
+  </data>
+  <data name="Designer_Charts_None" xml:space="preserve">
+    <value>Aucune</value>
+  </data>
+  <data name="Designer_Chart_EmptyRow" xml:space="preserve">
+    <value>Rang vide</value>
+  </data>
+  <data name="Designer_Chart_NoteRound" xml:space="preserve">
+    <value>Vue du dessus, rang par rang depuis le centre.</value>
+  </data>
+  <data name="Designer_Chart_NoteSlice" xml:space="preserve">
+    <value>Vue du dessus depuis le centre : les 2 premiers rangs en entier, puis un seul motif (à répéter {0} fois).</value>
+  </data>
+  <data name="Designer_Chart_NoteRows" xml:space="preserve">
+    <value>Rangs empilés de bas en haut.</value>
+  </data>
+  <data name="Designer_Chart_NoteGrid" xml:space="preserve">
+    <value>Grille : une case par maille, rangs de bas en haut.</value>
+  </data>
+  <data name="Designer_Chart_ZoomIn" xml:space="preserve">
+    <value>Zoomer</value>
+  </data>
+  <data name="Designer_Chart_ZoomOut" xml:space="preserve">
+    <value>Dézoomer</value>
+  </data>
+  <data name="Designer_Chart_ZoomReset" xml:space="preserve">
+    <value>Taille normale</value>
+  </data>
+  <data name="Designer_Chart_ZoomPercent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
 </root>

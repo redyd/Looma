@@ -2006,4 +2006,43 @@
   <data name="Designer_DefaultPatternName" xml:space="preserve">
     <value>Mi patrón</value>
   </data>
+  <data name="Designer_Section_Charts" xml:space="preserve">
+    <value>Esquemas</value>
+  </data>
+  <data name="Designer_Charts_Hint" xml:space="preserve">
+    <value>Partes dibujadas en la ficha del patrón.</value>
+  </data>
+  <data name="Designer_Charts_All" xml:space="preserve">
+    <value>Todas</value>
+  </data>
+  <data name="Designer_Charts_None" xml:space="preserve">
+    <value>Ninguna</value>
+  </data>
+  <data name="Designer_Chart_EmptyRow" xml:space="preserve">
+    <value>Vuelta vacía</value>
+  </data>
+  <data name="Designer_Chart_NoteRound" xml:space="preserve">
+    <value>Vista superior, vuelta a vuelta desde el centro.</value>
+  </data>
+  <data name="Designer_Chart_NoteSlice" xml:space="preserve">
+    <value>Vista superior desde el centro: las 2 primeras vueltas completas y luego un solo motivo (repetir {0} veces).</value>
+  </data>
+  <data name="Designer_Chart_NoteRows" xml:space="preserve">
+    <value>Filas apiladas de abajo arriba.</value>
+  </data>
+  <data name="Designer_Chart_NoteGrid" xml:space="preserve">
+    <value>Cuadrícula: una casilla por punto, filas de abajo arriba.</value>
+  </data>
+  <data name="Designer_Chart_ZoomIn" xml:space="preserve">
+    <value>Acercar</value>
+  </data>
+  <data name="Designer_Chart_ZoomOut" xml:space="preserve">
+    <value>Alejar</value>
+  </data>
+  <data name="Designer_Chart_ZoomReset" xml:space="preserve">
+    <value>Tamaño real</value>
+  </data>
+  <data name="Designer_Chart_ZoomPercent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
 </root>

@@ -76,6 +76,28 @@ public sealed class PatternDesignerViewModelTests
     }
 
     [Fact]
+    public void Each_part_has_its_chart_and_drawn_parts_are_saved()
+    {
+        var design = Bear();
+        var ear = new DesignPart(Guid.NewGuid(), "Oreille", Construction.Round, 0, [new DesignRow(Guid.NewGuid(), "6 ms")]);
+        var vm = Create(WithDesign(design with { Parts = [.. design.Parts, ear], SchematicPartIds = [ear.Id] }));
+
+        vm.Parts.Select(p => p.IsDrawn).Should().Equal(false, true);
+        vm.Parts[0].Chart!.Mode.Should().Be(ChartMode.Round);
+        vm.Parts[0].ChartNote.Should().Be("Vue du dessus, rang par rang depuis le centre.");
+
+        vm.DrawAllCommand.Execute(null);
+        vm.IsDirty.Should().BeTrue();
+        vm.BuildDesign().SchematicPartIds.Should().BeNull(); // toutes
+
+        vm.DrawNoneCommand.Execute(null);
+        vm.BuildDesign().SchematicPartIds.Should().BeEmpty();
+
+        vm.Parts[1].IsDrawn = true;
+        vm.BuildDesign().SchematicPartIds.Should().Equal(ear.Id);
+    }
+
+    [Fact]
     public void Editing_a_row_recounts_and_the_fix_can_be_applied()
     {
         var vm = Create(WithDesign(Bear()));
@@ -151,7 +173,7 @@ public sealed class PatternDesignerViewModelTests
         design.WoolId.Should().Be(9);
         design.Gauge.Should().BeNull();
         design.ImageIds.Should().Equal(original.ImageIds);
-        design.SchematicPartIds.Should().BeEmpty("the drawn part no longer exists");
+        design.SchematicPartIds.Should().Equal([design.Parts[1].Id], "the drawn part no longer exists, the added one is drawn by default");
         design.Parts.Select(p => p.Name).Should().Equal("Partie 1", "Partie 2");
         design.Parts[0].Rows.Should().Equal(original.Parts[0].Rows);
         design.IsValid().Should().BeTrue();

@@ -2006,4 +2006,43 @@
   <data name="Designer_DefaultPatternName" xml:space="preserve">
     <value>Mein Muster</value>
   </data>
+  <data name="Designer_Section_Charts" xml:space="preserve">
+    <value>Diagramme</value>
+  </data>
+  <data name="Designer_Charts_Hint" xml:space="preserve">
+    <value>Teile, die im Anleitungsblatt gezeichnet werden.</value>
+  </data>
+  <data name="Designer_Charts_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Designer_Charts_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="Designer_Chart_EmptyRow" xml:space="preserve">
+    <value>Leere Reihe</value>
+  </data>
+  <data name="Designer_Chart_NoteRound" xml:space="preserve">
+    <value>Draufsicht, Runde für Runde von der Mitte aus.</value>
+  </data>
+  <data name="Designer_Chart_NoteSlice" xml:space="preserve">
+    <value>Draufsicht von der Mitte aus: die ersten 2 Runden vollständig, dann ein einzelner Rapport ({0}-mal arbeiten).</value>
+  </data>
+  <data name="Designer_Chart_NoteRows" xml:space="preserve">
+    <value>Reihen von unten nach oben gestapelt.</value>
+  </data>
+  <data name="Designer_Chart_NoteGrid" xml:space="preserve">
+    <value>Raster: ein Kästchen pro Masche, Reihen von unten nach oben.</value>
+  </data>
+  <data name="Designer_Chart_ZoomIn" xml:space="preserve">
+    <value>Vergrößern</value>
+  </data>
+  <data name="Designer_Chart_ZoomOut" xml:space="preserve">
+    <value>Verkleinern</value>
+  </data>
+  <data name="Designer_Chart_ZoomReset" xml:space="preserve">
+    <value>Originalgröße</value>
+  </data>
+  <data name="Designer_Chart_ZoomPercent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
 </root>
