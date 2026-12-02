@@ -2045,4 +2045,73 @@
   <data name="Designer_Chart_ZoomPercent" xml:space="preserve">
     <value>{0} %</value>
   </data>
+  <data name="Designer_Sheet_GaugeCrochet" xml:space="preserve">
+    <value>{0} fM × {1} Reihen = 10 × 10 cm</value>
+  </data>
+  <data name="Designer_Sheet_Gauge" xml:space="preserve">
+    <value>{0} M × {1} Reihen = 10 × 10 cm</value>
+  </data>
+  <data name="Designer_Sheet_Colors" xml:space="preserve">
+    <value>Farben</value>
+  </data>
+  <data name="Designer_Sheet_Legend" xml:space="preserve">
+    <value>Abkürzungen und Symbole</value>
+  </data>
+  <data name="Designer_Sheet_LegendReminder" xml:space="preserve">
+    <value>*…* n-mal: Muster wiederholen · *…* bis zum Ende: bis zum Reihenende wiederholen · (n M.): Maschen am Reihenende.</value>
+  </data>
+  <data name="Designer_Sheet_Count" xml:space="preserve">
+    <value>({0} M.)</value>
+  </data>
+  <data name="Designer_Sheet_Chart" xml:space="preserve">
+    <value>Diagramm</value>
+  </data>
+  <data name="Designer_Sheet_Charts" xml:space="preserve">
+    <value>Diagramme</value>
+  </data>
+  <data name="Designer_Section_Preview" xml:space="preserve">
+    <value>Vorschau des Blatts</value>
+  </data>
+  <data name="Designer_ExportPdf" xml:space="preserve">
+    <value>Als PDF exportieren</value>
+  </data>
+  <data name="Designer_Pdf_PickerTitle" xml:space="preserve">
+    <value>Blatt als PDF speichern</value>
+  </data>
+  <data name="Designer_Pdf_FileType" xml:space="preserve">
+    <value>PDF-Dokument</value>
+  </data>
+  <data name="Designer_Notifications_PdfExported" xml:space="preserve">
+    <value>Blatt exportiert: {0}</value>
+  </data>
+  <data name="Designer_Notifications_PdfFailed" xml:space="preserve">
+    <value>PDF konnte nicht exportiert werden: {0}</value>
+  </data>
+  <data name="Designer_Notifications_UnableToAddPhotos" xml:space="preserve">
+    <value>Fotos konnten nicht hinzugefügt werden.</value>
+  </data>
+  <data name="Designer_Photos" xml:space="preserve">
+    <value>Fotos</value>
+  </data>
+  <data name="Designer_Photos_Hint" xml:space="preserve">
+    <value>Das erste Foto dient als Titelbild.</value>
+  </data>
+  <data name="Designer_Photos_Add" xml:space="preserve">
+    <value>Fotos hinzufügen</value>
+  </data>
+  <data name="Designer_Photos_Remove" xml:space="preserve">
+    <value>Vom Blatt entfernen</value>
+  </data>
+  <data name="Designer_Sheet_GaugeLabel" xml:space="preserve">
+    <value>Maschenprobe</value>
+  </data>
+  <data name="Designer_Sheet_Hook" xml:space="preserve">
+    <value>Häkelnadel</value>
+  </data>
+  <data name="Designer_Sheet_Needles" xml:space="preserve">
+    <value>Nadeln</value>
+  </data>
+  <data name="Designer_Sheet_Yarn" xml:space="preserve">
+    <value>Garn</value>
+  </data>
 </root>

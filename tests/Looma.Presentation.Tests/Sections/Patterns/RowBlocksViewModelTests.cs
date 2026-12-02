@@ -19,7 +19,7 @@ public sealed class RowBlocksViewModelTests
     private PatternDesignerViewModel Designer(string rowText, PatternType type = PatternType.Crochet, int start = 6)
     {
         var vm = new PatternDesignerViewModel(new FakeNavigationService(), new FakePatternService(), new FakeWoolService(),
-            _settings, new FakeNotificationService());
+            _settings, new FakeNotificationService(), new FakeDocumentService(), new FakeDocumentFilePicker(), new FakePatternPdfExporter());
         vm.Load(new Pattern
         {
             Id = 1, Name = "P", Type = type, IsPersonal = true, Url = null, Note = null, BeginDate = null, EndDate = null,
@@ -176,7 +176,7 @@ public sealed class RowBlocksViewModelTests
         var nav = new FakeNavigationService();
         var patterns = new FakePatternService { AddResult = ResultT<Pattern>.Ok(TestData.Pattern(id: 12, name: "Doudou", type: PatternType.Tricot)) };
         nav.ViewModelFactory = t => t == typeof(PatternDesignerViewModel)
-            ? new PatternDesignerViewModel(nav, patterns, new FakeWoolService(), _settings, new FakeNotificationService())
+            ? new PatternDesignerViewModel(nav, patterns, new FakeWoolService(), _settings, new FakeNotificationService(), new FakeDocumentService(), new FakeDocumentFilePicker(), new FakePatternPdfExporter())
             : null!;
         new PatternsListViewModel(nav, patterns, new FakeNotificationService(), new FakeRefreshService())
             .CreateDesignCommand.Execute(null);
@@ -208,7 +208,7 @@ public sealed class RowBlocksViewModelTests
     {
         var nav = new FakeNavigationService();
         var patterns = new FakePatternService();
-        var vm = new PatternDesignerViewModel(nav, patterns, new FakeWoolService(), _settings, new FakeNotificationService());
+        var vm = new PatternDesignerViewModel(nav, patterns, new FakeWoolService(), _settings, new FakeNotificationService(), new FakeDocumentService(), new FakeDocumentFilePicker(), new FakePatternPdfExporter());
         vm.InitCreate();
 
         await vm.GoBackCommand.ExecuteAsync(null);

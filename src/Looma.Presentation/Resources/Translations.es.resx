@@ -2045,4 +2045,73 @@
   <data name="Designer_Chart_ZoomPercent" xml:space="preserve">
     <value>{0} %</value>
   </data>
+  <data name="Designer_Sheet_GaugeCrochet" xml:space="preserve">
+    <value>{0} pb × {1} vueltas = 10 × 10 cm</value>
+  </data>
+  <data name="Designer_Sheet_Gauge" xml:space="preserve">
+    <value>{0} p. × {1} filas = 10 × 10 cm</value>
+  </data>
+  <data name="Designer_Sheet_Colors" xml:space="preserve">
+    <value>Colores</value>
+  </data>
+  <data name="Designer_Sheet_Legend" xml:space="preserve">
+    <value>Abreviaturas y símbolos</value>
+  </data>
+  <data name="Designer_Sheet_LegendReminder" xml:space="preserve">
+    <value>*…* n veces: repetir el motivo · *…* hasta el final: repetir hasta el final de la fila · (n p.): puntos al final de la fila.</value>
+  </data>
+  <data name="Designer_Sheet_Count" xml:space="preserve">
+    <value>({0} p.)</value>
+  </data>
+  <data name="Designer_Sheet_Chart" xml:space="preserve">
+    <value>Esquema</value>
+  </data>
+  <data name="Designer_Sheet_Charts" xml:space="preserve">
+    <value>Esquemas</value>
+  </data>
+  <data name="Designer_Section_Preview" xml:space="preserve">
+    <value>Vista previa de la ficha</value>
+  </data>
+  <data name="Designer_ExportPdf" xml:space="preserve">
+    <value>Exportar a PDF</value>
+  </data>
+  <data name="Designer_Pdf_PickerTitle" xml:space="preserve">
+    <value>Guardar la ficha en PDF</value>
+  </data>
+  <data name="Designer_Pdf_FileType" xml:space="preserve">
+    <value>Documento PDF</value>
+  </data>
+  <data name="Designer_Notifications_PdfExported" xml:space="preserve">
+    <value>Ficha exportada: {0}</value>
+  </data>
+  <data name="Designer_Notifications_PdfFailed" xml:space="preserve">
+    <value>No se pudo exportar el PDF: {0}</value>
+  </data>
+  <data name="Designer_Notifications_UnableToAddPhotos" xml:space="preserve">
+    <value>No se pudieron añadir las fotos.</value>
+  </data>
+  <data name="Designer_Photos" xml:space="preserve">
+    <value>Fotos</value>
+  </data>
+  <data name="Designer_Photos_Hint" xml:space="preserve">
+    <value>La primera foto sirve de portada.</value>
+  </data>
+  <data name="Designer_Photos_Add" xml:space="preserve">
+    <value>Añadir fotos</value>
+  </data>
+  <data name="Designer_Photos_Remove" xml:space="preserve">
+    <value>Quitar de la ficha</value>
+  </data>
+  <data name="Designer_Sheet_GaugeLabel" xml:space="preserve">
+    <value>Muestra</value>
+  </data>
+  <data name="Designer_Sheet_Hook" xml:space="preserve">
+    <value>Ganchillo</value>
+  </data>
+  <data name="Designer_Sheet_Needles" xml:space="preserve">
+    <value>Agujas</value>
+  </data>
+  <data name="Designer_Sheet_Yarn" xml:space="preserve">
+    <value>Lana</value>
+  </data>
 </root>

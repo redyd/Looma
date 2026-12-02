@@ -2,6 +2,7 @@
 // This file is part of Looma, licensed under the AGPL-3.0.
 // See LICENSE in the project root for full license text.
 
+using Looma.Presentation.ViewModels.Shared.Designer;
 using Looma.Domain.Core;
 using Looma.Domain.Entities;
 using Looma.Domain.IServices;
@@ -462,5 +463,17 @@ internal sealed class FakeWoolStockService : IWoolStockService
     {
         AdjustRequests.Add(request);
         return Task.FromResult(AdjustResult);
+    }
+}
+
+internal sealed class FakePatternPdfExporter : IPatternPdfExporter
+{
+    public ResultT<string?> Result { get; set; } = ResultT<string?>.Ok("/tmp/patron.pdf");
+    public List<SheetDocument> Exported { get; } = [];
+
+    public Task<ResultT<string?>> ExportAsync(SheetDocument document)
+    {
+        Exported.Add(document);
+        return Task.FromResult(Result);
     }
 }

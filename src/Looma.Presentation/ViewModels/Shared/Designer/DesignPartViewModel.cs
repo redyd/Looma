@@ -3,7 +3,6 @@
 // See LICENSE in the project root for full license text.
 
 using System.Collections.ObjectModel;
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Looma.Domain.Core;
@@ -16,7 +15,6 @@ namespace Looma.Presentation.ViewModels.Shared.Designer;
 /// <summary>Une partie en cours d'édition : ses rangs sont recomptés à chaque modification.</summary>
 public partial class DesignPartViewModel : ViewModelBase
 {
-    private readonly IReadOnlyList<Guid>? _imageIds;
     private readonly bool _ready; // les rangs n'existent pas encore pendant la construction
 
     public DesignPartViewModel(PatternDesignerViewModel designer, DesignPart part, bool isDrawn = true)
@@ -24,7 +22,8 @@ public partial class DesignPartViewModel : ViewModelBase
         Designer = designer;
         IsDrawn = isDrawn;
         Id = part.Id;
-        _imageIds = part.ImageIds;
+        Photos = new ObservableCollection<DesignPhotoViewModel>();
+        foreach (var id in part.ImageIds ?? []) Photos.Add(designer.NewPhoto(id, Photos));
         Name = part.Name;
         Construction = part.Construction;
         StartCount = part.StartCount;
@@ -38,6 +37,9 @@ public partial class DesignPartViewModel : ViewModelBase
     public Guid Id { get; }
 
     public ObservableCollection<DesignRowViewModel> Rows { get; }
+
+    /// <summary>Photos affichées à la fin de la partie dans la fiche.</summary>
+    public ObservableCollection<DesignPhotoViewModel> Photos { get; }
 
     public IReadOnlyList<Construction> Constructions { get; } = Enum.GetValues<Construction>();
 
@@ -106,28 +108,10 @@ public partial class DesignPartViewModel : ViewModelBase
                 : null;
         }
 
-        StartLine = Construction == Construction.Round && StartCount == 0
-            ? Translation["Designer_Start_MagicRing"]
-            : Translation.Format(tech == PatternType.Tricot ? "Designer_Start_CastOn" : "Designer_Start_Chain", StartCount);
-        Dimensions = FormatDimensions(PatternEngine.Dimensions(computed.Counts, Designer.Gauge, Construction));
+        StartLine = PatternSheetBuilder.StartLine(part, tech);
+        Dimensions = PatternSheetBuilder.FormatDimensions(PatternEngine.Dimensions(computed.Counts, Designer.Gauge, Construction));
         Chart = ChartLayout.Build(part, tech);
-        ChartNote = Chart switch
-        {
-            null => null,
-            { Slices: > 0 } c => Translation.Format("Designer_Chart_NoteSlice", c.Slices),
-            { Mode: ChartMode.Round } => Translation["Designer_Chart_NoteRound"],
-            { Mode: ChartMode.Rows } => Translation["Designer_Chart_NoteRows"],
-            _ => Translation["Designer_Chart_NoteGrid"]
-        };
-    }
-
-    private string? FormatDimensions(PartDimensions? d)
-    {
-        if (d is null) return null;
-        if (d.WidthCm is not { } width || d.HeightCm is not { } height)
-            return Translation.Format("Designer_Dimensions_Stitches", d.MaxStitches, d.Rows);
-        string Cm(double v) => v.ToString("0.0", CultureInfo.CurrentCulture);
-        return Translation.Format(d.IsDiameter ? "Designer_Dimensions_Diameter" : "Designer_Dimensions_Width", Cm(width), Cm(height));
+        ChartNote = PatternSheetBuilder.ChartNote(Chart);
     }
 
     public DesignPart ToDesign(int index = 0) => new(
@@ -136,7 +120,7 @@ public partial class DesignPartViewModel : ViewModelBase
         Construction,
         Math.Clamp(StartCount, 0, PatternEngine.MaxOps),
         Rows.Select(r => r.ToDesign()).ToList(),
-        _imageIds);
+        Photos.Count > 0 ? Photos.Select(p => p.Id).ToList() : null);
 
     internal void MoveRow(DesignRowViewModel row, int delta)
     {
@@ -168,4 +152,7 @@ public partial class DesignPartViewModel : ViewModelBase
 
     [RelayCommand]
     private void Remove() => Designer.RemovePart(this);
+
+    [RelayCommand]
+    private Task AddPhotosAsync() => Designer.AddPhotosToAsync(Photos);
 }

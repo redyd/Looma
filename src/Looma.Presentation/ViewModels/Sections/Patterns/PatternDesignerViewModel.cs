@@ -24,8 +24,12 @@ public partial class PatternDesignerViewModel(
     IPatternService patternService,
     IWoolService woolService,
     ISettingsService settingsService,
-    INotificationService notifications) : PageViewModelBase
+    INotificationService notifications,
+    IDocumentService documentService,
+    IDocumentFilePicker photoPicker,
+    IPatternPdfExporter pdfExporter) : PageViewModelBase
 {
+    private readonly Dictionary<Guid, string> _imagePaths = [];
     private int _patternId;
     private PatternDesign _original = new();
     private IReadOnlyList<Wool> _wools = [];
@@ -51,6 +55,12 @@ public partial class PatternDesignerViewModel(
     ];
 
     public ObservableCollection<DesignPartViewModel> Parts { get; } = [];
+
+    /// <summary>Photos du patron ; la première sert de couverture.</summary>
+    public ObservableCollection<DesignPhotoViewModel> Photos { get; } = [];
+
+    /// <summary>Aperçu de la fiche, reconstruit à chaque modification.</summary>
+    [ObservableProperty] public partial SheetDocument? Sheet { get; set; }
 
     [ObservableProperty] public partial string PatternName { get; set; } = string.Empty;
     [ObservableProperty] public partial string? Description { get; set; }
@@ -100,6 +110,7 @@ public partial class PatternDesignerViewModel(
         OnPropertyChanged(nameof(HelpStitches));
         _loading = false;
         IsDirty = true;
+        RefreshSheet();
     }
 
     public void Load(Pattern pattern)
@@ -119,6 +130,11 @@ public partial class PatternDesignerViewModel(
         Tool = _original.Tool;
         GaugeStitches = _original.Gauge?.Stitches ?? 0;
         GaugeRows = _original.Gauge?.Rows ?? 0;
+        _imagePaths.Clear();
+        foreach (var doc in pattern.Documents)
+            if (doc.StoragePath is { } path) _imagePaths[doc.Id] = path;
+        Photos.Clear();
+        foreach (var id in _original.ImageIds) Photos.Add(NewPhoto(id, Photos));
         Parts.Clear();
         foreach (var part in _original.Parts)
             Parts.Add(new DesignPartViewModel(this, part, _original.SchematicPartIds?.Contains(part.Id) ?? true));
@@ -130,6 +146,7 @@ public partial class PatternDesignerViewModel(
         OnPropertyChanged(nameof(HelpStitches));
         _loading = false;
         IsDirty = pattern.Design is null;
+        RefreshSheet();
     }
 
     public override async void OnNavigatedTo()
@@ -148,7 +165,51 @@ public partial class PatternDesignerViewModel(
 
     internal void MarkDirty()
     {
-        if (!_loading) IsDirty = true;
+        if (_loading) return;
+        IsDirty = true;
+        RefreshSheet();
+    }
+
+    // ponytail: fiche reconstruite à chaque frappe ; ajouter un délai si les gros patrons rament
+    private void RefreshSheet() =>
+        Sheet = IsEditorVisible ? PatternSheetBuilder.Build(PatternName, Technique, BuildDesign(), _imagePaths) : null;
+
+    internal DesignPhotoViewModel NewPhoto(Guid id, ObservableCollection<DesignPhotoViewModel> owner) =>
+        new(id, _imagePaths.GetValueOrDefault(id), owner, MarkDirty);
+
+    /// <summary>
+    /// Ajoute des photos choisies par l'utilisateur comme documents du patron (créé d'abord s'il ne l'est pas encore).
+    /// </summary>
+    internal async Task AddPhotosToAsync(ObservableCollection<DesignPhotoViewModel> owner)
+    {
+        var files = await photoPicker.PicksAsync(DocumentPickerMode.Images);
+        if (files.Count == 0) return;
+        if (IsCreating && !await SaveCoreAsync()) return;
+
+        var added = await documentService.AddAllAsync(files.Select(f => new CreateDocumentRequest(f, null, _patternId)).ToList());
+        if (added.Failed || added.Value is null)
+        {
+            notifications.Error(added.Error ?? Translation["Designer_Notifications_UnableToAddPhotos"]);
+            return;
+        }
+        foreach (var doc in added.Value)
+        {
+            if (doc.StoragePath is { } path) _imagePaths[doc.Id] = path;
+            owner.Add(NewPhoto(doc.Id, owner));
+        }
+        MarkDirty();
+    }
+
+    [RelayCommand]
+    private Task AddPhotosAsync() => AddPhotosToAsync(Photos);
+
+    [RelayCommand]
+    private async Task ExportPdfAsync()
+    {
+        if (Sheet is not { } sheet) return;
+        var result = await pdfExporter.ExportAsync(sheet);
+        if (result.Failed) notifications.Error(result.Error ?? Translation.Format("Designer_Notifications_PdfFailed", "—"));
+        else if (result.Value is { } path) notifications.Success(Translation.Format("Designer_Notifications_PdfExported", path));
     }
 
     partial void OnIsTextModeChanged(bool value)
@@ -219,6 +280,7 @@ public partial class PatternDesignerViewModel(
             Tool = string.IsNullOrWhiteSpace(Tool) ? null : Tool.Trim(),
             Gauge = Gauge,
             Parts = parts,
+            ImageIds = Photos.Select(p => p.Id).ToList(),
             // null = toutes : une partie ajoutée plus tard est dessinée par défaut
             SchematicPartIds = Parts.All(p => p.IsDrawn) ? null : Parts.Where(p => p.IsDrawn).Select(p => p.Id).ToList()
         };

@@ -194,6 +194,7 @@ public static class DependencyInjection
         services.AddSingleton<StartupDataGuard>();
         services.AddSingleton<IDatabaseRecovery>(sp => sp.GetRequiredService<StartupDataGuard>());
         services.AddSingleton<IBackupFilePicker, AvaloniaBackupFilePicker>();
+        services.AddSingleton<IPatternPdfExporter, AvaloniaPatternPdfExporter>();
         services.AddSingleton<IAppLifetimeService, AppLifetimeService>();
         services.AddTransient<IDataIntegrityService>(sp =>
         {

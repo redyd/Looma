@@ -2045,4 +2045,73 @@
   <data name="Designer_Chart_ZoomPercent" xml:space="preserve">
     <value>{0}%</value>
   </data>
+  <data name="Designer_Sheet_GaugeCrochet" xml:space="preserve">
+    <value>{0} sc × {1} rows = 10 × 10 cm</value>
+  </data>
+  <data name="Designer_Sheet_Gauge" xml:space="preserve">
+    <value>{0} sts × {1} rows = 10 × 10 cm</value>
+  </data>
+  <data name="Designer_Sheet_Colors" xml:space="preserve">
+    <value>Colours</value>
+  </data>
+  <data name="Designer_Sheet_Legend" xml:space="preserve">
+    <value>Abbreviations and symbols</value>
+  </data>
+  <data name="Designer_Sheet_LegendReminder" xml:space="preserve">
+    <value>*…* n times: repeat the motif · *…* to the end: repeat to the end of the row · (n st.): stitches at the end of the row.</value>
+  </data>
+  <data name="Designer_Sheet_Count" xml:space="preserve">
+    <value>({0} st.)</value>
+  </data>
+  <data name="Designer_Sheet_Chart" xml:space="preserve">
+    <value>Chart</value>
+  </data>
+  <data name="Designer_Sheet_Charts" xml:space="preserve">
+    <value>Charts</value>
+  </data>
+  <data name="Designer_Section_Preview" xml:space="preserve">
+    <value>Sheet preview</value>
+  </data>
+  <data name="Designer_ExportPdf" xml:space="preserve">
+    <value>Export to PDF</value>
+  </data>
+  <data name="Designer_Pdf_PickerTitle" xml:space="preserve">
+    <value>Save the sheet as PDF</value>
+  </data>
+  <data name="Designer_Pdf_FileType" xml:space="preserve">
+    <value>PDF document</value>
+  </data>
+  <data name="Designer_Notifications_PdfExported" xml:space="preserve">
+    <value>Sheet exported: {0}</value>
+  </data>
+  <data name="Designer_Notifications_PdfFailed" xml:space="preserve">
+    <value>Unable to export the PDF: {0}</value>
+  </data>
+  <data name="Designer_Notifications_UnableToAddPhotos" xml:space="preserve">
+    <value>Unable to add the photos.</value>
+  </data>
+  <data name="Designer_Photos" xml:space="preserve">
+    <value>Photos</value>
+  </data>
+  <data name="Designer_Photos_Hint" xml:space="preserve">
+    <value>The first photo is used as the cover.</value>
+  </data>
+  <data name="Designer_Photos_Add" xml:space="preserve">
+    <value>Add photos</value>
+  </data>
+  <data name="Designer_Photos_Remove" xml:space="preserve">
+    <value>Remove from the sheet</value>
+  </data>
+  <data name="Designer_Sheet_GaugeLabel" xml:space="preserve">
+    <value>Gauge</value>
+  </data>
+  <data name="Designer_Sheet_Hook" xml:space="preserve">
+    <value>Hook</value>
+  </data>
+  <data name="Designer_Sheet_Needles" xml:space="preserve">
+    <value>Needles</value>
+  </data>
+  <data name="Designer_Sheet_Yarn" xml:space="preserve">
+    <value>Yarn</value>
+  </data>
 </root>

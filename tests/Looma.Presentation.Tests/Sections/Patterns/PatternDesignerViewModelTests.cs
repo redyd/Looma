@@ -8,6 +8,7 @@ using Looma.Domain.Entities;
 using Looma.Presentation.Notifications;
 using Looma.Presentation.Tests.TestSupport;
 using Looma.Presentation.ViewModels.Sections.Patterns;
+using Looma.Presentation.ViewModels.Shared.Designer;
 
 namespace Looma.Presentation.Tests.Sections.Patterns;
 
@@ -18,10 +19,13 @@ public sealed class PatternDesignerViewModelTests
     private readonly FakeWoolService _wools = new();
     private readonly FakeNotificationService _notifications = new();
     private readonly FakeSettingsService _settings = new();
+    private readonly FakeDocumentService _documents = new();
+    private readonly FakeDocumentFilePicker _photoPicker = new();
+    private readonly FakePatternPdfExporter _pdf = new();
 
     private PatternDesignerViewModel Create(Pattern pattern)
     {
-        var vm = new PatternDesignerViewModel(_nav, _patterns, _wools, _settings, _notifications);
+        var vm = new PatternDesignerViewModel(_nav, _patterns, _wools, _settings, _notifications, _documents, _photoPicker, _pdf);
         vm.Load(pattern);
         return vm;
     }
@@ -95,6 +99,67 @@ public sealed class PatternDesignerViewModelTests
 
         vm.Parts[1].IsDrawn = true;
         vm.BuildDesign().SchematicPartIds.Should().Equal(ear.Id);
+    }
+
+    [Fact]
+    public void Sheet_preview_follows_every_edit()
+    {
+        var vm = Create(WithDesign(Bear()));
+        vm.Sheet!.Blocks.OfType<SheetHeading>().Select(h => h.Text).Should().Contain("Tête");
+
+        vm.Parts[0].Name = "Corps";
+
+        vm.Sheet!.Blocks.OfType<SheetHeading>().Select(h => h.Text).Should().Contain("Corps").And.NotContain("Tête");
+    }
+
+    [Fact]
+    public async Task Photos_become_pattern_documents_and_removing_one_keeps_the_document()
+    {
+        var cover = TestData.Document(nickname: "cover", storagePath: "/data/cover.jpg", patternId: 4);
+        var detail = TestData.Document(nickname: "detail", storagePath: "/data/detail.jpg", patternId: 4);
+        _photoPicker.NextPicks = ["/home/me/cover.jpg", "/home/me/detail.jpg"];
+        _documents.AddAllResult = ResultT<IReadOnlyList<Document>>.Ok([cover, detail]);
+        var vm = Create(WithDesign(Bear()));
+
+        await vm.AddPhotosCommand.ExecuteAsync(null);
+
+        _documents.AddAllRequests.Single().Should().OnlyContain(r => r.PatternId == 4);
+        vm.Photos.Select(p => p.Path).Should().Equal("/data/cover.jpg", "/data/detail.jpg");
+        vm.Sheet!.Blocks.OfType<SheetImages>().First().Should().Match<SheetImages>(i => i.Cover && i.Paths[0] == "/data/cover.jpg");
+
+        vm.Photos[0].RemoveCommand.Execute(null);
+
+        vm.BuildDesign().ImageIds.Should().Equal(detail.Id);
+        _documents.DeleteIds.Should().BeEmpty();
+        vm.IsDirty.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task Part_photos_are_saved_with_the_part()
+    {
+        var photo = TestData.Document(storagePath: "/data/ear.jpg", patternId: 4);
+        _photoPicker.NextPicks = ["/home/me/ear.jpg"];
+        _documents.AddAllResult = ResultT<IReadOnlyList<Document>>.Ok([photo]);
+        var vm = Create(WithDesign(Bear()));
+
+        await vm.Parts[0].AddPhotosCommand.ExecuteAsync(null);
+
+        vm.BuildDesign().Parts[0].ImageIds.Should().Equal(photo.Id);
+    }
+
+    [Fact]
+    public async Task Export_sends_the_sheet_and_reports_the_file()
+    {
+        var vm = Create(WithDesign(Bear()));
+
+        await vm.ExportPdfCommand.ExecuteAsync(null);
+
+        _pdf.Exported.Single().Title.Should().Be("Ourson");
+        _notifications.Calls.Should().Contain(c => c.Severity == NotificationSeverity.Success && c.Message.Contains("/tmp/patron.pdf"));
+
+        _pdf.Result = ResultT<string?>.Failure("disque plein");
+        await vm.ExportPdfCommand.ExecuteAsync(null);
+        _notifications.Calls.Should().Contain(c => c.Severity == NotificationSeverity.Error && c.Message == "disque plein");
     }
 
     [Fact]
@@ -215,7 +280,7 @@ public sealed class PatternDesignerViewModelTests
     public void Detail_page_opens_the_designer_for_crochet_and_knitting_only()
     {
         _nav.ViewModelFactory = t => t == typeof(PatternDesignerViewModel)
-            ? new PatternDesignerViewModel(_nav, _patterns, _wools, _settings, _notifications)
+            ? new PatternDesignerViewModel(_nav, _patterns, _wools, _settings, _notifications, _documents, _photoPicker, _pdf)
             : null!;
         var detail = new PatternsDetailViewModel(_nav, _patterns, new FakeProjectService(), new FakeDocumentService(),
             _notifications, new FakeRefreshService());

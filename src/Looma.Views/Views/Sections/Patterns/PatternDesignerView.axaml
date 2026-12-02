@@ -49,6 +49,22 @@
         </Style>
     </UserControl.Styles>
 
+    <!-- Photo (patron ou partie) avec bouton pour la retirer de la fiche -->
+    <UserControl.Resources>
+        <DataTemplate x:Key="PhotoTemplate" x:DataType="designer:DesignPhotoViewModel">
+            <Panel Width="96" Height="96" Margin="0 0 8 8">
+                <Border CornerRadius="6" ClipToBounds="True" Background="{DynamicResource EmbeddedPanelBackgroundBrush}">
+                    <Image Source="{Binding Path, Converter={StaticResource StringToUri}}" Stretch="UniformToFill" />
+                </Border>
+                <Button Classes="row-tool" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="2"
+                        Background="{DynamicResource BackgroundCardBrush}"
+                        Command="{Binding RemoveCommand}" ToolTip.Tip="{loc:Loc Designer_Photos_Remove}">
+                    <LucideIcon Kind="X" Size="12" />
+                </Button>
+            </Panel>
+        </DataTemplate>
+    </UserControl.Resources>
+
     <!-- Blocs du mode simple (le bloc aug/dim avant le bloc point : premier modèle qui correspond) -->
     <UserControl.DataTemplates>
         <DataTemplate x:DataType="designer:IncDecBlockViewModel">
@@ -143,7 +159,15 @@
                                HorizontalAlignment="Center" IsVisible="{Binding IsDirty}" />
                 </StackPanel>
 
-                <Button Grid.Column="2" Classes="form-submit" Command="{Binding SaveCommand}"
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                <Button Classes="cancel-btn" Command="{Binding ExportPdfCommand}" IsEnabled="{Binding IsEditorVisible}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <LucideIcon Kind="FileDown" Size="16" VerticalAlignment="Center"
+                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        <TextBlock Text="{loc:Loc Designer_ExportPdf}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="form-submit" Command="{Binding SaveCommand}"
                         IsEnabled="{Binding IsEditorVisible}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <LucideIcon Kind="Save" Size="16" VerticalAlignment="Center"
@@ -151,9 +175,23 @@
                         <TextBlock Text="{loc:Loc Designer_Save}" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
+                </StackPanel>
             </Grid>
         </Border>
 
+        <DockPanel>
+        <!-- Droite : aperçu A4 de la fiche, identique au PDF -->
+        <Border DockPanel.Dock="Right" Width="480" IsVisible="{Binding IsEditorVisible}"
+                BorderBrush="{DynamicResource DividerBrush}" BorderThickness="1 0 0 0"
+                Background="{DynamicResource EmbeddedPanelBackgroundBrush}">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Classes="section-title" Margin="24 16 24 0"
+                           Text="{loc:Loc Designer_Section_Preview}" />
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <chart:PatternSheetView Document="{Binding Sheet}" Margin="24 12 24 24" />
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="32" Spacing="16" MaxWidth="980" HorizontalAlignment="Stretch">
 
@@ -193,6 +231,19 @@
                                          AcceptsReturn="True" TextWrapping="Wrap" Height="100" Padding="10"
                                          VerticalContentAlignment="Top"
                                          PlaceholderText="{loc:Loc Designer_DescriptionPlaceholder}" />
+                            </StackPanel>
+                            <StackPanel Classes="form-field">
+                                <TextBlock Classes="form-label" Text="{loc:Loc Designer_Photos}" />
+                                <TextBlock Classes="form-hint" Text="{loc:Loc Designer_Photos_Hint}" />
+                                <ItemsControl ItemsSource="{Binding Photos}" ItemTemplate="{StaticResource PhotoTemplate}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                </ItemsControl>
+                                <Button Classes="cancel-btn" HorizontalAlignment="Left" Command="{Binding AddPhotosCommand}"
+                                        Content="{loc:Loc Designer_Photos_Add}" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
@@ -411,9 +462,21 @@
                                             </ItemsControl.ItemTemplate>
                                         </ItemsControl>
 
+                                        <ItemsControl ItemsSource="{Binding Photos}" ItemTemplate="{StaticResource PhotoTemplate}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                        </ItemsControl>
+
                                         <Grid ColumnDefinitions="Auto,*">
-                                            <Button Classes="cancel-btn" Command="{Binding AddRowCommand}"
-                                                    Content="{loc:Loc Designer_Part_AddRow}" />
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <Button Classes="cancel-btn" Command="{Binding AddRowCommand}"
+                                                        Content="{loc:Loc Designer_Part_AddRow}" />
+                                                <Button Classes="cancel-btn" Command="{Binding AddPhotosCommand}"
+                                                        Content="{loc:Loc Designer_Photos_Add}" />
+                                            </StackPanel>
                                             <TextBlock Grid.Column="1" Text="{Binding Dimensions}" Classes="form-hint"
                                                        HorizontalAlignment="Right" VerticalAlignment="Center" />
                                         </Grid>
@@ -472,5 +535,6 @@
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>
+        </DockPanel>
     </DockPanel>
 </UserControl>

@@ -2045,4 +2045,73 @@
   <data name="Designer_Chart_ZoomPercent" xml:space="preserve">
     <value>{0}%</value>
   </data>
+  <data name="Designer_Sheet_GaugeCrochet" xml:space="preserve">
+    <value>{0} v × {1} toeren = 10 × 10 cm</value>
+  </data>
+  <data name="Designer_Sheet_Gauge" xml:space="preserve">
+    <value>{0} st × {1} rijen = 10 × 10 cm</value>
+  </data>
+  <data name="Designer_Sheet_Colors" xml:space="preserve">
+    <value>Kleuren</value>
+  </data>
+  <data name="Designer_Sheet_Legend" xml:space="preserve">
+    <value>Afkortingen en symbolen</value>
+  </data>
+  <data name="Designer_Sheet_LegendReminder" xml:space="preserve">
+    <value>*…* n keer: herhaal het motief · *…* tot het einde: herhaal tot het einde van de rij · (n st.): steken aan het einde van de rij.</value>
+  </data>
+  <data name="Designer_Sheet_Count" xml:space="preserve">
+    <value>({0} st.)</value>
+  </data>
+  <data name="Designer_Sheet_Chart" xml:space="preserve">
+    <value>Schema</value>
+  </data>
+  <data name="Designer_Sheet_Charts" xml:space="preserve">
+    <value>Schema's</value>
+  </data>
+  <data name="Designer_Section_Preview" xml:space="preserve">
+    <value>Voorbeeld van het blad</value>
+  </data>
+  <data name="Designer_ExportPdf" xml:space="preserve">
+    <value>Exporteren naar PDF</value>
+  </data>
+  <data name="Designer_Pdf_PickerTitle" xml:space="preserve">
+    <value>Blad opslaan als PDF</value>
+  </data>
+  <data name="Designer_Pdf_FileType" xml:space="preserve">
+    <value>PDF-document</value>
+  </data>
+  <data name="Designer_Notifications_PdfExported" xml:space="preserve">
+    <value>Blad geëxporteerd: {0}</value>
+  </data>
+  <data name="Designer_Notifications_PdfFailed" xml:space="preserve">
+    <value>Kan de PDF niet exporteren: {0}</value>
+  </data>
+  <data name="Designer_Notifications_UnableToAddPhotos" xml:space="preserve">
+    <value>Kan de foto's niet toevoegen.</value>
+  </data>
+  <data name="Designer_Photos" xml:space="preserve">
+    <value>Foto's</value>
+  </data>
+  <data name="Designer_Photos_Hint" xml:space="preserve">
+    <value>De eerste foto dient als omslag.</value>
+  </data>
+  <data name="Designer_Photos_Add" xml:space="preserve">
+    <value>Foto's toevoegen</value>
+  </data>
+  <data name="Designer_Photos_Remove" xml:space="preserve">
+    <value>Van het blad verwijderen</value>
+  </data>
+  <data name="Designer_Sheet_GaugeLabel" xml:space="preserve">
+    <value>Proeflapje</value>
+  </data>
+  <data name="Designer_Sheet_Hook" xml:space="preserve">
+    <value>Haaknaald</value>
+  </data>
+  <data name="Designer_Sheet_Needles" xml:space="preserve">
+    <value>Naalden</value>
+  </data>
+  <data name="Designer_Sheet_Yarn" xml:space="preserve">
+    <value>Garen</value>
+  </data>
 </root>
