@@ -39,14 +39,14 @@
                                     <TextBlock Classes="form-label" Text="{loc:Loc Common_Name}" />
                                     <TextBlock Classes="field-required" Text="*" />
                                 </StackPanel>
-                                <TextBox Classes="form-input"
+                                <TextBox
                                          Text="{Binding Name}"
                                          PlaceholderText="{loc:Loc PatternsForm_NamePlaceholder}" />
                             </StackPanel>
 
                             <StackPanel Classes="form-field">
                                 <TextBlock Classes="form-label" Text="{loc:Loc Common_Url}" />
-                                <TextBox Classes="form-input"
+                                <TextBox
                                          Text="{Binding Url}"
                                          PlaceholderText="{loc:Loc PatternsForm_UrlPlaceholder}" />
                             </StackPanel>
@@ -55,19 +55,19 @@
                                 <StackPanel Grid.Column="0" Classes="form-field">
                                     <TextBlock Classes="form-label" Text="{loc:Loc Common_BeginDate}" />
                                     <DatePicker SelectedDate="{Binding BeginDate, Mode=TwoWay}"
-                                                Classes="form-input" />
+                                                />
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="2" Classes="form-field">
                                     <TextBlock Classes="form-label" Text="{loc:Loc Common_EndDate}" />
                                     <DatePicker SelectedDate="{Binding EndDate, Mode=TwoWay}"
-                                                Classes="form-input" />
+                                                />
                                 </StackPanel>
                             </Grid>
 
                             <StackPanel Classes="form-field">
                                 <TextBlock Classes="form-label" Text="{loc:Loc Common_Note}" />
-                                <TextBox Classes="form-input"
+                                <TextBox
                                          Text="{Binding Note}"
                                          AcceptsReturn="True"
                                          TextWrapping="Wrap"
@@ -124,7 +124,7 @@
                                             <StackPanel Spacing="12">
                                                 <StackPanel Classes="form-field">
                                                     <TextBlock Classes="form-label" Text="{loc:Loc Documents_NameDocument}" />
-                                                    <TextBox Classes="form-input"
+                                                    <TextBox
                                                              Text="{Binding Nickname}"
                                                              PlaceholderText="{loc:Loc Documents_DisplayNamePlaceholder}" />
                                                 </StackPanel>
@@ -143,7 +143,7 @@
                                                     <Button Grid.Column="1"
                                                             Content="{loc:Loc Common_Delete}"
                                                             Command="{Binding RemoveCommand}"
-                                                            Classes="cancel-btn"
+                                                            Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                                             VerticalAlignment="Center" />
                                                 </Grid>
                                             </StackPanel>
@@ -174,7 +174,7 @@
                                             <StackPanel Spacing="12">
                                                 <StackPanel Classes="form-field">
                                                     <TextBlock Classes="form-label" Text="{loc:Loc Documents_NameDocument}" />
-                                                    <TextBox Classes="form-input"
+                                                    <TextBox
                                                              Text="{Binding Nickname}"
                                                              PlaceholderText="{loc:Loc Documents_DisplayNamePlaceholder}" />
                                                 </StackPanel>
@@ -196,10 +196,10 @@
                                                                 VerticalAlignment="Center">
                                                         <Button Content="{loc:Loc Documents_ChooseFile}"
                                                                 Command="{Binding BrowseFileCommand}"
-                                                                Classes="form-submit" />
+                                                                Theme="{DynamicResource SolidButton}" />
                                                         <Button Content="{loc:Loc Common_Delete}"
                                                                 Command="{Binding RemoveCommand}"
-                                                                Classes="cancel-btn" />
+                                                                Theme="{DynamicResource OutlineButton}" Classes="Tertiary" />
                                                     </StackPanel>
                                                 </Grid>
                                             </StackPanel>
@@ -210,17 +210,17 @@
 
                             <Button Content="{loc:Loc Documents_NewDocument}"
                                     Command="{Binding Documents.AddDocumentCommand}"                                   
-                                    Classes="form-submit"
+                                    Theme="{DynamicResource SolidButton}"
                                     HorizontalAlignment="Left"
                                     MinWidth="160" />
                         </StackPanel>
                     </Border>
 
                     <StackPanel Classes="form-actions">
-                        <Button Classes="cancel-btn"
+                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                 Content="{loc:Loc Common_Cancel}"
                                 Command="{Binding CancelCommand}" />
-                        <Button Classes="form-submit"
+                        <Button Theme="{DynamicResource SolidButton}"
                                 Content="{Binding Title}"
                                 Command="{Binding SaveCommand}" />
                     </StackPanel>

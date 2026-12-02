@@ -15,62 +15,6 @@ See LICENSE in the project root for full license text.
         <Setter Property="Cursor" Value="Hand" />
     </Style>
 
-    <!-- CANCEL -->
-
-    <Style Selector="Button.cancel-btn">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{DynamicResource CancelButtonForegroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource CancelButtonBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="Padding" Value="20 0" />
-        <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="Height" Value="40" />
-        <Setter Property="MinWidth" Value="100" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="Transitions">
-            <Transitions>
-                <BrushTransition Property="Background" Duration="0:0:0.2" />
-                <BrushTransition Property="BorderBrush" Duration="0:0:0.2" />
-            </Transitions>
-        </Setter>
-    </Style>
-
-    <Style Selector="Button.cancel-btn:pointerover">
-        <Setter Property="Background" Value="{DynamicResource CancelButtonHoverBackgroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource CancelButtonHoverBorderBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource CancelButtonHoverForegroundBrush}" />
-    </Style>
-
-    <!-- DANGER -->
-
-    <Style Selector="Button.danger-btn">
-        <Setter Property="Background" Value="{DynamicResource DangerButtonBackgroundBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource DangerButtonForegroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource DangerButtonBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="Padding" Value="20 0" />
-        <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="Height" Value="40" />
-        <Setter Property="MinWidth" Value="100" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="Transitions">
-            <Transitions>
-                <BrushTransition Property="Background" Duration="0:0:0.2" />
-            </Transitions>
-        </Setter>
-    </Style>
-
-    <Style Selector="Button.danger-btn:pointerover">
-        <Setter Property="Background" Value="{DynamicResource DangerButtonHoverBackgroundBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource DangerButtonHoverForegroundBrush}" />
-    </Style>
-
     <!-- SEGMENTED -->
 
     <Style Selector="Border.segmented-group">

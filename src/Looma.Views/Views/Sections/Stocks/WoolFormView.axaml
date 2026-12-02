@@ -45,7 +45,7 @@
                                         <TextBlock Classes="form-label" Text="{loc:Loc Common_Name}" />
                                         <TextBlock Classes="field-required" Text="*" />
                                     </StackPanel>
-                                    <TextBox Classes="form-input"
+                                    <TextBox
                                              Text="{Binding Name}"
                                              PlaceholderText="{loc:Loc WoolForm_NamePlaceholder}" />
                                 </StackPanel>
@@ -55,7 +55,7 @@
                                         <TextBlock Classes="form-label" Text="{loc:Loc Common_Brand}" />
                                         <TextBlock Classes="field-required" Text="*" />
                                     </StackPanel>
-                                    <TextBox Classes="form-input"
+                                    <TextBox
                                              Text="{Binding Brand}"
                                              PlaceholderText="{loc:Loc WoolForm_BrandPlaceholder}" />
                                 </StackPanel>
@@ -67,7 +67,7 @@
                                     <TextBlock Classes="form-label" Text="{loc:Loc Common_Material}" />
                                     <TextBlock Classes="field-required" Text="*" />
                                 </StackPanel>
-                                <TextBox Classes="form-input"
+                                <TextBox
                                          Text="{Binding Material}"
                                          PlaceholderText="{loc:Loc WoolForm_MaterialPlaceholder}" />
                             </StackPanel>
@@ -80,7 +80,7 @@
                                         <TextBlock Classes="field-required" Text="*" />
                                         <TextBlock Classes="form-label" Opacity="0.5" Text="(g)" />
                                     </StackPanel>
-                                    <TextBox Classes="form-input"
+                                    <TextBox
                                              Text="{Binding Weight}"
                                              PlaceholderText="{loc:Loc Common_Example100}" />
                                 </StackPanel>
@@ -91,7 +91,7 @@
                                         <TextBlock Classes="field-required" Text="*" />
                                         <TextBlock Classes="form-label" Opacity="0.5" Text="(m)" />
                                     </StackPanel>
-                                    <TextBox Classes="form-input"
+                                    <TextBox
                                              Text="{Binding Length}"
                                              PlaceholderText="{loc:Loc Common_Example200}" />
                                 </StackPanel>
@@ -104,7 +104,7 @@
                                     <TextBlock Classes="field-required" Text="*" />
                                     <TextBlock Classes="form-label" Opacity="0.5" Text="(mm)" />
                                 </StackPanel>
-                                <ComboBox Classes="form-select"
+                                <ComboBox
                                           ItemsSource="{Binding NeedleRanges}"
                                           SelectedItem="{Binding SelectedNeedleRange}">
                                     <ComboBox.ItemTemplate>
@@ -194,7 +194,7 @@
                                             <Button Grid.Column="3"
                                                     Content="{loc:Loc Common_Add}"
                                                     Command="{Binding AddColorCommand}"
-                                                    Classes="form-submit"
+                                                    Theme="{DynamicResource SolidButton}"
                                                     VerticalAlignment="Center" />
                                         </Grid>
 
@@ -210,10 +210,10 @@
                         <TextBlock Classes="form-error"
                                    Text="{Binding ErrorMessage}"
                                    IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                        <Button Classes="cancel-btn"
+                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                 Content="{loc:Loc Common_Cancel}"
                                 Command="{Binding CancelCommand}" />
-                        <Button Classes="form-submit"
+                        <Button Theme="{DynamicResource SolidButton}"
                                 Content="{Binding Title}"
                                 Command="{Binding SaveCommand}" />
                     </StackPanel>

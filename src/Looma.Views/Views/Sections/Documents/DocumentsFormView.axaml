@@ -38,7 +38,7 @@
                                     <TextBlock Classes="form-label" Text="{loc:Loc Documents_NameDocument}" />
                                     <TextBlock Classes="form-label" Opacity="0.5" Text="(optionnel à la création)" />
                                 </StackPanel>
-                                <TextBox Classes="form-input"
+                                <TextBox
                                          Text="{Binding Nickname}"
                                          PlaceholderText="{loc:Loc Documents_DisplayNamePlaceholder}" />
                             </StackPanel>
@@ -46,10 +46,10 @@
                     </Border>
 
                     <StackPanel Classes="form-actions">
-                        <Button Classes="cancel-btn"
+                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                 Content="{loc:Loc Common_Cancel}"
                                 Command="{Binding CancelCommand}" />
-                        <Button Classes="form-submit"
+                        <Button Theme="{DynamicResource SolidButton}"
                                 Content="{Binding Title}"
                                 Command="{Binding SaveCommand}" />
                     </StackPanel>

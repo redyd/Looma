@@ -1,5 +1,6 @@
 {
   "Name": "Minimalist Dark",
+  "Variant": "Dark",
   "Accent": {
     "SystemAccentColor": "#ff6b7280",
     "SystemAccentColorLight1": "#ff9ca3af",

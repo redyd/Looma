@@ -90,7 +90,7 @@ See LICENSE in the project root for full license text.
                                 <TextBlock Text="*" Classes="field-required" />
                             </StackPanel>
 
-                            <NumericUpDown Classes="form-numeric"
+                            <NumericUpDown
                                            Value="{Binding AdjustQuantity}"
                                            Minimum="0"
                                            Increment="1"
@@ -104,7 +104,7 @@ See LICENSE in the project root for full license text.
                         <!-- Étape 3 : Actions (Boutons Ajouter / Retirer) -->
                         <StackPanel Classes="form-actions" Margin="0 8 0 0">
 
-                            <Button Classes="danger-btn-solid"
+                            <Button Theme="{DynamicResource SolidButton}" Classes="Danger"
                                     IsEnabled="{Binding CanAdjust}"
                                     Command="{Binding AdjustStockCommand}"
                                     CommandParameter="{x:False}"
@@ -120,7 +120,7 @@ See LICENSE in the project root for full license text.
                             </Button>
 
                             <!-- Bouton Ajouter (Principal/Violet) -->
-                            <Button Classes="form-submit"
+                            <Button Theme="{DynamicResource SolidButton}"
                                     IsEnabled="{Binding CanAdjust}"
                                     Command="{Binding AdjustStockCommand}"
                                     CommandParameter="{x:True}"

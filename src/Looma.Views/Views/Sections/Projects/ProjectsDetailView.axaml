@@ -94,7 +94,7 @@ See LICENSE in the project root for full license text.
                     </Border>
                 </Button>
 
-                <Button Classes="form-submit" HorizontalAlignment="Left" Command="{Binding FollowPatternCommand}"
+                <Button Theme="{DynamicResource SolidButton}" HorizontalAlignment="Left" Command="{Binding FollowPatternCommand}"
                         IsVisible="{Binding CanFollowPattern}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <LucideIcon Kind="Play" Size="16" VerticalAlignment="Center"
@@ -123,7 +123,7 @@ See LICENSE in the project root for full license text.
                                 <Button Grid.Column="0"
                                         Content="{loc:Loc Common_Previous}"
                                         Command="{Binding PreviousImageCommand}"
-                                        Classes="cancel-btn" />
+                                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary" />
                                 <TextBlock Grid.Column="1"
                                            Text="{Binding Display.ImagePositionDisplay}"
                                            HorizontalAlignment="Center"
@@ -133,7 +133,7 @@ See LICENSE in the project root for full license text.
                                 <Button Grid.Column="2"
                                         Content="{loc:Loc Common_Next}"
                                         Command="{Binding NextImageCommand}"
-                                        Classes="form-submit" />
+                                        Theme="{DynamicResource SolidButton}" />
                             </Grid>
                         </Grid>
                     </Border>
@@ -193,7 +193,7 @@ See LICENSE in the project root for full license text.
                             <TextBlock Grid.Row="0"
                                        Classes="section-title"
                                        Text="{loc:Loc Common_Note}" />
-                            <TextBox Classes="form-input"
+                            <TextBox
                                      Grid.Row="2"
                                      Text="{Binding Display.Note, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      PlaceholderText="{loc:Loc Common_NoNote}"
@@ -207,7 +207,7 @@ See LICENSE in the project root for full license text.
                             <Button Content="{loc:Loc Common_EditNote}"
                                     Grid.Row="4"
                                     Command="{Binding SaveNoteCommand}"
-                                    Classes="form-submit"
+                                    Theme="{DynamicResource SolidButton}"
                                     HorizontalAlignment="Stretch"
                                     HorizontalContentAlignment="Center" />
                         </Grid>
@@ -219,7 +219,7 @@ See LICENSE in the project root for full license text.
                             <Grid ColumnDefinitions="*,12,200" IsVisible="{Binding Display.HasWools}">
                                 <StackPanel Grid.Column="0" Spacing="6">
                                     <TextBlock Classes="form-label" Text="{loc:Loc Common_Quantity}" />
-                                    <TextBox Classes="form-input"
+                                    <TextBox
                                              Text="{Binding WoolAdjustmentQuantityText, Mode=TwoWay}"
                                              PlaceholderText="{loc:Loc ProjectsDetail_QuantityPlaceholder}" />
                                 </StackPanel>
@@ -227,7 +227,7 @@ See LICENSE in the project root for full license text.
                                     <TextBlock Classes="form-label" Text="{loc:Loc Common_Mode}" />
                                     <ComboBox ItemsSource="{Binding WoolAdjustmentModes}"
                                               SelectedItem="{Binding WoolAdjustmentMode}"
-                                              Classes="form-select"
+                                             
                                               HorizontalAlignment="Stretch">
                                         <ComboBox.ItemTemplate>
                                             <DataTemplate>
@@ -247,7 +247,7 @@ See LICENSE in the project root for full license text.
                                 <TextBlock Classes="form-label" Text="{loc:Loc Common_Display}" />
                                 <ComboBox ItemsSource="{Binding WoolDisplayModes}"
                                           SelectedItem="{Binding WoolDisplayMode}"
-                                          Classes="form-select"
+                                         
                                           HorizontalAlignment="Stretch">
                                     <ComboBox.ItemTemplate>
                                         <DataTemplate>
@@ -301,7 +301,7 @@ See LICENSE in the project root for full license text.
                                                             VerticalAlignment="Center">
                                                     <Button Content="{loc:Loc Common_Use}"
                                                             Command="{Binding AddCommand}"
-                                                            Classes="form-submit"
+                                                            Theme="{DynamicResource SolidButton}"
                                                             MinWidth="90"
                                                             Height="36"
                                                             Padding="10 0" />
@@ -322,21 +322,21 @@ See LICENSE in the project root for full license text.
                             Grid.ColumnSpan="3"
                             Content="{loc:Loc ProjectsDetail_StartProject}"
                             Command="{Binding StartProjectCommand}"
-                            Classes="form-submit"
+                            Theme="{DynamicResource SolidButton}"
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Center"
                             IsVisible="{Binding Display.IsWishlist}" />
                     <Button Grid.Column="0"
                             Content="{loc:Loc ProjectsDetail_PauseProject}"
                             Command="{Binding PauseProjectCommand}"
-                            Classes="cancel-btn"
+                            Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Center"
                             IsVisible="{Binding Display.IsInProgress}" />
                     <Button Grid.Column="2"
                             Content="{loc:Loc ProjectsDetail_FinishProject}"
                             Command="{Binding FinishProjectCommand}"
-                            Classes="form-submit"
+                            Theme="{DynamicResource SolidButton}"
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Center"
                             IsVisible="{Binding Display.IsInProgress}" />
@@ -344,7 +344,7 @@ See LICENSE in the project root for full license text.
                             Grid.ColumnSpan="3"
                             Content="{loc:Loc ProjectsDetail_Resume}"
                             Command="{Binding ResumeProjectCommand}"
-                            Classes="form-submit"
+                            Theme="{DynamicResource SolidButton}"
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Center"
                             IsVisible="{Binding Display.IsPaused}" />

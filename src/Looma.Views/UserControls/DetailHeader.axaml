@@ -21,7 +21,7 @@
 
             <Button Grid.Column="0"
                     Command="{Binding GoBackCommand, ElementName=This}"
-                    Classes="cancel-btn">
+                    Theme="{DynamicResource OutlineButton}" Classes="Tertiary">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <LucideIcon Kind="ChevronLeft"
                                 Size="16"
@@ -39,13 +39,13 @@
             <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
                 <Button Content="{loc:Loc Common_Edit}"
                         Command="{Binding EditCommand, ElementName=This}"
-                        Classes="cancel-btn" />
+                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary" />
 
                 <Panel>
                     <Button x:Name="DeleteButton"
                             Content="{loc:Loc Common_Delete}"
                             Click="OnDeleteClicked"
-                            Classes="danger-btn" />
+                            Classes="Danger" />
 
                     <Popup x:Name="DeletePopup"
                            PlacementTarget="{Binding #DeleteButton}"
@@ -60,10 +60,10 @@
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
                                     <Button Content="{loc:Loc Common_Cancel}"
                                             Click="OnCancelClicked"
-                                            Classes="cancel-btn" />
+                                            Theme="{DynamicResource OutlineButton}" Classes="Tertiary" />
                                     <Button Content="{loc:Loc Common_Delete}"
                                             Click="OnConfirmClicked"
-                                            Classes="danger-btn" />
+                                            Classes="Danger" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>

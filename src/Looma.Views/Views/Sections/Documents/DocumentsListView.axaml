@@ -24,7 +24,7 @@
             </Grid.ColumnDefinitions>
             <TextBox
                 Grid.Column="1"
-                Classes="form-input"
+               
                 Text="{Binding SearchQuery}"
                 PlaceholderText="{loc:Loc Documents_SearchPlaceholder}"
                 VerticalContentAlignment="Center"
@@ -172,20 +172,20 @@
                                             Content="{loc:Loc Common_Open}"
                                             Command="{Binding OpenCommand}"
                                             IsEnabled="{Binding CanOpen}"
-                                            Classes="cancel-btn"
+                                            Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                             MinWidth="80"
                                         />
                                         <Button
                                             Content="{loc:Loc Common_View}"
                                             Command="{Binding OpenOriginCommand}"
-                                            Classes="cancel-btn"
+                                            Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                             MinWidth="80"
                                             IsVisible="{Binding HasOrigin}"
                                         />
                                         <Button
                                             Content="{loc:Loc Common_Edit}"
                                             Command="{Binding EditCommand}"
-                                            Classes="cancel-btn"
+                                            Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                             MinWidth="80"
                                         />
                                         <Panel>
@@ -194,7 +194,7 @@
                                                 Content="{loc:Loc Common_Delete}"
                                                 Click="OnDeleteClicked"
                                                 Tag="{Binding #DeletePopup}"
-                                                Classes="danger-btn"
+                                                Classes="Danger"
                                                 MinWidth="96"
                                             />
 
@@ -216,12 +216,12 @@
                                                             <Button Content="{loc:Loc Common_Cancel}"
                                                                     Click="OnCancelDeleteClicked"
                                                                     Tag="{Binding #DeletePopup}"
-                                                                    Classes="cancel-btn" />
+                                                                    Theme="{DynamicResource OutlineButton}" Classes="Tertiary" />
                                                             <Button Content="{loc:Loc Common_Delete}"
                                                                     Click="OnConfirmDeleteClicked"
                                                                     Tag="{Binding #DeletePopup}"
                                                                     Command="{Binding DeleteCommand}"
-                                                                    Classes="danger-btn" />
+                                                                    Classes="Danger" />
                                                         </StackPanel>
                                                     </StackPanel>
                                                 </Border>

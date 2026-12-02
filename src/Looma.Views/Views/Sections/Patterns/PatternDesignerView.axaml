@@ -153,7 +153,7 @@
                 BorderThickness="0 0 0 1"
                 Background="{DynamicResource DetailHeaderBackgroundBrush}">
             <Grid ColumnDefinitions="Auto,*,Auto">
-                <Button Grid.Column="0" Classes="cancel-btn" Command="{Binding GoBackCommand}">
+                <Button Grid.Column="0" Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Command="{Binding GoBackCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <LucideIcon Kind="ChevronLeft" Size="16" VerticalAlignment="Center"
                                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
@@ -171,21 +171,21 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
-                <Button Classes="cancel-btn" Command="{Binding FollowCommand}" IsEnabled="{Binding IsEditorVisible}">
+                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Command="{Binding FollowCommand}" IsEnabled="{Binding IsEditorVisible}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <LucideIcon Kind="Play" Size="16" VerticalAlignment="Center"
                                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                         <TextBlock Text="{loc:Loc ProjectsDetail_FollowPattern}" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
-                <Button Classes="cancel-btn" Command="{Binding ExportPdfCommand}" IsEnabled="{Binding IsEditorVisible}">
+                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Command="{Binding ExportPdfCommand}" IsEnabled="{Binding IsEditorVisible}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <LucideIcon Kind="FileDown" Size="16" VerticalAlignment="Center"
                                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                         <TextBlock Text="{loc:Loc Designer_ExportPdf}" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
-                <Button Classes="form-submit" Command="{Binding SaveCommand}"
+                <Button Theme="{DynamicResource SolidButton}" Command="{Binding SaveCommand}"
                         IsEnabled="{Binding IsEditorVisible}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <LucideIcon Kind="Save" Size="16" VerticalAlignment="Center"
@@ -222,10 +222,10 @@
                     <StackPanel Spacing="16" HorizontalAlignment="Center">
                         <TextBlock Classes="section-title" Text="{loc:Loc Designer_ChooseTechnique}" HorizontalAlignment="Center" />
                         <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
-                            <Button Classes="form-submit" MinWidth="160" HorizontalContentAlignment="Center"
+                            <Button Theme="{DynamicResource SolidButton}" MinWidth="160" HorizontalContentAlignment="Center"
                                     Command="{Binding ChooseTechniqueCommand}" CommandParameter="{x:Static core:PatternType.Tricot}"
                                     Content="{Binding Source={x:Static core:PatternType.Tricot}, Converter={StaticResource EnumDisplayName}}" />
-                            <Button Classes="form-submit" MinWidth="160" HorizontalContentAlignment="Center"
+                            <Button Theme="{DynamicResource SolidButton}" MinWidth="160" HorizontalContentAlignment="Center"
                                     Command="{Binding ChooseTechniqueCommand}" CommandParameter="{x:Static core:PatternType.Crochet}"
                                     Content="{Binding Source={x:Static core:PatternType.Crochet}, Converter={StaticResource EnumDisplayName}}" />
                         </StackPanel>
@@ -240,12 +240,12 @@
                             <TextBlock Classes="section-title" Text="{loc:Loc Designer_Section_Presentation}" />
                             <StackPanel Classes="form-field" IsVisible="{Binding IsCreating}">
                                 <TextBlock Classes="form-label" Text="{loc:Loc Common_Name}" />
-                                <TextBox Classes="form-input" Text="{Binding PatternName}"
+                                <TextBox Text="{Binding PatternName}"
                                          PlaceholderText="{loc:Loc PatternsForm_NamePlaceholder}" />
                             </StackPanel>
                             <StackPanel Classes="form-field">
                                 <TextBlock Classes="form-label" Text="{loc:Loc Designer_Description}" />
-                                <TextBox Classes="form-input" Text="{Binding Description}"
+                                <TextBox Text="{Binding Description}"
                                          AcceptsReturn="True" TextWrapping="Wrap" Height="100" Padding="10"
                                          VerticalContentAlignment="Top"
                                          PlaceholderText="{loc:Loc Designer_DescriptionPlaceholder}" />
@@ -260,7 +260,7 @@
                                         </ItemsPanelTemplate>
                                     </ItemsControl.ItemsPanel>
                                 </ItemsControl>
-                                <Button Classes="cancel-btn" HorizontalAlignment="Left" Command="{Binding AddPhotosCommand}"
+                                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" HorizontalAlignment="Left" Command="{Binding AddPhotosCommand}"
                                         Content="{loc:Loc Designer_Photos_Add}" />
                             </StackPanel>
                         </StackPanel>
@@ -281,19 +281,19 @@
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" Classes="form-field">
                                     <TextBlock Classes="form-label" Text="{loc:Loc Designer_Tool}" />
-                                    <TextBox Classes="form-input" Text="{Binding Tool}"
+                                    <TextBox Text="{Binding Tool}"
                                              PlaceholderText="{loc:Loc Designer_ToolPlaceholder}" />
                                 </StackPanel>
                             </Grid>
                             <StackPanel Classes="form-field">
                                 <TextBlock Classes="form-label" Text="{loc:Loc Designer_Gauge}" />
                                 <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <NumericUpDown Classes="form-numeric" Width="130" Minimum="0" Maximum="200"
+                                    <NumericUpDown Width="130" Minimum="0" Maximum="200"
                                                    FormatString="0" ParsingNumberStyle="Integer"
                                                    Value="{Binding GaugeStitches}" />
                                     <TextBlock Text="{Binding GaugeStitchesLabel}" VerticalAlignment="Center" />
                                     <TextBlock Text="×" VerticalAlignment="Center" />
-                                    <NumericUpDown Classes="form-numeric" Width="130" Minimum="0" Maximum="200"
+                                    <NumericUpDown Width="130" Minimum="0" Maximum="200"
                                                    FormatString="0" ParsingNumberStyle="Integer"
                                                    Value="{Binding GaugeRows}" />
                                     <TextBlock Text="{loc:Loc Designer_Gauge_Rows}" VerticalAlignment="Center" />
@@ -309,7 +309,7 @@
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
                             <ToggleSwitch IsChecked="{Binding IsTextMode}"
                                           OnContent="{loc:Loc Designer_TextMode}" OffContent="{loc:Loc Designer_TextMode}" />
-                            <Button Classes="cancel-btn" Command="{Binding ToggleHelpCommand}"
+                            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Command="{Binding ToggleHelpCommand}"
                                     Content="{loc:Loc Designer_Help_Toggle}" IsVisible="{Binding IsTextMode}" />
                         </StackPanel>
                     </Grid>
@@ -348,10 +348,10 @@
                                     <StackPanel Spacing="12">
 
                                         <Grid ColumnDefinitions="*,12,Auto">
-                                            <TextBox Classes="form-input" Text="{Binding Name}"
+                                            <TextBox Text="{Binding Name}"
                                                      FontWeight="SemiBold"
                                                      PlaceholderText="{loc:Loc Designer_Part_NamePlaceholder}" />
-                                            <Button Grid.Column="2" Classes="danger-btn" Command="{Binding RemoveCommand}"
+                                            <Button Grid.Column="2" Classes="Danger" Command="{Binding RemoveCommand}"
                                                     Content="{loc:Loc Designer_Part_Remove}" />
                                         </Grid>
 
@@ -363,7 +363,7 @@
                                                     </DataTemplate>
                                                 </ComboBox.ItemTemplate>
                                             </ComboBox>
-                                            <NumericUpDown Classes="form-numeric" Width="130" Minimum="0" Maximum="5000"
+                                            <NumericUpDown Width="130" Minimum="0" Maximum="5000"
                                                            FormatString="0" ParsingNumberStyle="Integer"
                                                            Value="{Binding StartCount}" />
                                             <TextBlock Text="{Binding StartCountLabel}" VerticalAlignment="Center" Classes="form-hint" />
@@ -399,7 +399,7 @@
                                                                     </DataTemplate>
                                                                 </ComboBox.ItemTemplate>
                                                             </ComboBox>
-                                                            <TextBox Grid.Column="2" Classes="form-input" Text="{Binding Text}"
+                                                            <TextBox Grid.Column="2" Text="{Binding Text}"
                                                                      FontFamily="monospace" IsVisible="{Binding IsTextMode}"
                                                                      PlaceholderText="{loc:Loc Designer_Row_Placeholder}" />
                                                             <StackPanel Grid.Column="2" IsVisible="{Binding !IsTextMode}" VerticalAlignment="Center">
@@ -411,18 +411,18 @@
                                                                             </ItemsPanelTemplate>
                                                                         </ItemsControl.ItemsPanel>
                                                                     </ItemsControl>
-                                                                    <Button Classes="cancel-btn palette" Content="{loc:Loc Designer_Block_Edit}"
+                                                                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary palette" Content="{loc:Loc Designer_Block_Edit}"
                                                                             Command="{Binding ActivateCommand}" IsVisible="{Binding !IsActive}" />
                                                                 </WrapPanel>
                                                                 <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding Blocks.IsUnreadable}">
                                                                     <TextBlock Text="{Binding Text}" FontFamily="monospace" VerticalAlignment="Center" />
-                                                                    <Button Classes="cancel-btn palette" Content="{loc:Loc Designer_Block_Restart}"
+                                                                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary palette" Content="{loc:Loc Designer_Block_Restart}"
                                                                             Command="{Binding Blocks.RestartCommand}" />
                                                                 </StackPanel>
                                                             </StackPanel>
                                                             <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4">
                                                                 <TextBlock Text="×" VerticalAlignment="Center" />
-                                                                <NumericUpDown Classes="form-numeric" Width="100" Minimum="1" Maximum="200"
+                                                                <NumericUpDown Width="100" Minimum="1" Maximum="200"
                                                                                FormatString="0" ParsingNumberStyle="Integer"
                                                                                Value="{Binding Times}"
                                                                                ToolTip.Tip="{loc:Loc Designer_Row_Times}" />
@@ -452,7 +452,7 @@
                                                             </ItemsControl.ItemsPanel>
                                                             <ItemsControl.ItemTemplate>
                                                                 <DataTemplate x:DataType="designer:PaletteEntry">
-                                                                    <Button Classes="cancel-btn palette" Content="{Binding Label}"
+                                                                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary palette" Content="{Binding Label}"
                                                                             Command="{Binding Command}" ToolTip.Tip="{Binding Tip}" />
                                                                 </DataTemplate>
                                                             </ItemsControl.ItemTemplate>
@@ -465,13 +465,13 @@
                                                             <TextBlock Text="{Binding ErrorText}" FontSize="12" TextWrapping="Wrap"
                                                                        Foreground="{DynamicResource ErrorBrush}"
                                                                        IsVisible="{Binding HasError}" />
-                                                            <Button Classes="cancel-btn" Padding="8 2" FontSize="12"
+                                                            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Padding="8 2" FontSize="12"
                                                                     Command="{Binding ApplyFixCommand}"
                                                                     IsVisible="{Binding HasFix}"
                                                                     Content="{Binding FixLabel}" />
                                                         </StackPanel>
 
-                                                        <TextBox Classes="form-input" Margin="92 0 0 0"
+                                                        <TextBox Margin="92 0 0 0"
                                                                  Text="{Binding Note}" AcceptsReturn="True" TextWrapping="Wrap"
                                                                  IsVisible="{Binding IsNoteVisible}"
                                                                  PlaceholderText="{loc:Loc Designer_Row_NotePlaceholder}" />
@@ -490,9 +490,9 @@
 
                                         <Grid ColumnDefinitions="Auto,*">
                                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                                <Button Classes="cancel-btn" Command="{Binding AddRowCommand}"
+                                                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Command="{Binding AddRowCommand}"
                                                         Content="{loc:Loc Designer_Part_AddRow}" />
-                                                <Button Classes="cancel-btn" Command="{Binding AddPhotosCommand}"
+                                                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Command="{Binding AddPhotosCommand}"
                                                         Content="{loc:Loc Designer_Photos_Add}" />
                                             </StackPanel>
                                             <TextBlock Grid.Column="1" Text="{Binding Dimensions}" Classes="form-hint"
@@ -504,7 +504,7 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
-                    <Button Classes="cancel-btn" HorizontalAlignment="Left" Command="{Binding AddPartCommand}"
+                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" HorizontalAlignment="Left" Command="{Binding AddPartCommand}"
                             Content="{loc:Loc Designer_AddPart}" />
 
                     <!-- Schémas : parties dessinées -->
@@ -516,8 +516,8 @@
                                     <TextBlock Classes="form-hint" Text="{loc:Loc Designer_Charts_Hint}" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                    <Button Classes="cancel-btn" Command="{Binding DrawAllCommand}" Content="{loc:Loc Designer_Charts_All}" />
-                                    <Button Classes="cancel-btn" Command="{Binding DrawNoneCommand}" Content="{loc:Loc Designer_Charts_None}" />
+                                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Command="{Binding DrawAllCommand}" Content="{loc:Loc Designer_Charts_All}" />
+                                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Command="{Binding DrawNoneCommand}" Content="{loc:Loc Designer_Charts_None}" />
                                 </StackPanel>
                             </Grid>
                             <ItemsControl ItemsSource="{Binding Parts}">

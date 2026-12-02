@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Avalonia.Styling;
 using Looma.Presentation.Themes;
 
 namespace Looma.Presentation.Services;
@@ -52,6 +53,19 @@ public class ThemeService
         ApplyGroup(resources, dto.Notifications);
         ApplyGroup(resources, dto.Charts);
         ApplyGroup(resources, dto.Sheet);
+
+        Application.Current.RequestedThemeVariant = IsDark(dto) ? ThemeVariant.Dark : ThemeVariant.Light;
+        SemiPalette.Apply(Application.Current);
+    }
+
+    /// <summary>Variante explicite, sinon déduite du fond (thèmes déjà installés avant l'ajout de "Variant").</summary>
+    public static bool IsDark(ThemeOverrideDto dto)
+    {
+        if (!string.IsNullOrWhiteSpace(dto.Variant))
+            return string.Equals(dto.Variant, nameof(ThemeVariant.Dark), StringComparison.OrdinalIgnoreCase);
+
+        return Color.TryParse(dto.Background?.BackgroundBrush, out var bg)
+               && (0.2126 * bg.R + 0.7152 * bg.G + 0.0722 * bg.B) / 255 < 0.5;
     }
 
     public string? GetThemeName(string jsonPath)
@@ -75,6 +89,9 @@ public class ThemeService
         {
             resources[key] = value;
         }
+
+        Application.Current.RequestedThemeVariant = ThemeVariant.Light;
+        SemiPalette.Apply(Application.Current);
     }
 
     public void ExportCurrentOverride(string destinationPath)
@@ -161,6 +178,7 @@ public class ThemeService
         return new ThemeOverrideDto
         {
             Name = "Export Looma",
+            Variant = Application.Current.ActualThemeVariant == ThemeVariant.Dark ? nameof(ThemeVariant.Dark) : null,
             Accent = BuildGroup<AccentColors>(resources),
             Primary = BuildGroup<PrimaryColors>(resources),
             Text = BuildGroup<TextColors>(resources),

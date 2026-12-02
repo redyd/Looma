@@ -7,6 +7,8 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:app="clr-namespace:Looma.App"
+             xmlns:semi="https://irihi.tech/semi"
+             xmlns:u-semi="clr-namespace:Ursa.Themes.Semi;assembly=Ursa.Themes.Semi"
              xmlns:converters="clr-namespace:Looma.Views.Converters;assembly=Looma.Views"
              x:Class="Looma.App.App"
              RequestedThemeVariant="Light">
@@ -25,8 +27,9 @@
     </Application.Resources>
 
     <Application.Styles>
-        <FluentTheme />
-        <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
+        <semi:SemiTheme />
+        <semi:ColorPickerSemiTheme />
+        <u-semi:UrsaSemiTheme />
         <StyleInclude Source="avares://Looma.Views/Styles/Layout.axaml" />
         <StyleInclude Source="avares://Looma.Views/Styles/Buttons.axaml" />
         <StyleInclude Source="avares://Looma.Views/Styles/Typography.axaml" />

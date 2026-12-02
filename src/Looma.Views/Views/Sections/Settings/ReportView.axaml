@@ -49,7 +49,7 @@ See LICENSE in the project root for full license text.
 
                             <StackPanel Classes="form-field">
                                 <TextBlock Classes="form-label" Text="{loc:Loc SettingsReport_ContentLabel}" />
-                                <TextBox Classes="form-input"
+                                <TextBox
                                          Text="{Binding Content}"
                                          AcceptsReturn="True"
                                          TextWrapping="Wrap"
@@ -62,10 +62,10 @@ See LICENSE in the project root for full license text.
                     </Border>
 
                     <StackPanel Classes="form-actions">
-                        <Button Classes="cancel-btn"
+                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                 Content="{loc:Loc Common_Cancel}"
                                 Command="{Binding CancelCommand}" />
-                        <Button Classes="form-submit"
+                        <Button Theme="{DynamicResource SolidButton}"
                                 Content="{loc:Loc SettingsReport_Submit}"
                                 Command="{Binding SubmitCommand}" />
                     </StackPanel>

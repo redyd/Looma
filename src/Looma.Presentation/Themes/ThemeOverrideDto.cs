@@ -7,6 +7,9 @@ namespace Looma.Presentation.Themes;
 public class ThemeOverrideDto
 {
     public string? Name { get; set; }
+
+    /// <summary>"Dark" bascule les contrôles de la librairie (Semi/Ursa) en variante sombre ; absent = clair.</summary>
+    public string? Variant { get; set; }
     public AccentColors? Accent { get; set; }
     public PrimaryColors? Primary { get; set; }
     public TextColors? Text { get; set; }

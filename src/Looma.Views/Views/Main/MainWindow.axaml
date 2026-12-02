@@ -122,13 +122,13 @@
                                      IsVisible="{Binding HasDownloadProgress}" />
                         <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
                             <Button Grid.Column="1"
-                                    Classes="cancel-btn"
+                                    Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                     Command="{Binding CloseUpdatePromptCommand}"
                                     IsEnabled="{Binding CanCloseUpdatePrompt}">
                                 <TextBlock Text="{loc:Loc Update_Later}" />
                             </Button>
                             <Button Grid.Column="2"
-                                    Classes="form-submit"
+                                    Theme="{DynamicResource SolidButton}"
                                     Command="{Binding ConfirmUpdateCommand}"
                                     IsEnabled="{Binding CanConfirmUpdate}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
@@ -167,7 +167,7 @@
                     </ScrollViewer>
 
                     <Button Grid.Row="2"
-                            Classes="form-submit"
+                            Theme="{DynamicResource SolidButton}"
                             HorizontalAlignment="Right"
                             Command="{Binding CloseReleaseNotesCommand}">
                         <TextBlock Text="{loc:Loc Common_Close}" />

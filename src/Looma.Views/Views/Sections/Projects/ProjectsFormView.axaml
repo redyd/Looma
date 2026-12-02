@@ -42,7 +42,7 @@
                                     <TextBlock Classes="form-label" Text="{loc:Loc Common_Name}" />
                                     <TextBlock Classes="field-required" Text="*" />
                                 </StackPanel>
-                                <TextBox Classes="form-input"
+                                <TextBox
                                          Text="{Binding Name}"
                                          PlaceholderText="{loc:Loc ProjectsForm_NamePlaceholder}" />
                             </StackPanel>
@@ -51,7 +51,7 @@
                                 <TextBlock Classes="form-label" Text="{loc:Loc Common_Status}" />
                                 <ComboBox ItemsSource="{Binding Statuses}"
                                           SelectedItem="{Binding Status, Mode=TwoWay}"
-                                          Classes="form-select"
+                                         
                                           HorizontalAlignment="Stretch">
                                     <ComboBox.ItemTemplate>
                                         <DataTemplate>
@@ -65,19 +65,19 @@
                                 <StackPanel Grid.Column="0" Classes="form-field">
                                     <TextBlock Classes="form-label" Text="{loc:Loc Common_BeginDate}" />
                                     <DatePicker SelectedDate="{Binding BeginDate, Mode=TwoWay}"
-                                                Classes="form-input" />
+                                                />
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="2" Classes="form-field">
                                     <TextBlock Classes="form-label" Text="{loc:Loc Common_EndDate}" />
                                     <DatePicker SelectedDate="{Binding EndDate, Mode=TwoWay}"
-                                                Classes="form-input" />
+                                                />
                                 </StackPanel>
                             </Grid>
 
                             <StackPanel Classes="form-field">
                                 <TextBlock Classes="form-label" Text="{loc:Loc Common_Note}" />
-                                <TextBox Classes="form-input"
+                                <TextBox
                                          Text="{Binding Note}"
                                          AcceptsReturn="True"
                                          TextWrapping="Wrap"
@@ -96,7 +96,7 @@
                                            Classes="section-title"
                                            Text="{loc:Loc Common_Images}" />
                                 <Button Grid.Column="1"
-                                        Classes="form-submit"
+                                        Theme="{DynamicResource SolidButton}"
                                         Content="{loc:Loc ProjectsForm_AddImages}"
                                         Command="{Binding BrowseImagesCommand}" />
                             </Grid>
@@ -134,7 +134,7 @@
                                                 <Button Grid.Column="3"
                                                         Content="{loc:Loc Common_Remove}"
                                                         Command="{Binding RemoveCommand}"
-                                                        Classes="cancel-btn"
+                                                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                                         VerticalAlignment="Center" />
                                             </Grid>
                                         </Border>
@@ -160,13 +160,13 @@
                                                             VerticalAlignment="Center">
                                                     <Grid ColumnDefinitions="*,12,Auto">
                                                         <TextBox Grid.Column="0"
-                                                                 Classes="form-input"
+                                                                
                                                                  Text="{Binding Nickname}"
                                                                  PlaceholderText="{loc:Loc ProjectsForm_ImageDisplayNamePlaceholder}" />
                                                         <Button Grid.Column="2"
                                                                 Content="{loc:Loc Common_Remove}"
                                                                 Command="{Binding RemoveCommand}"
-                                                                Classes="cancel-btn"
+                                                                Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                                                 VerticalAlignment="Center" />
                                                     </Grid>
                                                     <TextBlock Text="{Binding SelectedFileName}"
@@ -187,7 +187,7 @@
                             <Grid ColumnDefinitions="*,16,220">
                                 <StackPanel Grid.Column="0" Classes="form-field">
                                     <TextBlock Classes="form-label" Text="{loc:Loc ProjectsForm_SearchPattern}" />
-                                    <TextBox Classes="form-input"
+                                    <TextBox
                                              Text="{Binding PatternSearchQuery}"
                                              PlaceholderText="{loc:Loc ProjectsForm_SearchPatternPlaceholder}" />
                                 </StackPanel>
@@ -196,7 +196,7 @@
                                     <TextBlock Classes="form-label" Text="{loc:Loc Common_PatternType}" />
                                     <ComboBox ItemsSource="{Binding PatternTypeFilters}"
                                               SelectedItem="{Binding SelectedPatternTypeFilter, Mode=TwoWay}"
-                                              Classes="form-select"
+                                             
                                               HorizontalAlignment="Stretch">
                                         <ComboBox.ItemTemplate>
                                             <DataTemplate x:DataType="projects:ProjectPatternTypeFilterViewModel">
@@ -215,7 +215,7 @@
                                     <Button Grid.Column="1"
                                             Content="{loc:Loc Common_Remove}"
                                             Command="{Binding ClearPatternCommand}"
-                                            Classes="cancel-btn"
+                                            Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                             Padding="10 4" />
                                 </Grid>
                                 <ItemsControl ItemsSource="{Binding SelectedPatterns}">
@@ -337,7 +337,7 @@
                             <TextBlock Classes="section-title" Text="{loc:Loc Common_Wools}" />
                             <StackPanel Classes="form-field">
                                 <TextBlock Classes="form-label" Text="{loc:Loc ProjectsForm_SmartSearch}" />
-                                <TextBox Classes="form-input"
+                                <TextBox
                                          Text="{Binding WoolSearchQuery}"
                                          PlaceholderText="{loc:Loc ProjectsForm_WoolSearchPlaceholder}" />
                             </StackPanel>
@@ -481,10 +481,10 @@
                     </Border>
 
                     <StackPanel Classes="form-actions">
-                        <Button Classes="cancel-btn"
+                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                 Content="{loc:Loc Common_Cancel}"
                                 Command="{Binding CancelCommand}" />
-                        <Button Classes="form-submit"
+                        <Button Theme="{DynamicResource SolidButton}"
                                 Content="{Binding Title}"
                                 Command="{Binding SaveCommand}" />
                     </StackPanel>

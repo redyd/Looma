@@ -12,11 +12,11 @@
     <!-- Diagramme zoomable : − / % / + et Ctrl + molette (pincement du pavé tactile), défilement dans le cadre -->
     <DockPanel>
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right" Margin="0 0 0 4">
-            <Button Classes="cancel-btn" Padding="10 2" Content="−" Click="OnZoomOut"
+            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Padding="10 2" Content="−" Click="OnZoomOut"
                     ToolTip.Tip="{loc:Loc Designer_Chart_ZoomOut}" />
-            <Button Classes="cancel-btn" Padding="8 2" MinWidth="64" HorizontalContentAlignment="Center" Click="OnZoomReset"
+            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Padding="8 2" MinWidth="64" HorizontalContentAlignment="Center" Click="OnZoomReset"
                     x:Name="ZoomLabel" ToolTip.Tip="{loc:Loc Designer_Chart_ZoomReset}" />
-            <Button Classes="cancel-btn" Padding="10 2" Content="+" Click="OnZoomIn"
+            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Padding="10 2" Content="+" Click="OnZoomIn"
                     ToolTip.Tip="{loc:Loc Designer_Chart_ZoomIn}" />
         </StackPanel>
         <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" MaxHeight="640">

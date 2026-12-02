@@ -1,15 +1,18 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <ItemGroup>
-        <ProjectReference Include="..\Looma.Presentation\Looma.Presentation.csproj"/>
+        <ProjectReference Include="..\Looma.Presentation\Looma.Presentation.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Avalonia" Version="12.1.3"/>
-        <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.1.3"/>
-        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.3"/>
+        <PackageReference Include="Avalonia" Version="12.1.3" />
+        <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.1.3" />
+        <PackageReference Include="Irihi.Ursa" Version="2.3.1" />
+        <PackageReference Include="Irihi.Ursa.Themes.Semi" Version="2.3.1" />
         <PackageReference Include="LiveChartsCore.SkiaSharpView.Avalonia" Version="2.1.0-dev-798" />
         <PackageReference Include="Lucide.Avalonia" Version="0.2.23" />
+        <PackageReference Include="Semi.Avalonia" Version="12.1.0.2" />
+        <PackageReference Include="Semi.Avalonia.ColorPicker" Version="12.1.0.2" />
     </ItemGroup>
 
     <ItemGroup>
@@ -28,7 +31,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <AdditionalFiles Include="Views\Main\MainWindow.axaml"/>
+        <AdditionalFiles Include="Views\Main\MainWindow.axaml" />
     </ItemGroup>
 
     <PropertyGroup>

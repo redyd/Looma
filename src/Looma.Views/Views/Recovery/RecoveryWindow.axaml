@@ -39,7 +39,7 @@
                     <TextBlock Text="{loc:Loc Recovery_RestoreBackupTitle}" Classes="section-title" />
                     <TextBlock Text="{loc:Loc Recovery_NoBackup}" Classes="form-hint"
                                IsVisible="{Binding !HasBackups}" TextWrapping="Wrap" />
-                    <ComboBox Classes="form-select"
+                    <ComboBox
                               IsVisible="{Binding HasBackups}"
                               HorizontalAlignment="Stretch"
                               ItemsSource="{Binding Backups}"
@@ -51,13 +51,13 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <StackPanel Orientation="Horizontal" Spacing="12">
-                        <Button Classes="form-submit"
+                        <Button Theme="{DynamicResource SolidButton}"
                                 Content="{loc:Loc Recovery_RestoreBackup}"
                                 Command="{Binding RestoreSelectedBackupCommand}" />
-                        <Button Classes="cancel-btn"
+                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                 Content="{loc:Loc Recovery_ImportArchive}"
                                 Command="{Binding ImportArchiveCommand}" />
-                        <Button Classes="cancel-btn"
+                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                 Content="{loc:Loc Settings_Data_OpenBackupsFolder}"
                                 Command="{Binding OpenBackupsFolderCommand}" />
                     </StackPanel>
@@ -68,7 +68,7 @@
                 <StackPanel Spacing="12">
                     <TextBlock Text="{loc:Loc Recovery_StartEmptyTitle}" Classes="section-title" />
                     <TextBlock Text="{loc:Loc Recovery_StartEmptyHint}" Classes="form-hint" TextWrapping="Wrap" />
-                    <Button Classes="danger-btn"
+                    <Button Classes="Danger"
                             HorizontalAlignment="Left"
                             Content="{loc:Loc Recovery_StartEmpty}"
                             Command="{Binding StartEmptyCommand}" />
@@ -82,7 +82,7 @@
                            Foreground="{DynamicResource WarningTextForegroundBrush}" />
             </Border>
 
-            <Button Classes="cancel-btn"
+            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                     HorizontalAlignment="Right"
                     Content="{loc:Loc Recovery_Quit}"
                     Command="{Binding QuitCommand}" />

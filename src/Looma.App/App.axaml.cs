@@ -87,8 +87,12 @@ public partial class App : Application
         pathManager.EnsureDirectoriesExist();
 
         // Domain and infrastructure messages use the same dictionary as the screens.
-        Localizer.Current = Services.GetRequiredService<TranslationService>();
+        var translationService = Services.GetRequiredService<TranslationService>();
+        Localizer.Current = translationService;
+        // Semi/Ursa ship their own strings (dates, dialogs): keep them on the app language.
+        translationService.PropertyChanged += (_, _) => SyncLibraryLocale();
         ApplyStoredLanguage();
+        SyncLibraryLocale();
 
         // A staged import replaces the data files: it must happen before anything reads them.
         var dataGuard = Services.GetRequiredService<StartupDataGuard>();
@@ -208,19 +212,28 @@ public partial class App : Application
 
     private void ApplyStoredTheme()
     {
+        var themeService = Services.GetRequiredService<ThemeService>();
         try
         {
-            var themeStorage = Services.GetRequiredService<IThemeStorage>();
-            var selectedThemePath = themeStorage.GetSelectedThemePath();
+            var selectedThemePath = Services.GetRequiredService<IThemeStorage>().GetSelectedThemePath();
             if (selectedThemePath is null)
-                return;
-
-            Services.GetRequiredService<ThemeService>().ApplyOverride(selectedThemePath);
+                themeService.ResetToDefault();
+            else
+                themeService.ApplyOverride(selectedThemePath);
         }
         catch
         {
             // The settings screen surfaces the detailed configuration or theme parsing error.
+            themeService.ResetToDefault();
         }
+    }
+
+    private void SyncLibraryLocale()
+    {
+        // The libraries key their dictionaries by specific culture ("fr-FR"), the app stores neutral ones ("fr").
+        var culture = CultureInfo.CreateSpecificCulture(CultureInfo.CurrentUICulture.Name);
+        Semi.Avalonia.SemiTheme.OverrideLocaleResources(this, culture);
+        Ursa.Themes.Semi.UrsaSemiTheme.OverrideLocaleResources(this, culture);
     }
 
     private static readonly CultureInfo SystemUiCulture = CultureInfo.CurrentUICulture;

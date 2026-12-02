@@ -34,14 +34,14 @@
                             <StackPanel Classes="form-field">
                                 <TextBlock Classes="form-label" Text="{loc:Loc ProjectsFinish_ProjectEndDate}" />
                                 <DatePicker SelectedDate="{Binding EndDate, Mode=TwoWay}"
-                                            Classes="form-input" />
+                                            />
                             </StackPanel>
 
                             <StackPanel Classes="form-field">
                                 <TextBlock Classes="form-label" Text="{loc:Loc ProjectsFinish_DeductionMode}" />
                                 <ComboBox ItemsSource="{Binding DeductionModes}"
                                           SelectedItem="{Binding DeductionMode}"
-                                          Classes="form-select"
+                                         
                                           HorizontalAlignment="Stretch">
                                     <ComboBox.ItemTemplate>
                                         <DataTemplate>
@@ -122,7 +122,7 @@
                                                     <TextBlock Classes="form-label" Text="{loc:Loc ProjectsFinish_ToDeduct}" />
                                                     <Grid ColumnDefinitions="*,8,Auto">
                                                         <NumericUpDown Grid.Column="0"
-                                                                       Classes="form-numeric"
+                                                                      
                                                                        Value="{Binding QuantityToDeduct, Mode=TwoWay}"
                                                                        Minimum="0"
                                                                        Increment="0.25"
@@ -148,10 +148,10 @@
                                 Spacing="12">
                         <Button Content="{loc:Loc Common_Cancel}"
                                 Command="{Binding CancelCommand}"
-                                Classes="cancel-btn" />
+                                Theme="{DynamicResource OutlineButton}" Classes="Tertiary" />
                         <Button Content="{loc:Loc Common_Confirm}"
                                 Command="{Binding ConfirmCommand}"
-                                Classes="form-submit" />
+                                Theme="{DynamicResource SolidButton}" />
                     </StackPanel>
 
                 </StackPanel>

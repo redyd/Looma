@@ -111,7 +111,7 @@
                 <WrapPanel ItemSpacing="12" LineSpacing="8">
                     <StackPanel Classes="form-field" Margin="0" Width="190">
                         <TextBlock Text="{loc:Loc Statistics_Period}" Classes="form-label" />
-                        <ComboBox Classes="form-select"
+                        <ComboBox
                                   HorizontalAlignment="Stretch"
                                   ItemsSource="{Binding RangeOptions}"
                                   SelectedItem="{Binding SelectedRange}" />
@@ -121,14 +121,14 @@
                                 Width="160"
                                 IsVisible="{Binding IsWoolTab}">
                         <TextBlock Text="{loc:Loc Statistics_Unit}" Classes="form-label" />
-                        <ComboBox Classes="form-select"
+                        <ComboBox
                                   HorizontalAlignment="Stretch"
                                   ItemsSource="{Binding QuantityUnitOptions}"
                                   SelectedItem="{Binding SelectedQuantityUnit}" />
                     </StackPanel>
                     <StackPanel Classes="form-field" Margin="0" Width="190">
                         <TextBlock Text="{loc:Loc Common_PatternType}" Classes="form-label" />
-                        <ComboBox Classes="form-select"
+                        <ComboBox
                                   HorizontalAlignment="Stretch"
                                   ItemsSource="{Binding PatternTypeOptions}"
                                   SelectedItem="{Binding SelectedPatternType}" />

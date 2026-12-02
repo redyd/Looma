@@ -43,7 +43,7 @@ See LICENSE in the project root for full license text.
                             <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto"
                                   ColumnSpacing="12">
                                 <ComboBox Grid.Column="0"
-                                          Classes="form-select"
+                                         
                                           ItemsSource="{Binding Themes}"
                                           SelectedItem="{Binding SelectedTheme}"
                                           HorizontalAlignment="Stretch">
@@ -55,7 +55,7 @@ See LICENSE in the project root for full license text.
                                 </ComboBox>
 
                                 <Button Grid.Column="1"
-                                        Classes="cancel-btn"
+                                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                         Command="{Binding OpenSelectedThemeCommand}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="ExternalLink"
@@ -67,7 +67,7 @@ See LICENSE in the project root for full license text.
                                 </Button>
 
                                 <Button Grid.Column="2"
-                                        Classes="danger-btn"
+                                        Classes="Danger"
                                         Command="{Binding DeleteSelectedThemeCommand}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="Trash"
@@ -79,7 +79,7 @@ See LICENSE in the project root for full license text.
                                 </Button>
 
                                 <Button Grid.Column="3"
-                                        Classes="cancel-btn"
+                                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                         Command="{Binding ImportThemeCommand}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="Upload"
@@ -91,7 +91,7 @@ See LICENSE in the project root for full license text.
                                 </Button>
 
                                 <Button Grid.Column="4"
-                                        Classes="form-submit"
+                                        Theme="{DynamicResource SolidButton}"
                                         Command="{Binding ExportThemeCommand}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="Download"
@@ -111,7 +111,7 @@ See LICENSE in the project root for full license text.
                                        Classes="section-title"
                                        VerticalAlignment="Center" />
 
-                            <ComboBox Classes="form-select"
+                            <ComboBox
                                       ItemsSource="{Binding Languages}"
                                       SelectedItem="{Binding SelectedLanguage}"
                                       HorizontalAlignment="Stretch">
@@ -135,7 +135,7 @@ See LICENSE in the project root for full license text.
                             </StackPanel>
 
                             <WrapPanel ItemSpacing="12" LineSpacing="12">
-                                <Button Classes="form-submit"
+                                <Button Theme="{DynamicResource SolidButton}"
                                         Command="{Binding Data.ExportCommand}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="Download"
@@ -146,7 +146,7 @@ See LICENSE in the project root for full license text.
                                     </StackPanel>
                                 </Button>
 
-                                <Button Classes="cancel-btn"
+                                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                         Command="{Binding Data.PickImportCommand}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="Upload"
@@ -157,7 +157,7 @@ See LICENSE in the project root for full license text.
                                     </StackPanel>
                                 </Button>
 
-                                <Button Classes="cancel-btn"
+                                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                         Command="{Binding Data.CheckIntegrityCommand}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="ShieldCheck"
@@ -168,7 +168,7 @@ See LICENSE in the project root for full license text.
                                     </StackPanel>
                                 </Button>
 
-                                <Button Classes="cancel-btn"
+                                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                         Command="{Binding Data.OpenBackupsFolderCommand}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="FolderOpen"
@@ -194,10 +194,10 @@ See LICENSE in the project root for full license text.
                                                Classes="form-hint"
                                                TextWrapping="Wrap" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                                        <Button Classes="cancel-btn"
+                                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                                 Content="{loc:Loc Common_Cancel}"
                                                 Command="{Binding Data.CancelImportCommand}" />
-                                        <Button Classes="danger-btn"
+                                        <Button Classes="Danger"
                                                 Content="{loc:Loc Settings_Data_ImportConfirm}"
                                                 Command="{Binding Data.ConfirmImportCommand}" />
                                     </StackPanel>
@@ -226,11 +226,11 @@ See LICENSE in the project root for full license text.
                                 </ItemsControl>
 
                                 <WrapPanel ItemSpacing="12" LineSpacing="12">
-                                    <Button Classes="cancel-btn"
+                                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                             Content="{loc:Loc Settings_Data_QuarantineOrphans}"
                                             IsVisible="{Binding Data.HasOrphanFiles}"
                                             Command="{Binding Data.QuarantineOrphansCommand}" />
-                                    <Button Classes="danger-btn"
+                                    <Button Classes="Danger"
                                             Content="{loc:Loc Settings_Data_RemoveMissingDocuments}"
                                             IsVisible="{Binding Data.HasMissingDocuments}"
                                             Command="{Binding Data.RemoveMissingDocumentsCommand}" />
@@ -249,7 +249,7 @@ See LICENSE in the project root for full license text.
                                            TextWrapping="Wrap" />
                             </StackPanel>
 
-                            <Button Classes="danger-btn"
+                            <Button Classes="Danger"
                                     HorizontalAlignment="Left"
                                     IsVisible="{Binding Data.IsResetIdle}"
                                     Command="{Binding Data.RequestResetCommand}">
@@ -273,10 +273,10 @@ See LICENSE in the project root for full license text.
                                                TextWrapping="Wrap"
                                                Foreground="{DynamicResource FormLabelForegroundBrush}" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                                        <Button Classes="cancel-btn"
+                                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                                 Content="{loc:Loc Common_Cancel}"
                                                 Command="{Binding Data.CancelResetCommand}" />
-                                        <Button Classes="danger-btn"
+                                        <Button Classes="Danger"
                                                 Content="{loc:Loc Settings_Reset_Continue}"
                                                 Command="{Binding Data.ContinueResetCommand}" />
                                     </StackPanel>
@@ -294,10 +294,10 @@ See LICENSE in the project root for full license text.
                                                TextWrapping="Wrap"
                                                Foreground="{DynamicResource FormLabelForegroundBrush}" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                                        <Button Classes="cancel-btn"
+                                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
                                                 Content="{loc:Loc Common_Cancel}"
                                                 Command="{Binding Data.CancelResetCommand}" />
-                                        <Button Classes="danger-btn-solid"
+                                        <Button Theme="{DynamicResource SolidButton}" Classes="Danger"
                                                 Content="{loc:Loc Settings_Reset_Confirm}"
                                                 Command="{Binding Data.ConfirmResetCommand}" />
                                     </StackPanel>
@@ -312,7 +312,7 @@ See LICENSE in the project root for full license text.
                                        Classes="section-title"
                                        VerticalAlignment="Center" />
 
-                            <Button Classes="form-submit"
+                            <Button Theme="{DynamicResource SolidButton}"
                                     Command="{Binding OpenReportCommand}"
                                     HorizontalAlignment="Left">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
