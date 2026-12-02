@@ -40,7 +40,7 @@ See LICENSE in the project root for full license text.
             <StackPanel Spacing="16" Margin="32">
 
                 <controls:DetailInformations
-                    InfoTitle="Informations"
+                    InfoTitle="{loc:Loc Common_Information}"
                     InfoIconKind="BadgeInfo"
                     Stats="{Binding DetailStats}"
                     Infos="{Binding DetailInfos}"

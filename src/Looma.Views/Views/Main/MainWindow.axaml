@@ -105,7 +105,7 @@
                         <StackPanel Spacing="4">
                             <TextBlock Text="{loc:Loc Update_UpdateAvailable}"
                                        Classes="page-title" />
-                            <TextBlock Text="{Binding UpdateVersion, StringFormat='Version {0}'}"
+                            <TextBlock Text="{loc:LocFormat Common_VersionValue, Value={Binding UpdateVersion}}"
                                        Classes="page-subtitle" />
                         </StackPanel>
                     </DockPanel>
@@ -157,7 +157,7 @@
                     <StackPanel Spacing="4">
                         <TextBlock Text="{loc:Loc Update_ReleaseNotes}"
                                    Classes="page-title" />
-                        <TextBlock Text="{Binding CurrentVersion, StringFormat='Version {0}'}"
+                        <TextBlock Text="{loc:LocFormat Common_VersionValue, Value={Binding CurrentVersion}}"
                                    Classes="page-subtitle" />
                     </StackPanel>
 

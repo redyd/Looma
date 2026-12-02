@@ -107,12 +107,12 @@
                                                                Classes="form-hint"
                                                                TextTrimming="CharacterEllipsis" />
                                                     <TextBlock
-                                                        Text="{Binding AvailableDisplay, StringFormat='Laine en stock: {0}'}"
+                                                        Text="{loc:LocFormat ProjectsDetail_WoolInStock, Value={Binding AvailableDisplay}}"
                                                         FontSize="12"
                                                         Foreground="{DynamicResource ProjectWoolMetadataForegroundBrush}"
                                                         Opacity="0.75" />
                                                     <TextBlock
-                                                        Text="{Binding AlreadyDeductedDisplay, StringFormat='Laine déjà retirée du stock: {0}'}"
+                                                        Text="{loc:LocFormat ProjectsDetail_WoolAlreadyDeducted, Value={Binding AlreadyDeductedDisplay}}"
                                                         FontSize="12"
                                                         Foreground="{DynamicResource ProjectWoolMetadataForegroundBrush}"
                                                         Opacity="0.75" />

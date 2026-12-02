@@ -4,7 +4,6 @@
 
 using System.Windows.Input;
 using Looma.Domain.Entities;
-using Looma.Domain.Extensions;
 using Looma.Presentation.Services;
 
 namespace Looma.Presentation.ViewModels.Shared.Projects;
@@ -14,7 +13,7 @@ public class ProjectSelectablePatternViewModel(Pattern pattern, bool isSelected,
     public Pattern Pattern { get; } = pattern;
     public bool IsSelected { get; } = isSelected;
     public ICommand SelectCommand { get; } = selectCommand;
-    public string TypeDisplay => Pattern.Type.GetDisplayName();
+    public string TypeDisplay => TranslationService.Current.EnumName(Pattern.Type);
     public string DetailDisplay => $"{TypeDisplay} - {(Pattern.IsPersonal ? TranslationService.Current["Common_Personal"] : TranslationService.Current["Common_NotPersonal"])}";
     public string OriginDisplay => Pattern.IsPersonal ? TranslationService.Current["Common_Personal"] : TranslationService.Current["Common_NotPersonal"];
     public string BeginDateDisplay => FormatDate(Pattern.BeginDate);

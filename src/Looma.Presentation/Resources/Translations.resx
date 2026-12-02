@@ -2212,4 +2212,22 @@
   <data name="Follow_Notifications_CreateProject" xml:space="preserve">
     <value>Create a project for this pattern: your progress will be kept there.</value>
   </data>
+  <data name="Common_BeginValue" xml:space="preserve">
+    <value>Start: {0}</value>
+  </data>
+  <data name="Common_EndValue" xml:space="preserve">
+    <value>End: {0}</value>
+  </data>
+  <data name="Common_VersionValue" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Patterns_Card_Documents" xml:space="preserve">
+    <value>{0} doc(s)</value>
+  </data>
+  <data name="Patterns_Card_Projects" xml:space="preserve">
+    <value>{0} project(s)</value>
+  </data>
+  <data name="ProjectsDetail_PatternDocuments" xml:space="preserve">
+    <value>Documents: {0}</value>
+  </data>
 </root>

@@ -2147,4 +2147,22 @@
   <data name="Follow_Notifications_CreateProject" xml:space="preserve">
     <value>Créez un projet pour ce patron : la progression du suivi y sera gardée.</value>
   </data>
+  <data name="Common_BeginValue" xml:space="preserve">
+    <value>Début : {0}</value>
+  </data>
+  <data name="Common_EndValue" xml:space="preserve">
+    <value>Fin : {0}</value>
+  </data>
+  <data name="Common_VersionValue" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Patterns_Card_Documents" xml:space="preserve">
+    <value>{0} doc(s)</value>
+  </data>
+  <data name="Patterns_Card_Projects" xml:space="preserve">
+    <value>{0} projet(s)</value>
+  </data>
+  <data name="ProjectsDetail_PatternDocuments" xml:space="preserve">
+    <value>Documents : {0}</value>
+  </data>
 </root>

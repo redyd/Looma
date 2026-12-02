@@ -46,7 +46,7 @@ public partial class ProjectsFormViewModel(
     [
         new(Translation["Common_AllTypes"], null),
         ..Enum.GetValues<PatternType>()
-            .Select(type => new ProjectPatternTypeFilterViewModel(type.GetDisplayName(), type))
+            .Select(type => new ProjectPatternTypeFilterViewModel(TranslationService.Current.EnumName(type), type))
     ];
 
     public bool HasSelectedPattern => SelectedPattern is not null;

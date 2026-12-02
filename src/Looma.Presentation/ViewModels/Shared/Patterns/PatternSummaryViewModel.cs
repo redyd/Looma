@@ -26,5 +26,5 @@ public record PatternSummaryViewModel(
     public string BeginDateDisplay => Pattern.BeginDate.FormatWithDefault(TranslationService.Current["Common_NoneFeminine"]);
     public bool HasEndDate => Pattern.EndDate is not null;
     public string EndDateDisplay => Pattern.EndDate.FormatWithDefault(TranslationService.Current["Common_NoneFeminine"]);
-    public string TypeDisplay => Pattern.Type.GetDisplayName();
+    public string TypeDisplay => TranslationService.Current.EnumName(Pattern.Type);
 }

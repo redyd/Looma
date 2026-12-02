@@ -78,7 +78,7 @@
                 </WrapPanel>
 
                 <controls:DetailInformations
-                    InfoTitle="Informations"
+                    InfoTitle="{loc:Loc Common_Information}"
                     InfoIconKind="BadgeInfo"
                     Stats="{Binding DetailStats}"
                     Infos="{Binding DetailInfos}"

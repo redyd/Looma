@@ -70,7 +70,7 @@ See LICENSE in the project root for full license text.
                                        Foreground="{DynamicResource PatternPreviewMetadataForegroundBrush}"
                                        VerticalAlignment="Center" />
                             <TextBlock Grid.Column="2"
-                                       Text="{Binding Display.Pattern.Documents.Count, StringFormat='Documents: {0}'}"
+                                       Text="{loc:LocFormat ProjectsDetail_PatternDocuments, Value={Binding Display.Pattern.Documents.Count}}"
                                        FontSize="13"
                                        Opacity="0.7"
                                        Foreground="{DynamicResource PatternPreviewMetadataForegroundBrush}"

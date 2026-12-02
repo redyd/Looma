@@ -2147,4 +2147,22 @@
   <data name="Follow_Notifications_CreateProject" xml:space="preserve">
     <value>Lege ein Projekt für diese Anleitung an: dort wird dein Fortschritt gespeichert.</value>
   </data>
+  <data name="Common_BeginValue" xml:space="preserve">
+    <value>Beginn: {0}</value>
+  </data>
+  <data name="Common_EndValue" xml:space="preserve">
+    <value>Ende: {0}</value>
+  </data>
+  <data name="Common_VersionValue" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Patterns_Card_Documents" xml:space="preserve">
+    <value>{0} Dok.</value>
+  </data>
+  <data name="Patterns_Card_Projects" xml:space="preserve">
+    <value>{0} Projekt(e)</value>
+  </data>
+  <data name="ProjectsDetail_PatternDocuments" xml:space="preserve">
+    <value>Dokumente: {0}</value>
+  </data>
 </root>
