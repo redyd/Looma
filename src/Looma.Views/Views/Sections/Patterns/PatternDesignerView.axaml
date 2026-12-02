@@ -52,16 +52,27 @@
     <!-- Photo (patron ou partie) avec bouton pour la retirer de la fiche -->
     <UserControl.Resources>
         <DataTemplate x:Key="PhotoTemplate" x:DataType="designer:DesignPhotoViewModel">
-            <Panel Width="96" Height="96" Margin="0 0 8 8">
-                <Border CornerRadius="6" ClipToBounds="True" Background="{DynamicResource EmbeddedPanelBackgroundBrush}">
-                    <Image Source="{Binding Path, Converter={StaticResource StringToUri}}" Stretch="UniformToFill" />
-                </Border>
-                <Button Classes="row-tool" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="2"
-                        Background="{DynamicResource BackgroundCardBrush}"
-                        Command="{Binding RemoveCommand}" ToolTip.Tip="{loc:Loc Designer_Photos_Remove}">
-                    <LucideIcon Kind="X" Size="12" />
-                </Button>
-            </Panel>
+            <!-- photo entière (pas de recadrage), boutons pour la retirer ou la déplacer -->
+            <StackPanel Width="112" Margin="0 0 8 8" Spacing="2">
+                <Panel Height="96">
+                    <Border CornerRadius="6" ClipToBounds="True" Background="{DynamicResource EmbeddedPanelBackgroundBrush}">
+                        <Image Source="{Binding Path, Converter={StaticResource StringToUri}}" Stretch="Uniform" />
+                    </Border>
+                    <Button Classes="row-tool" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="2"
+                            Background="{DynamicResource BackgroundCardBrush}"
+                            Command="{Binding RemoveCommand}" ToolTip.Tip="{loc:Loc Designer_Photos_Remove}">
+                        <LucideIcon Kind="X" Size="12" />
+                    </Button>
+                </Panel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="4">
+                    <Button Classes="row-tool" Command="{Binding MoveLeftCommand}" ToolTip.Tip="{loc:Loc Designer_Photos_MoveLeft}">
+                        <LucideIcon Kind="ChevronLeft" Size="14" />
+                    </Button>
+                    <Button Classes="row-tool" Command="{Binding MoveRightCommand}" ToolTip.Tip="{loc:Loc Designer_Photos_MoveRight}">
+                        <LucideIcon Kind="ChevronRight" Size="14" />
+                    </Button>
+                </StackPanel>
+            </StackPanel>
         </DataTemplate>
     </UserControl.Resources>
 

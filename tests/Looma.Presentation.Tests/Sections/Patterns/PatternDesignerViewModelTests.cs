@@ -114,7 +114,7 @@ public sealed class PatternDesignerViewModelTests
     }
 
     [Fact]
-    public async Task Photos_become_pattern_documents_and_removing_one_keeps_the_document()
+    public async Task Photos_become_pattern_documents_can_be_reordered_and_removing_one_keeps_the_document()
     {
         var cover = TestData.Document(nickname: "cover", storagePath: "/data/cover.jpg", patternId: 4);
         var detail = TestData.Document(nickname: "detail", storagePath: "/data/detail.jpg", patternId: 4);
@@ -128,7 +128,16 @@ public sealed class PatternDesignerViewModelTests
         vm.Photos.Select(p => p.Path).Should().Equal("/data/cover.jpg", "/data/detail.jpg");
         vm.Sheet!.Blocks.OfType<SheetImages>().First().Should().Match<SheetImages>(i => i.Cover && i.Paths[0] == "/data/cover.jpg");
 
-        vm.Photos[0].RemoveCommand.Execute(null);
+        vm.Photos[0].MoveLeftCommand.CanExecute(null).Should().BeFalse();
+        vm.Photos[1].MoveRightCommand.CanExecute(null).Should().BeFalse();
+        vm.Photos[1].MoveLeftCommand.Execute(null);
+
+        vm.BuildDesign().ImageIds.Should().Equal(detail.Id, cover.Id);
+        vm.Sheet!.Blocks.OfType<SheetImages>().First().Paths[0].Should().Be("/data/detail.jpg");
+        vm.Photos[0].MoveLeftCommand.CanExecute(null).Should().BeFalse();
+        vm.Photos[0].MoveRightCommand.CanExecute(null).Should().BeTrue();
+
+        vm.Photos[1].RemoveCommand.Execute(null);
 
         vm.BuildDesign().ImageIds.Should().Equal(detail.Id);
         _documents.DeleteIds.Should().BeEmpty();

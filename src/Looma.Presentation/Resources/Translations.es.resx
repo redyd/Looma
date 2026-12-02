@@ -2165,4 +2165,10 @@
   <data name="ProjectsDetail_PatternDocuments" xml:space="preserve">
     <value>Documentos: {0}</value>
   </data>
+  <data name="Designer_Photos_MoveLeft" xml:space="preserve">
+    <value>Mover antes</value>
+  </data>
+  <data name="Designer_Photos_MoveRight" xml:space="preserve">
+    <value>Mover después</value>
+  </data>
 </root>

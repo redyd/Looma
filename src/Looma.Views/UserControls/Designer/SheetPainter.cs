@@ -116,19 +116,23 @@ public static class SheetPainter
                     break;
 
                 case SheetImages { Cover: false } img:
+                    // 3 par ligne, photos entières (pas de recadrage) : chaque photo tient dans sa colonne,
+                    // hauteur bornée pour les portraits ; la ligne prend la hauteur de sa plus grande photo
                     const float gap = 6;
                     var side = (ContentWidth - 2 * gap) / 3;
                     var images = img.Paths.Select(Load).OfType<SKImage>().ToList();
-                    for (var i = 0; i < images.Count; i++)
+                    foreach (var row in images.Chunk(3))
                     {
-                        if (i % 3 == 0)
-                        {
-                            if (i > 0) y += side + gap;
-                            Reserve(side);
-                        }
-                        DrawCropped(canvas, images[i], SKRect.Create(Margin + i % 3 * (side + gap), y, side, side));
+                        var sizes = row.Select(im => Math.Min(side / im.Width, side * 1.4f / im.Height))
+                            .Select((k, i) => new SKSize(row[i].Width * k, row[i].Height * k)).ToList();
+                        var rowH = sizes.Max(sz => sz.Height);
+                        Reserve(rowH);
+                        for (var i = 0; i < row.Length; i++)
+                            canvas.DrawImage(row[i], SKRect.Create(Margin + i * (side + gap) + (side - sizes[i].Width) / 2,
+                                y + (rowH - sizes[i].Height) / 2, sizes[i].Width, sizes[i].Height), Sampling);
+                        y += rowH + gap;
                     }
-                    if (images.Count > 0) y += side + 12;
+                    if (images.Count > 0) y += 12 - gap;
                     break;
 
                 case SheetChart c:
@@ -378,11 +382,4 @@ public static class SheetPainter
             return null; // fichier manquant ou format non pris en charge : la photo est ignorée
         }
     });
-
-    private static void DrawCropped(SKCanvas canvas, SKImage image, SKRect dest)
-    {
-        var side = Math.Min(image.Width, image.Height);
-        var src = SKRect.Create((image.Width - side) / 2f, (image.Height - side) / 2f, side, side);
-        canvas.DrawImage(image, src, dest, Sampling);
-    }
 }
