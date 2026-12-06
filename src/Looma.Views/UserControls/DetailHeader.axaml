@@ -15,7 +15,8 @@
 
     <!-- En-tête de page : retour, titre, actions de la page puis Modifier / Supprimer -->
     <Border Classes="page-header">
-        <Grid ColumnDefinitions="*,Auto,*">
+        <!-- Retour et actions gardent leur largeur ; le titre prend le reste et se tronque -->
+        <Grid ColumnDefinitions="Auto,*,Auto">
 
             <Button Grid.Column="0" HorizontalAlignment="Left"
                     Command="{Binding GoBackCommand, ElementName=This}"
@@ -29,14 +30,15 @@
             <ContentPresenter Grid.Column="1"
                               Content="{Binding TitleContent, ElementName=This}"
                               HorizontalAlignment="Center"
-                              VerticalAlignment="Center" />
+                              VerticalAlignment="Center"
+                              Margin="16 0" />
 
             <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
                 <ContentPresenter Content="{Binding ActionsContent, ElementName=This}" VerticalAlignment="Center" />
 
                 <Button Command="{Binding EditCommand, ElementName=This}"
                         IsVisible="{Binding EditCommand, ElementName=This, Converter={x:Static ObjectConverters.IsNotNull}}"
-                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary">
+                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary">
                     <StackPanel Classes="icon-text">
                         <LucideIcon Kind="Pencil" />
                         <TextBlock Text="{loc:Loc Common_Edit}" />

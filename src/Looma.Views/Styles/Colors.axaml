@@ -7,30 +7,30 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!-- global theme -->
-    <Color x:Key="SystemAccentColor">#F472B6</Color>
-    <Color x:Key="SystemAccentColorLight1">#F9A8D4</Color>
-    <Color x:Key="SystemAccentColorLight2">#FCE7F3</Color>
-    <Color x:Key="SystemAccentColorDark1">#DB2777</Color>
-    <Color x:Key="SystemAccentColorDark2">#9D174D</Color>
+    <Color x:Key="SystemAccentColor">#C2577A</Color>
+    <Color x:Key="SystemAccentColorLight1">#E8B4C4</Color>
+    <Color x:Key="SystemAccentColorLight2">#F7E4EA</Color>
+    <Color x:Key="SystemAccentColorDark1">#A8406A</Color>
+    <Color x:Key="SystemAccentColorDark2">#7E2A4D</Color>
 
     <!-- Couleurs principales - Rose pastel -->
-    <SolidColorBrush x:Key="PrimaryBrush">#F9A8D4</SolidColorBrush>
-    <SolidColorBrush x:Key="PrimaryDarkBrush">#F472B6</SolidColorBrush>
-    <SolidColorBrush x:Key="PrimaryLightBrush">#FCE7F3</SolidColorBrush>
+    <SolidColorBrush x:Key="PrimaryBrush">#E8B4C4</SolidColorBrush>
+    <SolidColorBrush x:Key="PrimaryDarkBrush">#C2577A</SolidColorBrush>
+    <SolidColorBrush x:Key="PrimaryLightBrush">#F7E4EA</SolidColorBrush>
 
     <!-- Couleurs secondaires -->
-    <SolidColorBrush x:Key="SecondaryBrush">#DDA0DD</SolidColorBrush>
-    <SolidColorBrush x:Key="AccentBrush">#FFB6C1</SolidColorBrush>
+    <SolidColorBrush x:Key="SecondaryBrush">#C9A3B8</SolidColorBrush>
+    <SolidColorBrush x:Key="AccentBrush">#E7A9BC</SolidColorBrush>
 
     <!-- Couleurs de texte -->
-    <SolidColorBrush x:Key="TextPrimaryBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="TextSecondaryBrush">#9CA3AF</SolidColorBrush>
+    <SolidColorBrush x:Key="TextPrimaryBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="TextSecondaryBrush">#7A6E72</SolidColorBrush>
     <SolidColorBrush x:Key="TextWhiteBrush">#FFFFFF</SolidColorBrush>
-    <SolidColorBrush x:Key="TextOnPrimaryBrush">#831843</SolidColorBrush>
+    <SolidColorBrush x:Key="TextOnPrimaryBrush">#6E2343</SolidColorBrush>
 
     <!-- Couleurs de fond -->
-    <SolidColorBrush x:Key="BackgroundBrush">#FFF5F7</SolidColorBrush>
-    <SolidColorBrush x:Key="BackgroundHoverBrush">#FDF2F8</SolidColorBrush>
+    <SolidColorBrush x:Key="BackgroundBrush">#FAF7F5</SolidColorBrush>
+    <SolidColorBrush x:Key="BackgroundHoverBrush">#F6EEF0</SolidColorBrush>
     <SolidColorBrush x:Key="BackgroundCardBrush">#FFFFFF</SolidColorBrush>
     <SolidColorBrush x:Key="TransparentBrush">Transparent</SolidColorBrush>
 
@@ -41,15 +41,15 @@
     <SolidColorBrush x:Key="InfoBrush">#BFDBFE</SolidColorBrush>
 
     <!-- Bordures et séparateurs -->
-    <SolidColorBrush x:Key="BorderBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="DividerBrush">#FCE7F3</SolidColorBrush>
+    <SolidColorBrush x:Key="BorderBrush">#ECE4E2</SolidColorBrush>
+    <SolidColorBrush x:Key="DividerBrush">#F7E4EA</SolidColorBrush>
 
     <!-- Boutons -->
-    <SolidColorBrush x:Key="CancelButtonForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="CancelButtonBorderBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="CancelButtonHoverBackgroundBrush">#FDF2F8</SolidColorBrush>
-    <SolidColorBrush x:Key="CancelButtonHoverBorderBrush">#F472B6</SolidColorBrush>
-    <SolidColorBrush x:Key="CancelButtonHoverForegroundBrush">#DB2777</SolidColorBrush>
+    <SolidColorBrush x:Key="CancelButtonForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="CancelButtonBorderBrush">#D9CDCF</SolidColorBrush>
+    <SolidColorBrush x:Key="CancelButtonHoverBackgroundBrush">#F6EEF0</SolidColorBrush>
+    <SolidColorBrush x:Key="CancelButtonHoverBorderBrush">#C2577A</SolidColorBrush>
+    <SolidColorBrush x:Key="CancelButtonHoverForegroundBrush">#A8406A</SolidColorBrush>
     <SolidColorBrush x:Key="DangerButtonBackgroundBrush">#FEF2F2</SolidColorBrush>
     <SolidColorBrush x:Key="DangerButtonForegroundBrush">#EF4444</SolidColorBrush>
     <SolidColorBrush x:Key="DangerButtonBorderBrush">#FECACA</SolidColorBrush>
@@ -61,121 +61,122 @@
     <SolidColorBrush x:Key="DangerSolidButtonHoverBackgroundBrush">#DC2626</SolidColorBrush>
     <SolidColorBrush x:Key="DangerSolidButtonHoverForegroundBrush">#FFFFFF</SolidColorBrush>
     <SolidColorBrush x:Key="DangerSolidButtonHoverIconForegroundBrush">#FFECEC</SolidColorBrush>
-    <SolidColorBrush x:Key="PaginationButtonForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="PaginationButtonHoverForegroundBrush">#F472B6</SolidColorBrush>
-    <SolidColorBrush x:Key="SubmitButtonBackgroundBrush">#7C3AED</SolidColorBrush>
+    <SolidColorBrush x:Key="PaginationButtonForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="PaginationButtonHoverForegroundBrush">#C2577A</SolidColorBrush>
+    <SolidColorBrush x:Key="SubmitButtonBackgroundBrush">#6B2D4E</SolidColorBrush>
     <SolidColorBrush x:Key="SubmitButtonForegroundBrush">#FFFFFF</SolidColorBrush>
-    <SolidColorBrush x:Key="SubmitButtonIconForegroundBrush">#FFF7FD</SolidColorBrush>
-    <SolidColorBrush x:Key="SubmitButtonHoverBackgroundBrush">#6D28D9</SolidColorBrush>
+    <SolidColorBrush x:Key="SubmitButtonIconForegroundBrush">#FBF3F6</SolidColorBrush>
+    <SolidColorBrush x:Key="SubmitButtonHoverBackgroundBrush">#57223F</SolidColorBrush>
     <SolidColorBrush x:Key="SubmitButtonHoverForegroundBrush">#FFFFFF</SolidColorBrush>
-    <SolidColorBrush x:Key="SubmitButtonHoverIconForegroundBrush">#FCE7F3</SolidColorBrush>
-    <SolidColorBrush x:Key="SubmitButtonDisabledBackgroundBrush">#F3E8FF</SolidColorBrush>
+    <SolidColorBrush x:Key="SubmitButtonHoverIconForegroundBrush">#F7E4EA</SolidColorBrush>
+    <SolidColorBrush x:Key="SubmitButtonDisabledBackgroundBrush">#ECE4E2</SolidColorBrush>
 
     <!-- Formulaires -->
-    <SolidColorBrush x:Key="FormDividerBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="FormControlBackgroundBrush">#FFF5F7</SolidColorBrush>
-    <SolidColorBrush x:Key="FormControlBorderBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="FormControlForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="FormControlPlaceholderForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="FormControlFocusBackgroundBrush">#FFF5F7</SolidColorBrush>
-    <SolidColorBrush x:Key="FormControlHoverBorderBrush">#F472B6</SolidColorBrush>
-    <SolidColorBrush x:Key="FormControlFocusBorderBrush">#7C3AED</SolidColorBrush>
-    <SolidColorBrush x:Key="FormOptionForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="FormOptionHoverForegroundBrush">#DB2777</SolidColorBrush>
-    <SolidColorBrush x:Key="ColorPickerContainerBackgroundBrush">#FFF5F7</SolidColorBrush>
-    <SolidColorBrush x:Key="ColorPickerContainerBorderBrush">#F3E8FF</SolidColorBrush>
+    <SolidColorBrush x:Key="FormDividerBrush">#ECE4E2</SolidColorBrush>
+    <SolidColorBrush x:Key="FormControlBackgroundBrush">#FAF7F5</SolidColorBrush>
+    <SolidColorBrush x:Key="FormControlBorderBrush">#DED4D1</SolidColorBrush>
+    <SolidColorBrush x:Key="FormControlForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="FormControlPlaceholderForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="FormControlFocusBackgroundBrush">#FAF7F5</SolidColorBrush>
+    <SolidColorBrush x:Key="FormControlHoverBorderBrush">#C2577A</SolidColorBrush>
+    <SolidColorBrush x:Key="FormControlFocusBorderBrush">#6B2D4E</SolidColorBrush>
+    <SolidColorBrush x:Key="FormOptionForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="FormOptionHoverForegroundBrush">#A8406A</SolidColorBrush>
+    <SolidColorBrush x:Key="ColorPickerContainerBackgroundBrush">#FAF7F5</SolidColorBrush>
+    <SolidColorBrush x:Key="ColorPickerContainerBorderBrush">#ECE4E2</SolidColorBrush>
 
     <!-- Surfaces et listes -->
-    <SolidColorBrush x:Key="InteractiveCardHoverBackgroundBrush">#FDF2F8</SolidColorBrush>
-    <SolidColorBrush x:Key="InteractiveCardHoverBorderBrush">#F472B6</SolidColorBrush>
+    <SolidColorBrush x:Key="InteractiveCardHoverBackgroundBrush">#FFFFFF</SolidColorBrush>
+    <SolidColorBrush x:Key="InteractiveCardHoverBorderBrush">#E2C6CF</SolidColorBrush>
     <SolidColorBrush x:Key="SelectionRowBackgroundBrush">#FFFFFF</SolidColorBrush>
-    <SolidColorBrush x:Key="SelectionRowBorderBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="SelectionRowHoverBackgroundBrush">#FDF2F8</SolidColorBrush>
-    <SolidColorBrush x:Key="SelectionRowSelectedBackgroundBrush">#FDF2F8</SolidColorBrush>
-    <SolidColorBrush x:Key="SelectionRowSelectedBorderBrush">#F472B6</SolidColorBrush>
+    <SolidColorBrush x:Key="SelectionRowBorderBrush">#ECE4E2</SolidColorBrush>
+    <SolidColorBrush x:Key="SelectionRowHoverBackgroundBrush">#F6EEF0</SolidColorBrush>
+    <SolidColorBrush x:Key="SelectionRowSelectedBackgroundBrush">#F6EEF0</SolidColorBrush>
+    <SolidColorBrush x:Key="SelectionRowSelectedBorderBrush">#C2577A</SolidColorBrush>
     <SolidColorBrush x:Key="TableHeaderBackgroundBrush">#FFFFFF</SolidColorBrush>
-    <SolidColorBrush x:Key="TableHeaderBorderBrush">#F3E8FF</SolidColorBrush>
+    <SolidColorBrush x:Key="TableHeaderBorderBrush">#ECE4E2</SolidColorBrush>
     <SolidColorBrush x:Key="TableRowBackgroundBrush">#FFFFFF</SolidColorBrush>
-    <SolidColorBrush x:Key="TableRowBorderBrush">#F3E8FF</SolidColorBrush>
+    <SolidColorBrush x:Key="TableRowBorderBrush">#ECE4E2</SolidColorBrush>
     <SolidColorBrush x:Key="LinkedRowBackgroundBrush">#FFFFFF</SolidColorBrush>
-    <SolidColorBrush x:Key="LinkedRowBorderBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="LinkedRowHoverBackgroundBrush">#FDF2F8</SolidColorBrush>
-    <SolidColorBrush x:Key="LinkedRowHoverBorderBrush">#F472B6</SolidColorBrush>
+    <SolidColorBrush x:Key="LinkedRowBorderBrush">#ECE4E2</SolidColorBrush>
+    <SolidColorBrush x:Key="LinkedRowHoverBackgroundBrush">#F6EEF0</SolidColorBrush>
+    <SolidColorBrush x:Key="LinkedRowHoverBorderBrush">#C2577A</SolidColorBrush>
     <SolidColorBrush x:Key="SurfaceCardBackgroundBrush">#FFFFFF</SolidColorBrush>
-    <SolidColorBrush x:Key="SurfaceCardBorderBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="SurfacePanelBackgroundBrush">#FFF5F7</SolidColorBrush>
-    <SolidColorBrush x:Key="SurfacePanelBorderBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="SurfaceChipBackgroundBrush">#FFF5F7</SolidColorBrush>
-    <SolidColorBrush x:Key="SurfaceChipBorderBrush">#F3E8FF</SolidColorBrush>
+    <SolidColorBrush x:Key="SurfaceCardBorderBrush">#ECE4E2</SolidColorBrush>
+    <SolidColorBrush x:Key="SurfacePanelBackgroundBrush">#FAF7F5</SolidColorBrush>
+    <SolidColorBrush x:Key="SurfacePanelBorderBrush">#ECE4E2</SolidColorBrush>
+    <SolidColorBrush x:Key="SurfaceChipBackgroundBrush">#F4EFED</SolidColorBrush>
+    <SolidColorBrush x:Key="SurfaceChipBorderBrush">#ECE4E2</SolidColorBrush>
     <SolidColorBrush x:Key="EmptyStateBackgroundBrush">#FFFFFF</SolidColorBrush>
-    <SolidColorBrush x:Key="EmptyStateBorderBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="EmptyStateTitleForegroundBrush">#F472B6</SolidColorBrush>
+    <SolidColorBrush x:Key="EmptyStateBorderBrush">#ECE4E2</SolidColorBrush>
+    <SolidColorBrush x:Key="EmptyStateTitleForegroundBrush">#2B2326</SolidColorBrush>
     <SolidColorBrush x:Key="AlertErrorBackgroundBrush">#FEF2F2</SolidColorBrush>
+    <SolidColorBrush x:Key="OverlayScrimBrush">#661A1215</SolidColorBrush>
     <SolidColorBrush x:Key="AlertErrorBorderBrush">#FECACA</SolidColorBrush>
 
     <!-- Navigation -->
-    <SolidColorBrush x:Key="TabForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="TabIconForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="TabHoverBackgroundBrush">#FDF2F8</SolidColorBrush>
-    <SolidColorBrush x:Key="TabHoverForegroundBrush">#DB2777</SolidColorBrush>
-    <SolidColorBrush x:Key="TabHoverIconForegroundBrush">#DB2777</SolidColorBrush>
-    <SolidColorBrush x:Key="TabSelectedBackgroundBrush">#F9A8D4</SolidColorBrush>
-    <SolidColorBrush x:Key="TabSelectedForegroundBrush">#831843</SolidColorBrush>
-    <SolidColorBrush x:Key="TabSelectedIconForegroundBrush">#831843</SolidColorBrush>
-    <SolidColorBrush x:Key="TabSelectedHoverBackgroundBrush">#FCE7F3</SolidColorBrush>
-    <SolidColorBrush x:Key="TabSelectedHoverForegroundBrush">#831843</SolidColorBrush>
-    <SolidColorBrush x:Key="TabSelectedHoverIconForegroundBrush">#831843</SolidColorBrush>
+    <SolidColorBrush x:Key="TabForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="TabIconForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="TabHoverBackgroundBrush">#F6EEF0</SolidColorBrush>
+    <SolidColorBrush x:Key="TabHoverForegroundBrush">#A8406A</SolidColorBrush>
+    <SolidColorBrush x:Key="TabHoverIconForegroundBrush">#A8406A</SolidColorBrush>
+    <SolidColorBrush x:Key="TabSelectedBackgroundBrush">#F3DCE3</SolidColorBrush>
+    <SolidColorBrush x:Key="TabSelectedForegroundBrush">#6E2343</SolidColorBrush>
+    <SolidColorBrush x:Key="TabSelectedIconForegroundBrush">#6E2343</SolidColorBrush>
+    <SolidColorBrush x:Key="TabSelectedHoverBackgroundBrush">#EDD0D9</SolidColorBrush>
+    <SolidColorBrush x:Key="TabSelectedHoverForegroundBrush">#6E2343</SolidColorBrush>
+    <SolidColorBrush x:Key="TabSelectedHoverIconForegroundBrush">#6E2343</SolidColorBrush>
 
     <!-- Rubans -->
-    <SolidColorBrush x:Key="StatusWishlistRibbonBackgroundBrush">#F9A8D4</SolidColorBrush>
-    <SolidColorBrush x:Key="StatusInProgressRibbonBackgroundBrush">#FDBA74</SolidColorBrush>
-    <SolidColorBrush x:Key="StatusFinishedRibbonBackgroundBrush">#86EFAC</SolidColorBrush>
-    <SolidColorBrush x:Key="StatusPausedRibbonBackgroundBrush">#FCA5A5</SolidColorBrush>
-    <SolidColorBrush x:Key="PatternCrochetRibbonBackgroundBrush">#F9A8D4</SolidColorBrush>
-    <SolidColorBrush x:Key="PatternTunisianCrochetRibbonBackgroundBrush">#93C5FD</SolidColorBrush>
-    <SolidColorBrush x:Key="PatternTricotRibbonBackgroundBrush">#C4A484</SolidColorBrush>
+    <SolidColorBrush x:Key="StatusWishlistRibbonBackgroundBrush">#F5DDE5</SolidColorBrush>
+    <SolidColorBrush x:Key="StatusInProgressRibbonBackgroundBrush">#FAE3C6</SolidColorBrush>
+    <SolidColorBrush x:Key="StatusFinishedRibbonBackgroundBrush">#D5EFDC</SolidColorBrush>
+    <SolidColorBrush x:Key="StatusPausedRibbonBackgroundBrush">#F5D9D6</SolidColorBrush>
+    <SolidColorBrush x:Key="PatternCrochetRibbonBackgroundBrush">#F5DDE5</SolidColorBrush>
+    <SolidColorBrush x:Key="PatternTunisianCrochetRibbonBackgroundBrush">#DCE7F6</SolidColorBrush>
+    <SolidColorBrush x:Key="PatternTricotRibbonBackgroundBrush">#ECE1D4</SolidColorBrush>
     <SolidColorBrush x:Key="WarningTextForegroundBrush">#991B1B</SolidColorBrush>
 
     <!-- Elements -->
-    <SolidColorBrush x:Key="PageTitleForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="PageSubtitleForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="FormTitleForegroundBrush">#F472B6</SolidColorBrush>
-    <SolidColorBrush x:Key="FormSubtitleForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="SectionTitleForegroundBrush">#F472B6</SolidColorBrush>
-    <SolidColorBrush x:Key="FormLabelForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="FormHintForegroundBrush">#9CA3AF</SolidColorBrush>
+    <SolidColorBrush x:Key="PageTitleForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="PageSubtitleForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="FormTitleForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="FormSubtitleForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="SectionTitleForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="FormLabelForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="FormHintForegroundBrush">#7A6E72</SolidColorBrush>
     <SolidColorBrush x:Key="FieldRequiredForegroundBrush">#EF4444</SolidColorBrush>
-    <SolidColorBrush x:Key="TableHeadingForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="EmptyStateMessageForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="CardTitleForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="CardSubtitleForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="CardMetadataForegroundBrush">#9CA3AF</SolidColorBrush>
+    <SolidColorBrush x:Key="TableHeadingForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="EmptyStateMessageForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="CardTitleForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="CardSubtitleForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="CardMetadataForegroundBrush">#7A6E72</SolidColorBrush>
     <SolidColorBrush x:Key="DetailHeaderBackgroundBrush">#FFFFFF</SolidColorBrush>
-    <SolidColorBrush x:Key="DetailHeaderBorderBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="DetailStatisticDividerBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="DetailTitleForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="DetailSubtitleForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="DetailStatisticLabelForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="DetailStatisticValueForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="DetailStatisticUnitForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="DetailFieldLabelForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="DetailFieldValueForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="DetailLinkForegroundBrush">#F472B6</SolidColorBrush>
-    <SolidColorBrush x:Key="PaginationTextForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="RibbonForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="MetadataTagBackgroundBrush">#FFF5F7</SolidColorBrush>
-    <SolidColorBrush x:Key="MetadataTagBorderBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="MetadataDividerBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="EmbeddedPanelBackgroundBrush">#FFF5F7</SolidColorBrush>
-    <SolidColorBrush x:Key="SummaryPanelBackgroundBrush">#FFF5F7</SolidColorBrush>
-    <SolidColorBrush x:Key="ListItemDividerBrush">#F3E8FF</SolidColorBrush>
-    <SolidColorBrush x:Key="ListItemPrimaryForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="ListItemSecondaryForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="PatternPreviewPrimaryForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="PatternPreviewSecondaryForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="PatternPreviewMetadataForegroundBrush">#6B7280</SolidColorBrush>
-    <SolidColorBrush x:Key="ProjectWoolPrimaryForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="ProjectWoolMetadataForegroundBrush">#6B7280</SolidColorBrush>
+    <SolidColorBrush x:Key="DetailHeaderBorderBrush">#ECE4E2</SolidColorBrush>
+    <SolidColorBrush x:Key="DetailStatisticDividerBrush">#ECE4E2</SolidColorBrush>
+    <SolidColorBrush x:Key="DetailTitleForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="DetailSubtitleForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="DetailStatisticLabelForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="DetailStatisticValueForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="DetailStatisticUnitForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="DetailFieldLabelForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="DetailFieldValueForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="DetailLinkForegroundBrush">#C2577A</SolidColorBrush>
+    <SolidColorBrush x:Key="PaginationTextForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="RibbonForegroundBrush">#3D2E34</SolidColorBrush>
+    <SolidColorBrush x:Key="MetadataTagBackgroundBrush">#FAF7F5</SolidColorBrush>
+    <SolidColorBrush x:Key="MetadataTagBorderBrush">#ECE4E2</SolidColorBrush>
+    <SolidColorBrush x:Key="MetadataDividerBrush">#ECE4E2</SolidColorBrush>
+    <SolidColorBrush x:Key="EmbeddedPanelBackgroundBrush">#FAF7F5</SolidColorBrush>
+    <SolidColorBrush x:Key="SummaryPanelBackgroundBrush">#FAF7F5</SolidColorBrush>
+    <SolidColorBrush x:Key="ListItemDividerBrush">#ECE4E2</SolidColorBrush>
+    <SolidColorBrush x:Key="ListItemPrimaryForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="ListItemSecondaryForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="PatternPreviewPrimaryForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="PatternPreviewSecondaryForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="PatternPreviewMetadataForegroundBrush">#5E5458</SolidColorBrush>
+    <SolidColorBrush x:Key="ProjectWoolPrimaryForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="ProjectWoolMetadataForegroundBrush">#5E5458</SolidColorBrush>
 
     <!-- Graphiques -->
     <SolidColorBrush x:Key="ChartSeries1Brush">#7C3AED</SolidColorBrush>
@@ -190,21 +191,21 @@
     <!-- Fiche patron (aperçu A4 + PDF) : couleurs du papier -->
     <SolidColorBrush x:Key="SheetPaperBrush">#FFFFFF</SolidColorBrush>
     <SolidColorBrush x:Key="SheetPageEdgeBrush">#28000000</SolidColorBrush>
-    <SolidColorBrush x:Key="SheetTextBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="SheetMutedTextBrush">#7A6E72</SolidColorBrush>
-    <SolidColorBrush x:Key="SheetAccentBrush">#DB2777</SolidColorBrush>
-    <SolidColorBrush x:Key="SheetFaintBrush">#A89BA0</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetTextBrush">#222222</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetMutedTextBrush">#666666</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetAccentBrush">#111111</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetFaintBrush">#A3A3A3</SolidColorBrush>
     <SolidColorBrush x:Key="SheetErrorBrush">#DC2626</SolidColorBrush>
     <SolidColorBrush x:Key="SheetErrorFillBrush">#FEE2E2</SolidColorBrush>
-    <SolidColorBrush x:Key="SheetRuleBrush">#FBCFE8</SolidColorBrush>
-    <SolidColorBrush x:Key="SheetGuideBrush">#F9A8D4</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetRuleBrush">#D9D9D9</SolidColorBrush>
+    <SolidColorBrush x:Key="SheetGuideBrush">#BDBDBD</SolidColorBrush>
 
     <!-- Notifications -->
-    <SolidColorBrush x:Key="NotificationTitleForegroundBrush">#4A4A4A</SolidColorBrush>
-    <SolidColorBrush x:Key="NotificationMessageForegroundBrush">#4A4A4A</SolidColorBrush>
+    <SolidColorBrush x:Key="NotificationTitleForegroundBrush">#2B2326</SolidColorBrush>
+    <SolidColorBrush x:Key="NotificationMessageForegroundBrush">#2B2326</SolidColorBrush>
     <SolidColorBrush x:Key="NotificationIconForegroundBrush">#FFFFFF</SolidColorBrush>
-    <SolidColorBrush x:Key="NotificationDismissForegroundBrush">#9CA3AF</SolidColorBrush>
-    <SolidColorBrush x:Key="NotificationDismissHoverForegroundBrush">#4A4A4A</SolidColorBrush>
+    <SolidColorBrush x:Key="NotificationDismissForegroundBrush">#7A6E72</SolidColorBrush>
+    <SolidColorBrush x:Key="NotificationDismissHoverForegroundBrush">#2B2326</SolidColorBrush>
     <SolidColorBrush x:Key="NotificationSuccessAccentBrush">#16A34A</SolidColorBrush>
     <SolidColorBrush x:Key="NotificationSuccessBackgroundBrush">#ECFDF5</SolidColorBrush>
     <SolidColorBrush x:Key="NotificationSuccessBorderBrush">#BBF7D0</SolidColorBrush>
@@ -221,8 +222,23 @@
     <!-- Valeurs numériques -->
     <CornerRadius x:Key="DefaultCornerRadius">12</CornerRadius>
     <CornerRadius x:Key="LargeCornerRadius">16</CornerRadius>
+    <CornerRadius x:Key="SmallCornerRadius">8</CornerRadius>
+    <CornerRadius x:Key="CardCornerRadius">14</CornerRadius>
+    <CornerRadius x:Key="PillCornerRadius">999</CornerRadius>
+    <!-- Ombres : profondeur discrète, une seule source pour toutes les cartes -->
+    <BoxShadows x:Key="ShadowSm">0 1 2 0 #0A1A1215, 0 1 3 0 #081A1215</BoxShadows>
+    <BoxShadows x:Key="ShadowMd">0 2 4 0 #0A1A1215, 0 8 24 -4 #141A1215</BoxShadows>
+    <BoxShadows x:Key="ShadowLg">0 4 8 0 #0C1A1215, 0 16 40 -8 #241A1215</BoxShadows>
     <Thickness x:Key="DefaultPadding">16,8</Thickness>
     <Thickness x:Key="LargePadding">20,12</Thickness>
+    <!-- Boutons Semi : forme et taille (les couleurs passent par SemiPalette) -->
+    <CornerRadius x:Key="ButtonCornerRadius">8</CornerRadius>
+    <x:Double x:Key="ButtonDefaultHeight">36</x:Double>
+    <Thickness x:Key="ButtonDefaultPadding">16,0</Thickness>
+    <x:Double x:Key="ButtonLargeHeight">44</x:Double>
+    <Thickness x:Key="ButtonLargePadding">22,0</Thickness>
+    <x:Double x:Key="ButtonSmallHeight">28</x:Double>
+    <Thickness x:Key="ButtonSmallPadding">10,0</Thickness>
     <!-- Ursa : champ date bordé comme les autres champs -->
     <Thickness x:Key="CalendarDatePickerBorderThickness">1</Thickness>
 </ResourceDictionary>

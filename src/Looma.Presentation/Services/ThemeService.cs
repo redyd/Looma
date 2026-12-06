@@ -22,21 +22,18 @@ public class ThemeService
         WriteIndented = true
     };
 
-    private readonly Dictionary<string, object?> _defaultResources = [];
-
-    public ThemeService()
-    {
-        CaptureDefaultResources();
-    }
+    /// <summary>
+    /// Couleurs du thème choisi, dans un dictionnaire fusionné après Colors.axaml (le dernier fusionné gagne).
+    /// Le remplacer d'un bloc ne notifie l'interface qu'une fois : écrire clé par clé la re-résolvait des centaines de fois (gel).
+    /// </summary>
+    private ResourceDictionary? _overrides;
 
     public void ApplyOverride(string jsonPath)
     {
         var dto = ReadTheme(jsonPath);
         if (dto is null) return;
 
-        ResetToDefault();
-
-        var resources = Application.Current!.Resources;
+        var resources = new ResourceDictionary();
 
         ApplyGroup(resources, dto.Accent);
         ApplyGroup(resources, dto.Primary);
@@ -54,7 +51,8 @@ public class ThemeService
         ApplyGroup(resources, dto.Charts);
         ApplyGroup(resources, dto.Sheet);
 
-        Application.Current.RequestedThemeVariant = IsDark(dto) ? ThemeVariant.Dark : ThemeVariant.Light;
+        SetOverrides(resources);
+        Application.Current!.RequestedThemeVariant = IsDark(dto) ? ThemeVariant.Dark : ThemeVariant.Light;
         SemiPalette.Apply(Application.Current);
     }
 
@@ -78,19 +76,8 @@ public class ThemeService
 
     public void ResetToDefault()
     {
-        if (_defaultResources.Count == 0)
-        {
-            CaptureDefaultResources();
-        }
-
-        var resources = Application.Current!.Resources;
-
-        foreach (var (key, value) in _defaultResources)
-        {
-            resources[key] = value;
-        }
-
-        Application.Current.RequestedThemeVariant = ThemeVariant.Light;
+        SetOverrides(null);
+        Application.Current!.RequestedThemeVariant = ThemeVariant.Light;
         SemiPalette.Apply(Application.Current);
     }
 
@@ -105,6 +92,19 @@ public class ThemeService
         var dto = BuildCurrentOverride();
         var json = JsonSerializer.Serialize(dto, JsonOptions);
         File.WriteAllText(destinationPath, json);
+    }
+
+    private void SetOverrides(ResourceDictionary? overrides)
+    {
+        var merged = Application.Current!.Resources.MergedDictionaries;
+        var index = _overrides is null ? -1 : merged.IndexOf(_overrides);
+        if (overrides is null)
+        {
+            if (index >= 0) merged.RemoveAt(index);
+        }
+        else if (index >= 0) merged[index] = overrides;
+        else merged.Add(overrides);
+        _overrides = overrides;
     }
 
     private static void ApplyGroup(IResourceDictionary resources, object? group)
@@ -155,20 +155,6 @@ public class ThemeService
             : TranslationService.Current.Format("Theme_JsonErrorLocation", ex.LineNumber + 1, ex.BytePositionInLine + 1);
 
         return TranslationService.Current.Format("Theme_InvalidJson", label, fileName, location);
-    }
-
-    private void CaptureDefaultResources()
-    {
-        if (Application.Current is null) return;
-
-        var resources = Application.Current.Resources;
-        foreach (var key in EnumerateThemeKeys())
-        {
-            if (TryGetResourceValue(key, out var value))
-            {
-                _defaultResources[key] = value;
-            }
-        }
     }
 
     private static ThemeOverrideDto BuildCurrentOverride()
@@ -232,29 +218,5 @@ public class ThemeService
             return false;
 
         return Application.Current.TryGetResource(key, null, out value);
-    }
-
-    private static IEnumerable<string> EnumerateThemeKeys()
-    {
-        var groupTypes = new[]
-        {
-            typeof(AccentColors),
-            typeof(PrimaryColors),
-            typeof(TextColors),
-            typeof(BackgroundColors),
-            typeof(StateColors),
-            typeof(BorderColors),
-            typeof(ButtonColors),
-            typeof(FormColors),
-            typeof(SurfaceColors),
-            typeof(NavigationColors),
-            typeof(RibbonColors),
-            typeof(ElementColors),
-            typeof(NotificationColors),
-            typeof(ChartColors),
-            typeof(SheetColors)
-        };
-
-        return groupTypes.SelectMany(type => type.GetProperties().Select(prop => prop.Name));
     }
 }

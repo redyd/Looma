@@ -14,9 +14,23 @@
              x:Class="Looma.Views.UserControls.DetailInformations"
              x:Name="This">
 
+    <!-- Sans statistiques (Stats non fourni), la carte d'informations prend toute la largeur -->
     <Grid ColumnDefinitions="*,16,Auto">
+        <Grid.Styles>
+            <!-- colonne en style (pas en attribut) pour que « no-stats » puisse la remplacer -->
+            <Style Selector="Grid > Border.infos">
+                <Setter Property="Grid.Column" Value="2" />
+            </Style>
+            <Style Selector="userControls|DetailInformations.no-stats Grid > Border.stats">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="userControls|DetailInformations.no-stats Grid > Border.infos">
+                <Setter Property="Grid.Column" Value="0" />
+                <Setter Property="Grid.ColumnSpan" Value="3" />
+            </Style>
+        </Grid.Styles>
 
-        <Border Grid.Column="0" Classes="form-section" ClipToBounds="True">
+        <Border Grid.Column="0" Classes="form-section stats" ClipToBounds="True">
             <ItemsControl ItemsSource="{Binding Stats, ElementName=This}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -30,7 +44,7 @@
                             <StackPanel HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         Spacing="4">
-                                <TextBlock Text="{Binding Label}" FontSize="12" Opacity="0.5"
+                                <TextBlock Text="{Binding Label}" FontSize="12"
                                            Foreground="{DynamicResource DetailStatisticLabelForegroundBrush}"
                                            HorizontalAlignment="Center" />
                                 <StackPanel Orientation="Horizontal" Spacing="4"
@@ -38,7 +52,7 @@
                                     <TextBlock Text="{Binding Value}"
                                                Foreground="{DynamicResource DetailStatisticValueForegroundBrush}"
                                                FontSize="32" FontWeight="SemiBold" />
-                                    <TextBlock Text="{Binding Unit}" FontSize="18" Opacity="0.45"
+                                    <TextBlock Text="{Binding Unit}" FontSize="18"
                                                Foreground="{DynamicResource DetailStatisticUnitForegroundBrush}"
                                                VerticalAlignment="Bottom" Margin="0 0 0 5" />
                                 </StackPanel>
@@ -49,7 +63,7 @@
             </ItemsControl>
         </Border>
 
-        <Border Grid.Column="2" Classes="form-section" MinWidth="280">
+        <Border Classes="form-section infos" MinWidth="280">
             <StackPanel Spacing="0">
                 <StackPanel Orientation="Horizontal"
                             Spacing="8"
@@ -63,12 +77,17 @@
                                Text="{Binding InfoTitle, ElementName=This}"
                                VerticalAlignment="Center" />
                 </StackPanel>
-                <ItemsControl ItemsSource="{Binding Infos, ElementName=This}">
+                <ItemsControl ItemsSource="{Binding Infos, ElementName=This}" Grid.IsSharedSizeScope="True">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="controls:InfoItem">
-                            <Grid ColumnDefinitions="100,*">
+                            <!-- colonne des libellés à la largeur du plus long : « Mes documents » ne touche plus sa valeur -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" MinWidth="100" SharedSizeGroup="InfoLabel" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="{Binding Label}"
-                                           FontSize="13" Opacity="0.5" Margin="0 0 0 10"
+                                           FontSize="13" Margin="0 0 16 10"
                                            Foreground="{DynamicResource DetailFieldLabelForegroundBrush}"
                                            VerticalAlignment="Center" />
 

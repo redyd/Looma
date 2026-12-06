@@ -28,7 +28,7 @@ See LICENSE in the project root for full license text.
                     <TextBlock Text="{Binding Name}" FontSize="20" FontWeight="SemiBold"
                                Foreground="{DynamicResource DetailTitleForegroundBrush}"
                                VerticalAlignment="Center" />
-                    <TextBlock Text="{Binding Brand}" FontSize="14" Opacity="0.5"
+                    <TextBlock Text="{Binding Brand}" FontSize="14"
                                Foreground="{DynamicResource DetailSubtitleForegroundBrush}"
                                VerticalAlignment="Center" />
                 </StackPanel>
@@ -114,7 +114,6 @@ See LICENSE in the project root for full license text.
                                                 Size="16"
                                                 VerticalAlignment="Center" />
                                     <TextBlock Text="{loc:Loc WoolDetail_RemoveFromStock}"
-                                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                                VerticalAlignment="Center" />
                                 </StackPanel>
                             </Button>
@@ -130,7 +129,6 @@ See LICENSE in the project root for full license text.
                                                 Size="16"
                                                 VerticalAlignment="Center" />
                                     <TextBlock Text="{loc:Loc WoolDetail_AddToStock}"
-                                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                                VerticalAlignment="Center" />
                                 </StackPanel>
                             </Button>

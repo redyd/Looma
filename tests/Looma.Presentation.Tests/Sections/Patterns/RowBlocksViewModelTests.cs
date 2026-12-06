@@ -100,6 +100,34 @@ public sealed class RowBlocksViewModelTests
     }
 
     [Fact]
+    public void The_smallest_selected_box_receives_the_next_blocks_and_the_row_box_goes_back_to_the_row()
+    {
+        var row = Row(Designer(string.Empty, start: 0));
+
+        Click(row.Blocks, "↻ répétition");
+        row.Blocks.InsertStitch("ms");
+        row.Blocks.Blocks[0].SelectCommand.Execute(null);
+        Click(row.Blocks, "↻ répétition");
+        row.Blocks.InsertStitch("db");
+        row.Text.Should().Be("(1 ms, (1 db) x2) x2", "a selected repeat takes a nested repeat");
+
+        var inner = ((RepeatBlockViewModel)row.Blocks.Blocks[0]).Children[1];
+        inner.SelectCommand.Execute(null);
+        row.Blocks.InsertStitch("br");
+        row.Text.Should().Be("(1 ms, (1 db, 1 br) x2) x2", "the inner repeat is the smallest selected box");
+
+        row.Blocks.Blocks[0].SelectCommand.Execute(null);
+        row.Blocks.InsertStitch("ml");
+        row.Text.Should().Be("(1 ms, (1 db, 1 br) x2, 1 ml) x2", "the parent repeat: after the inner one");
+
+        row.Blocks.SelectRowCommand.Execute(null);
+        row.Blocks.Blocks.Should().AllSatisfy(b => b.IsSelected.Should().BeFalse());
+        Click(row.Blocks, "↻ répétition");
+        row.Blocks.InsertStitch("ml");
+        row.Text.Should().Be("(1 ms, (1 db, 1 br) x2, 1 ml) x2, (1 ml) x2", "the row box: a second repeat chained after");
+    }
+
+    [Fact]
     public void Editing_a_value_keeps_the_blocks_but_recounts_the_row()
     {
         var row = Row(Designer("5 ms, aug ms"));

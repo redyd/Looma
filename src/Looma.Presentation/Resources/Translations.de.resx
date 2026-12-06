@@ -695,9 +695,6 @@
   <data name="PatternsDetail_Title" xml:space="preserve">
     <value>Anleitungsdetail</value>
   </data>
-  <data name="PatternsDetail_LinkedProjectsCount" xml:space="preserve">
-    <value>Anzahl verknüpfter Projekte</value>
-  </data>
   <data name="Projects_NoPattern" xml:space="preserve">
     <value>Keine Anleitung</value>
   </data>
@@ -1826,6 +1823,9 @@
   <data name="Designer_Section_Parts" xml:space="preserve">
     <value>Teile</value>
   </data>
+  <data name="Designer_Parts_Hint" xml:space="preserve">
+    <value>Ein Teil pro Stück des Musters (Körper, Ärmel…), Reihe für Reihe beschrieben. Blöcke: Maschen anklicken. Text: Notation eintippen.</value>
+  </data>
   <data name="Designer_AddPart" xml:space="preserve">
     <value>Teil hinzufügen</value>
   </data>
@@ -2080,6 +2080,9 @@
   </data>
   <data name="Designer_Pdf_FileType" xml:space="preserve">
     <value>PDF-Dokument</value>
+  </data>
+  <data name="Designer_Pdf_Watermark" xml:space="preserve">
+    <value>Erstellt mit Looma</value>
   </data>
   <data name="Designer_Notifications_PdfExported" xml:space="preserve">
     <value>Blatt exportiert: {0}</value>

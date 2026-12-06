@@ -695,9 +695,6 @@
   <data name="PatternsDetail_Title" xml:space="preserve">
     <value>Détail patron</value>
   </data>
-  <data name="PatternsDetail_LinkedProjectsCount" xml:space="preserve">
-    <value>Nombre de projets liés</value>
-  </data>
   <data name="Projects_NoPattern" xml:space="preserve">
     <value>Aucun patron</value>
   </data>
@@ -1826,6 +1823,9 @@
   <data name="Designer_Section_Parts" xml:space="preserve">
     <value>Parties</value>
   </data>
+  <data name="Designer_Parts_Hint" xml:space="preserve">
+    <value>Une partie par morceau du patron (corps, manche…), décrite rang par rang. Blocs : cliquez sur les points. Texte : tapez la notation.</value>
+  </data>
   <data name="Designer_AddPart" xml:space="preserve">
     <value>Ajouter une partie</value>
   </data>
@@ -2080,6 +2080,9 @@
   </data>
   <data name="Designer_Pdf_FileType" xml:space="preserve">
     <value>Document PDF</value>
+  </data>
+  <data name="Designer_Pdf_Watermark" xml:space="preserve">
+    <value>Créé avec Looma</value>
   </data>
   <data name="Designer_Notifications_PdfExported" xml:space="preserve">
     <value>Fiche exportée : {0}</value>

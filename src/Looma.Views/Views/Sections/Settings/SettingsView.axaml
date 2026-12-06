@@ -22,22 +22,25 @@ See LICENSE in the project root for full license text.
                            VerticalAlignment="Center" />
             </DockPanel>
 
-            <ScrollViewer Margin="0 0 0 44">
-                <StackPanel Spacing="20">
+            <ScrollViewer Margin="0 0 0 64">
+                <StackPanel Spacing="16" Margin="0 0 16 8">
 
-                    <Border Classes="form-container">
+                    <Border Classes="form-section">
                         <StackPanel Spacing="18">
                             <DockPanel HorizontalSpacing="12">
+                                <Button DockPanel.Dock="Right"
+                                        Classes="pagination-btn"
+                                        Width="32"
+                                        Height="32"
+                                        MinWidth="32"
+                                        Command="{Binding RefreshThemesCommand}"
+                                        ToolTip.Tip="{loc:Loc Settings_RefreshThemes}"
+                                        AutomationProperties.Name="{loc:Loc Settings_RefreshThemes}">
+                                    <LucideIcon Kind="RefreshCw" Size="16" />
+                                </Button>
                                 <TextBlock Text="{loc:Loc Settings_Theme}"
                                            Classes="section-title"
                                            VerticalAlignment="Center" />
-
-                                <Button DockPanel.Dock="Right"
-                                        Classes="pagination-btn"
-                                        Command="{Binding RefreshThemesCommand}"
-                                        ToolTip.Tip="{loc:Loc Settings_RefreshThemes}">
-                                    <LucideIcon Kind="RefreshCw" Size="18" />
-                                </Button>
                             </DockPanel>
 
                             <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto"
@@ -55,12 +58,11 @@ See LICENSE in the project root for full license text.
                                 </ComboBox>
 
                                 <Button Grid.Column="1"
-                                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                         Command="{Binding OpenSelectedThemeCommand}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="ExternalLink"
                                                     Size="16"
-                                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                                     VerticalAlignment="Center" />
                                         <TextBlock Text="{loc:Loc Common_Open}" VerticalAlignment="Center" />
                                     </StackPanel>
@@ -72,19 +74,17 @@ See LICENSE in the project root for full license text.
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="Trash"
                                                     Size="16"
-                                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                                     VerticalAlignment="Center" />
                                         <TextBlock Text="{loc:Loc Common_Delete}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
 
                                 <Button Grid.Column="3"
-                                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                         Command="{Binding ImportThemeCommand}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="Upload"
                                                     Size="16"
-                                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                                     VerticalAlignment="Center" />
                                         <TextBlock Text="{loc:Loc Common_Import}" VerticalAlignment="Center" />
                                     </StackPanel>
@@ -105,7 +105,7 @@ See LICENSE in the project root for full license text.
                         </StackPanel>
                     </Border>
 
-                    <Border Classes="form-container">
+                    <Border Classes="form-section">
                         <StackPanel Spacing="18">
                             <TextBlock Text="{loc:Loc Settings_Language}"
                                        Classes="section-title"
@@ -124,7 +124,7 @@ See LICENSE in the project root for full license text.
                         </StackPanel>
                     </Border>
 
-                    <Border Classes="form-container">
+                    <Border Classes="form-section">
                         <StackPanel Spacing="18">
                             <StackPanel Spacing="4">
                                 <TextBlock Text="{loc:Loc Settings_Data_Title}"
@@ -146,34 +146,31 @@ See LICENSE in the project root for full license text.
                                     </StackPanel>
                                 </Button>
 
-                                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                         Command="{Binding Data.PickImportCommand}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="Upload"
                                                     Size="16"
-                                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                                     VerticalAlignment="Center" />
                                         <TextBlock Text="{loc:Loc Settings_Data_Import}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
 
-                                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                         Command="{Binding Data.CheckIntegrityCommand}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="ShieldCheck"
                                                     Size="16"
-                                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                                     VerticalAlignment="Center" />
                                         <TextBlock Text="{loc:Loc Settings_Data_CheckIntegrity}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
 
-                                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                         Command="{Binding Data.OpenBackupsFolderCommand}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <LucideIcon Kind="FolderOpen"
                                                     Size="16"
-                                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                                     VerticalAlignment="Center" />
                                         <TextBlock Text="{loc:Loc Settings_Data_OpenBackupsFolder}" VerticalAlignment="Center" />
                                     </StackPanel>
@@ -194,7 +191,7 @@ See LICENSE in the project root for full license text.
                                                Classes="form-hint"
                                                TextWrapping="Wrap" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                                 Content="{loc:Loc Common_Cancel}"
                                                 Command="{Binding Data.CancelImportCommand}" />
                                         <Button Classes="Danger"
@@ -226,7 +223,7 @@ See LICENSE in the project root for full license text.
                                 </ItemsControl>
 
                                 <WrapPanel ItemSpacing="12" LineSpacing="12">
-                                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                             Content="{loc:Loc Settings_Data_QuarantineOrphans}"
                                             IsVisible="{Binding Data.HasOrphanFiles}"
                                             Command="{Binding Data.QuarantineOrphansCommand}" />
@@ -239,7 +236,7 @@ See LICENSE in the project root for full license text.
                         </StackPanel>
                     </Border>
 
-                    <Border Classes="form-container">
+                    <Border Classes="form-section">
                         <StackPanel Spacing="18">
                             <StackPanel Spacing="4">
                                 <TextBlock Text="{loc:Loc Settings_Reset_Title}"
@@ -256,7 +253,6 @@ See LICENSE in the project root for full license text.
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <LucideIcon Kind="RotateCcw"
                                                 Size="16"
-                                                Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                                 VerticalAlignment="Center" />
                                     <TextBlock Text="{loc:Loc Settings_Reset_Button}" VerticalAlignment="Center" />
                                 </StackPanel>
@@ -273,7 +269,7 @@ See LICENSE in the project root for full license text.
                                                TextWrapping="Wrap"
                                                Foreground="{DynamicResource FormLabelForegroundBrush}" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                                 Content="{loc:Loc Common_Cancel}"
                                                 Command="{Binding Data.CancelResetCommand}" />
                                         <Button Classes="Danger"
@@ -294,7 +290,7 @@ See LICENSE in the project root for full license text.
                                                TextWrapping="Wrap"
                                                Foreground="{DynamicResource FormLabelForegroundBrush}" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                                 Content="{loc:Loc Common_Cancel}"
                                                 Command="{Binding Data.CancelResetCommand}" />
                                         <Button Theme="{DynamicResource SolidButton}" Classes="Danger"
@@ -306,7 +302,7 @@ See LICENSE in the project root for full license text.
                         </StackPanel>
                     </Border>
 
-                    <Border Classes="form-container">
+                    <Border Classes="form-section">
                         <StackPanel Spacing="18">
                             <TextBlock Text="{loc:Loc Settings_ReportSectionTitle}"
                                        Classes="section-title"
@@ -347,7 +343,7 @@ See LICENSE in the project root for full license text.
                 Classes="surface-chip"
                 Padding="10 6">
             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Updater.InstalledVersion}" FontSize="12" Opacity="0.7" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                <TextBlock Text="{Binding Updater.InstalledVersion}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}"/>
                 <Button Classes="pagination-btn"
                         Width="28"
                         Height="28"

@@ -14,27 +14,11 @@
              x:Class="Looma.Views.Views.Sections.Patterns.PatternsListView"
              x:DataType="vm:PatternsListViewModel">
 
-    <DockPanel Margin="32">
-
-        <Grid DockPanel.Dock="Top" Margin="0 0 0 24">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="2*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <TextBox Grid.Column="1"
-                    
-                     Text="{Binding SearchQuery}"
-                     PlaceholderText="{loc:Loc Patterns_SearchPlaceholder}"
-                     VerticalContentAlignment="Center" />
-        </Grid>
+    <DockPanel Margin="32 32 32 16">
 
         <DockPanel DockPanel.Dock="Top"
-                   Margin="0 0 0 20"
+                   Margin="0 0 0 24"
                    HorizontalSpacing="20">
-            <TextBlock Text="{loc:Loc Patterns_Title}"
-                       Classes="page-title"
-                       VerticalAlignment="Center" />
             <Button DockPanel.Dock="Right"
                     Command="{Binding OpenAddFormCommand}"
                     Theme="{DynamicResource SolidButton}">
@@ -57,16 +41,18 @@
                     <TextBlock Text="{loc:Loc Patterns_CreateDesign}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
+            <TextBlock Text="{loc:Loc Patterns_Title}"
+                       Classes="page-title"
+                       VerticalAlignment="Center" />
         </DockPanel>
 
-        <userControls:PaginationControl
-            DockPanel.Dock="Bottom"
-            IsVisible="{Binding !IsListEmpty}"
-            PreviousPageCommand="{Binding PreviousPageCommand}"
-            NextPageCommand="{Binding NextPageCommand}"
-            HasPreviousPage="{Binding HasPreviousPage}"
-            HasNextPage="{Binding HasNextPage}"
-            PageInfo="{Binding PageInfo}" />
+        <Grid DockPanel.Dock="Top" Margin="0 0 0 20" ColumnDefinitions="3*,2*">
+            <TextBox
+                    
+                     Text="{Binding SearchQuery}"
+                     PlaceholderText="{loc:Loc Patterns_SearchPlaceholder}"
+                     VerticalContentAlignment="Center" />
+        </Grid>
 
         <Grid>
             <Border IsVisible="{Binding IsSourceListEmpty}"
@@ -94,7 +80,7 @@
             </Border>
 
             <ScrollViewer>
-                <ItemsControl ItemsSource="{Binding CurrentPageEntities}">
+                <ItemsControl ItemsSource="{Binding CurrentPageEntities}" Margin="0 0 0 56">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <WrapPanel Orientation="Horizontal" />
@@ -105,8 +91,8 @@
                             <Button Classes="card-button"
                                     Command="{Binding OpenDetailCommand}"
                                     HorizontalAlignment="Left">
-                                <Border Width="240"
-                                        Height="176"
+                                <Border Width="272"
+                                        Height="196"
                                         Margin="8"
                                         Padding="0"
                                         Classes="surface-card interactive-card">
@@ -120,11 +106,11 @@
                                                 <TextBlock Text="{Binding TypeDisplay}"
                                                            HorizontalAlignment="Left"
                                                            VerticalAlignment="Center"
-                                                           Margin="16 0"
-                                                           FontSize="12"
+                                                           Margin="10 0"
+                                                           FontSize="11"
                                                            FontWeight="SemiBold"
                                                            Foreground="{DynamicResource RibbonForegroundBrush}" />
-                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" Margin="0 0 12 0"
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" Margin="0 0 10 0"
                                                             VerticalAlignment="Center" IsVisible="{Binding IsDesigned}">
                                                     <LucideIcon Kind="Sparkles" Size="12" Foreground="{DynamicResource RibbonForegroundBrush}" />
                                                     <TextBlock Text="{loc:Loc Patterns_DesignedBadge}" FontSize="11" FontWeight="SemiBold"
@@ -146,7 +132,6 @@
                                                            Classes="card-subtitle"
                                                            IsVisible="{Binding HasUrl}"
                                                            FontSize="12"
-                                                           Opacity="0.6"
                                                            TextTrimming="CharacterEllipsis" />
                                             </StackPanel>
 
@@ -164,24 +149,45 @@
                                                                Classes="card-meta"
                                                                FontSize="11" />
                                                 </Border>
-                                                <Button Background="Transparent" Padding="6 2" Command="{Binding FollowCommand}"
-                                                        IsVisible="{Binding CanFollow}" ToolTip.Tip="{loc:Loc ProjectsDetail_FollowPattern}">
-                                                    <LucideIcon Kind="Play" Size="14" Foreground="{DynamicResource AccentBrush}" />
+                                                <Button Theme="{DynamicResource BorderlessButton}" Classes="Tertiary icon-btn"
+                                                        VerticalAlignment="Center"
+                                                        Command="{Binding FollowCommand}"
+                                                        IsVisible="{Binding CanFollow}"
+                                                        ToolTip.Tip="{loc:Loc ProjectsDetail_FollowPattern}"
+                                                        AutomationProperties.Name="{loc:Loc ProjectsDetail_FollowPattern}">
+                                                    <LucideIcon Kind="Play" Foreground="{DynamicResource PrimaryDarkBrush}" />
                                                 </Button>
                                             </StackPanel>
 
-                                            <StackPanel Grid.Row="2" Spacing="2">
-                                                <TextBlock Text="{loc:LocFormat Common_BeginValue, Value={Binding BeginDateDisplay}}"
-                                                           Classes="card-meta"
-                                                           IsVisible="{Binding HasBeginDate}"
-                                                           FontSize="11"
-                                                           Opacity="0.65" />
-                                                <TextBlock Text="{loc:LocFormat Common_EndValue, Value={Binding EndDateDisplay}}"
-                                                           Classes="card-meta"
-                                                           IsVisible="{Binding HasEndDate}"
-                                                           FontSize="11"
-                                                           Opacity="0.65" />
-                                            </StackPanel>
+                                            <!-- Dates sous un filet, comme les cartes projet ; masqué sans date -->
+                                            <Border Grid.Row="2"
+                                                    BorderBrush="{DynamicResource MetadataDividerBrush}"
+                                                    BorderThickness="0 1 0 0"
+                                                    Padding="0 10 0 0">
+                                                <Border.IsVisible>
+                                                    <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                                                        <Binding Path="HasBeginDate" />
+                                                        <Binding Path="HasEndDate" />
+                                                    </MultiBinding>
+                                                </Border.IsVisible>
+                                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                                    <LucideIcon Kind="CalendarDays"
+                                                                Size="14"
+                                                                VerticalAlignment="Top"
+                                                                Margin="0 1 0 0"
+                                                                Foreground="{DynamicResource CardMetadataForegroundBrush}" />
+                                                    <StackPanel Grid.Column="1" Spacing="2">
+                                                        <TextBlock Text="{loc:LocFormat Common_BeginValue, Value={Binding BeginDateDisplay}}"
+                                                                   Classes="card-meta"
+                                                                   IsVisible="{Binding HasBeginDate}"
+                                                                   FontSize="11" />
+                                                        <TextBlock Text="{loc:LocFormat Common_EndValue, Value={Binding EndDateDisplay}}"
+                                                                   Classes="card-meta"
+                                                                   IsVisible="{Binding HasEndDate}"
+                                                                   FontSize="11" />
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
                                         </Grid>
                                     </Grid>
                                 </Border>
@@ -190,6 +196,15 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </ScrollViewer>
+
+            <!-- pagination flottante au-dessus de la liste : ne prend aucune hauteur -->
+            <userControls:PaginationControl
+                IsVisible="{Binding !IsListEmpty}"
+                PreviousPageCommand="{Binding PreviousPageCommand}"
+                NextPageCommand="{Binding NextPageCommand}"
+                HasPreviousPage="{Binding HasPreviousPage}"
+                HasNextPage="{Binding HasNextPage}"
+                PageInfo="{Binding PageInfo}" />
         </Grid>
 
     </DockPanel>

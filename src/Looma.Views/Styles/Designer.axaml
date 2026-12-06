@@ -23,6 +23,20 @@
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
+    <!-- Numéro d'étape à la place de l'icône : l'ordre de saisie se lit d'un coup d'œil -->
+    <Style Selector="Border.section-icon.step > TextBlock">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource SectionTitleForegroundBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.sm-btn">
+        <Setter Property="Height" Value="{StaticResource ButtonSmallHeight}" />
+        <Setter Property="Padding" Value="{StaticResource ButtonSmallPadding}" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+
     <Style Selector="StackPanel.section-header">
         <Setter Property="Orientation" Value="Horizontal" />
         <Setter Property="Spacing" Value="12" />
@@ -119,10 +133,22 @@
     <Style Selector="Border.block.selected">
         <Setter Property="BorderBrush" Value="{DynamicResource FormControlFocusBorderBrush}" />
         <Setter Property="BorderThickness" Value="2" />
+        <!-- bordure interne : 1 px de plus pris sur la marge intérieure, le contenu ne bouge pas -->
+        <Setter Property="Padding" Value="3 1" />
+    </Style>
+    <!-- Boîte cliquable : la plus petite boîte cliquée reçoit les prochains blocs -->
+    <Style Selector="Border.block">
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Border.block StackPanel > :is(Control)">
+        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="Border.block.repeat">
         <Setter Property="Background" Value="{DynamicResource PrimaryLightBrush}" />
         <Setter Property="Padding" Value="8 6" />
+    </Style>
+    <Style Selector="Border.block.repeat.selected">
+        <Setter Property="Padding" Value="7 5" />
     </Style>
     <Style Selector="Border.block TextBox">
         <Setter Property="MinWidth" Value="36" />
@@ -149,6 +175,15 @@
         <Setter Property="Margin" Value="0 0 6 6" />
         <Setter Property="FontSize" Value="12" />
         <Setter Property="Background" Value="{DynamicResource SurfaceCardBackgroundBrush}" />
+    </Style>
+    <!-- Bordure visible : un point de la palette se lit comme un bouton, pas comme du texte -->
+    <Style Selector="Button.palette /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SurfaceCardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CancelButtonBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.palette:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="{DynamicResource FormControlFocusBorderBrush}" />
     </Style>
 
     <!-- Tuile d'ajout en pointillés (photo, partie) -->

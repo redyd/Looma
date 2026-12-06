@@ -12,30 +12,13 @@
              x:Class="Looma.Views.Views.Sections.Stocks.WoolListView"
              x:DataType="vm:WoolListViewModel">
 
-    <DockPanel Margin="32">
-
-        <!-- Barre de recherche centrée sur 2/3 de la largeur -->
-        <Grid DockPanel.Dock="Top" Margin="0 0 0 24">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="2*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <TextBox Grid.Column="1"
-                    
-                     Text="{Binding SearchQuery}"
-                     PlaceholderText="{loc:Loc Stocks_SearchPlaceholder}"
-                     VerticalContentAlignment="Center" />
-        </Grid>
+    <DockPanel Margin="32 32 32 16">
 
         <!-- Titre + bouton ajouter -->
         <DockPanel
             DockPanel.Dock="Top"
-            Margin="0 0 0 20"
+            Margin="0 0 0 24"
             HorizontalSpacing="20">
-            <TextBlock Text="{loc:Loc Stocks_Title}"
-                       Classes="page-title"
-                       VerticalAlignment="Center" />
             <Button DockPanel.Dock="Right"
                     Command="{Binding OpenAddFormCommand}"
                     Theme="{DynamicResource SolidButton}">
@@ -47,16 +30,18 @@
                     <TextBlock Text="{loc:Loc Stocks_AddWool}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
+            <TextBlock Text="{loc:Loc Stocks_Title}"
+                       Classes="page-title"
+                       VerticalAlignment="Center" />
         </DockPanel>
 
-        <userControls:PaginationControl
-            DockPanel.Dock="Bottom"
-            IsVisible="{Binding !IsListEmpty}"
-            PreviousPageCommand="{Binding PreviousPageCommand}"
-            NextPageCommand="{Binding NextPageCommand}"
-            HasPreviousPage="{Binding HasPreviousPage}"
-            HasNextPage="{Binding HasNextPage}"
-            PageInfo="{Binding PageInfo}" />
+        <Grid DockPanel.Dock="Top" Margin="0 0 0 20" ColumnDefinitions="3*,2*">
+            <TextBox
+                    
+                     Text="{Binding SearchQuery}"
+                     PlaceholderText="{loc:Loc Stocks_SearchPlaceholder}"
+                     VerticalContentAlignment="Center" />
+        </Grid>
 
         <!-- Grille de cartes -->
         <Grid>
@@ -85,7 +70,7 @@
             </Border>
 
             <ScrollViewer>
-                <ItemsControl ItemsSource="{Binding CurrentPageEntities}">
+                <ItemsControl ItemsSource="{Binding CurrentPageEntities}" Margin="0 0 0 56">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <WrapPanel Orientation="Horizontal" />
@@ -97,11 +82,43 @@
                                     Command="{ReflectionBinding OpenDetailCommand}"
                                     CommandParameter="{Binding}"
                                     Cursor="Hand">
-                                <Border Width="220"
+                                <!-- même taille que les cartes projet et patron ; poids et longueur calés en bas -->
+                                <Border Width="272"
+                                        Height="196"
                                         Margin="8"
-                                        Padding="16"
+                                        Padding="18"
                                         Classes="surface-card interactive-card">
-                                    <StackPanel Spacing="8">
+                                    <DockPanel>
+                                        <!-- Séparateur -->
+                                        <Border DockPanel.Dock="Bottom" BorderThickness="0 1 0 0" Padding="0 10 0 0"
+                                                BorderBrush="{DynamicResource MetadataDividerBrush}">
+                                        <!-- Poids et longueur -->
+                                        <Grid ColumnDefinitions="*,*">
+                                            <StackPanel Grid.Column="0" Spacing="2">
+                                                <TextBlock Text="{loc:Loc Common_Weight}" Classes="card-meta" FontSize="11" />
+                                                <StackPanel Orientation="Horizontal" Spacing="3">
+                                                    <TextBlock Text="{Binding Wool.StockWeight, StringFormat='{}{0:N0}'}"
+                                                               Classes="card-title"
+                                                               FontSize="16" FontWeight="SemiBold" />
+                                                    <TextBlock Text="g" Classes="card-meta" FontSize="11"
+                                                               VerticalAlignment="Bottom" Margin="0 0 0 1" />
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="1" Spacing="2">
+                                                <TextBlock Text="{loc:Loc Common_Length}" Classes="card-meta" FontSize="11" />
+                                                <StackPanel Orientation="Horizontal" Spacing="3">
+                                                    <TextBlock Text="{Binding Wool.StockLength, StringFormat='{}{0:N0}'}"
+                                                               Classes="card-title"
+                                                               FontSize="16" FontWeight="SemiBold" />
+                                                    <TextBlock Text="m" Classes="card-meta" FontSize="11"
+                                                               VerticalAlignment="Bottom" Margin="0 0 0 1" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                        </Border>
+
+                                        <StackPanel Spacing="10">
 
                                         <!-- Pastille couleur + nom -->
                                         <StackPanel Orientation="Horizontal" Spacing="8">
@@ -111,7 +128,8 @@
                                             <TextBlock Text="{Binding Wool.Name}"
                                                        Classes="card-title"
                                                        FontWeight="SemiBold"
-                                                       FontSize="14"
+                                                       FontSize="15"
+                                                       VerticalAlignment="Center"
                                                        TextTrimming="CharacterEllipsis" />
                                         </StackPanel>
 
@@ -119,66 +137,41 @@
                                         <TextBlock Text="{Binding Wool.Brand}"
                                                    Classes="card-subtitle"
                                                    FontSize="12"
-                                                   Opacity="0.6" />
+                                                   Margin="0 -6 0 0"
+                                                   TextTrimming="CharacterEllipsis" />
 
                                         <!-- Matière -->
                                         <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <Border Padding="6 2" CornerRadius="4"
-                                                    Background="{DynamicResource MetadataTagBackgroundBrush}"
-                                                    BorderBrush="{DynamicResource MetadataTagBorderBrush}"
-                                                    BorderThickness="1">
+                                            <Border Classes="surface-chip" Padding="8 3">
                                                 <TextBlock Text="{Binding Wool.Material}"
                                                            Classes="card-meta"
                                                            FontSize="11" />
                                             </Border>
-                                            <Border Padding="6 2" CornerRadius="4"
-                                                    Background="{DynamicResource MetadataTagBackgroundBrush}"
-                                                    BorderBrush="{DynamicResource MetadataTagBorderBrush}"
-                                                    BorderThickness="1">
+                                            <Border Classes="surface-chip" Padding="8 3">
                                                 <TextBlock Text="{Binding BatchQuantityDisplay}"
                                                            Classes="card-meta"
                                                            FontSize="11" />
                                             </Border>
                                         </StackPanel>
 
-                                        <!-- Séparateur -->
-                                        <Border Height="1"
-                                                Background="{DynamicResource MetadataDividerBrush}"
-                                                Opacity="0.5"
-                                                Margin="0 2 0 2" />
 
-                                        <!-- Poids et longeur -->
-                                        <Grid ColumnDefinitions="*,*">
-                                            <StackPanel Grid.Column="0" Spacing="2">
-                                                <TextBlock Text="{loc:Loc Common_Weight}" Classes="card-meta" FontSize="10" Opacity="0.5" />
-                                                <StackPanel Orientation="Horizontal" Spacing="3">
-                                                    <TextBlock Text="{Binding Wool.StockWeight, StringFormat='{}{0:N0}'}"
-                                                               Classes="card-title"
-                                                               FontSize="13" FontWeight="SemiBold" />
-                                                    <TextBlock Text="g" Classes="card-meta" FontSize="11" Opacity="0.5"
-                                                               VerticalAlignment="Bottom" Margin="0 0 0 1" />
-                                                </StackPanel>
-                                            </StackPanel>
-
-                                            <StackPanel Grid.Column="1" Spacing="2">
-                                                <TextBlock Text="{loc:Loc Common_Length}" Classes="card-meta" FontSize="10" Opacity="0.5" />
-                                                <StackPanel Orientation="Horizontal" Spacing="3">
-                                                    <TextBlock Text="{Binding Wool.StockLength, StringFormat='{}{0:N0}'}"
-                                                               Classes="card-title"
-                                                               FontSize="13" FontWeight="SemiBold" />
-                                                    <TextBlock Text="m" Classes="card-meta" FontSize="11" Opacity="0.5"
-                                                               VerticalAlignment="Bottom" Margin="0 0 0 1" />
-                                                </StackPanel>
-                                            </StackPanel>
-                                        </Grid>
-
-                                    </StackPanel>
+                                        </StackPanel>
+                                    </DockPanel>
                                 </Border>
                             </Button>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </ScrollViewer>
+
+            <!-- pagination flottante au-dessus de la liste : ne prend aucune hauteur -->
+            <userControls:PaginationControl
+                IsVisible="{Binding !IsListEmpty}"
+                PreviousPageCommand="{Binding PreviousPageCommand}"
+                NextPageCommand="{Binding NextPageCommand}"
+                HasPreviousPage="{Binding HasPreviousPage}"
+                HasNextPage="{Binding HasNextPage}"
+                PageInfo="{Binding PageInfo}" />
         </Grid>
 
     </DockPanel>

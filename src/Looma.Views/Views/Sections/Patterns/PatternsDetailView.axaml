@@ -35,8 +35,9 @@
                     />
                     <TextBlock
                         Text="{Binding Url}"
+                        IsVisible="{Binding Url, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                        TextTrimming="CharacterEllipsis"
                         FontSize="14"
-                        Opacity="0.5"
                         Foreground="{DynamicResource DetailSubtitleForegroundBrush}"
                         HorizontalAlignment="Center"
                     />
@@ -48,7 +49,7 @@
 
 
         <ScrollViewer>
-            <StackPanel Margin="32" Spacing="16">
+            <StackPanel Margin="32 24 32 32" Spacing="20" MaxWidth="1240">
 
                 <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
                     <Button
@@ -61,66 +62,87 @@
                             <TextBlock Text="{Binding DesignButtonText}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
-                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Command="{Binding FollowCommand}" IsVisible="{Binding CanFollow}">
+                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary" Command="{Binding FollowCommand}" IsVisible="{Binding CanFollow}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <LucideIcon Kind="Play" Size="16" VerticalAlignment="Center"
-                                        Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                            <LucideIcon Kind="Play" Size="16" VerticalAlignment="Center" />
                             <TextBlock Text="{loc:Loc ProjectsDetail_FollowPattern}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
-                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary" Command="{Binding ExportPdfCommand}" IsVisible="{Binding IsDesigned}">
+                    <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary" Command="{Binding ExportPdfCommand}" IsVisible="{Binding IsDesigned}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <LucideIcon Kind="FileDown" Size="16" VerticalAlignment="Center"
-                                        Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                            <LucideIcon Kind="FileDown" Size="16" VerticalAlignment="Center" />
                             <TextBlock Text="{loc:Loc Designer_ExportPdf}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                 </WrapPanel>
 
-                <controls:DetailInformations
-                    InfoTitle="{loc:Loc Common_Information}"
-                    InfoIconKind="BadgeInfo"
-                    Stats="{Binding DetailStats}"
-                    Infos="{Binding DetailInfos}"
-                />
-
-                <Grid ColumnDefinitions="*,16,*">
+                <Grid ColumnDefinitions="*,20,Auto">
 
                     <StackPanel Grid.Column="0" Spacing="16">
-                        <Border Classes="form-section" MinHeight="360">
-                            <Grid RowDefinitions="Auto,12,*,12,Auto">
+                        <Border Classes="form-section">
+                            <StackPanel Spacing="12">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock
+                                        Classes="section-title"
+                                        Text="{loc:Loc PatternsDetail_LinkedProjects}"
+                                        VerticalAlignment="Center"
+                                    />
+                                    <Border Classes="surface-chip" Padding="8 1" IsVisible="{Binding HasProjects}">
+                                        <TextBlock Text="{Binding Projects.Count}" FontSize="12" FontWeight="SemiBold" />
+                                    </Border>
+                                </StackPanel>
                                 <TextBlock
-                                    Grid.Row="0"
-                                    Classes="section-title"
-                                    Text="{loc:Loc Common_Note}"
+                                    Text="{loc:Loc Projects_NoProject}"
+                                    Classes="form-hint"
+                                    IsVisible="{Binding !HasProjects}"
                                 />
-                                <TextBox
-                                    Grid.Row="2"
-                                   
-                                    Text="{Binding Note, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                    PlaceholderText="{loc:Loc Common_NoNote}"
-                                    AcceptsReturn="True"
-                                    TextWrapping="Wrap"
-                                    Height="NaN"
-                                    MinHeight="240"
-                                    Padding="12 10"
-                                    VerticalAlignment="Stretch"
-                                    VerticalContentAlignment="Top"
-                                />
-                                <Button
-                                    Grid.Row="4"
-                                    Content="{loc:Loc Common_EditNote}"
-                                    Command="{Binding SaveNoteCommand}"
-                                    Theme="{DynamicResource SolidButton}"
-                                    HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center"
-                                />
-                            </Grid>
+                                <ItemsControl
+                                    ItemsSource="{Binding Projects}"
+                                    IsVisible="{Binding HasProjects}"
+                                >
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Spacing="8" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate
+                                            x:DataType="patterns:PatternProjectViewModel"
+                                        >
+                                            <Button
+                                                Classes="card-button"
+                                                Command="{Binding OpenCommand}"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Stretch"
+                                            >
+                                                <Border
+                                                    Padding="12 10"
+                                                    Classes="linked-row"
+                                                >
+                                                    <Grid
+                                                        ColumnDefinitions="*,Auto"
+                                                        ColumnSpacing="16"
+                                                    >
+                                                        <TextBlock
+                                                            Text="{Binding Name}"
+                                                            FontWeight="SemiBold"
+                                                            Foreground="{DynamicResource ListItemPrimaryForegroundBrush}"
+                                                            VerticalAlignment="Center"
+                                                        />
+                                                        <TextBlock
+                                                            Grid.Column="1"
+                                                            Text="{Binding StatusDisplay}"
+                                                            Foreground="{DynamicResource ListItemSecondaryForegroundBrush}"
+                                                            VerticalAlignment="Center"
+                                                        />
+                                                    </Grid>
+                                                </Border>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
                         </Border>
-
-                    </StackPanel>
-
-                    <StackPanel Grid.Column="2" Spacing="16">
 
                         <Border Classes="form-section">
                             <StackPanel Spacing="12">
@@ -173,7 +195,6 @@
                                                         Grid.Column="1"
                                                         Text="{Binding TypeDisplay}"
                                                         FontSize="13"
-                                                        Opacity="0.7"
                                                         Foreground="{DynamicResource ListItemSecondaryForegroundBrush}"
                                                         HorizontalAlignment="Center"
                                                         VerticalAlignment="Center"
@@ -182,7 +203,6 @@
                                                         Grid.Column="2"
                                                         Text="{Binding SizeDisplay}"
                                                         FontSize="13"
-                                                        Opacity="0.7"
                                                         Foreground="{DynamicResource ListItemSecondaryForegroundBrush}"
                                                         HorizontalAlignment="Center"
                                                         VerticalAlignment="Center"
@@ -192,7 +212,7 @@
                                                         Content="{loc:Loc Common_Open}"
                                                         Command="{Binding OpenCommand}"
                                                         IsEnabled="{Binding CanOpen}"
-                                                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                                         MinWidth="80"
                                                         VerticalAlignment="Center"
                                                     />
@@ -212,64 +232,33 @@
 
                         <Border Classes="form-section">
                             <StackPanel Spacing="12">
-                                <TextBlock
-                                    Classes="section-title"
-                                    Text="{loc:Loc PatternsDetail_LinkedProjects}"
+                                <TextBlock Classes="section-title" Text="{loc:Loc Common_Note}" />
+                                <TextBox
+                                    Text="{Binding Note, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    PlaceholderText="{loc:Loc Common_NoNote}"
+                                    AcceptsReturn="True"
+                                    TextWrapping="Wrap"
+                                    Height="NaN"
+                                    MinHeight="120"
+                                    Padding="12 10"
+                                    VerticalContentAlignment="Top"
                                 />
-                                <TextBlock
-                                    Text="{loc:Loc Projects_NoProject}"
-                                    Classes="form-hint"
-                                    IsVisible="{Binding !HasProjects}"
+                                <Button
+                                    Content="{loc:Loc Common_EditNote}"
+                                    Command="{Binding SaveNoteCommand}"
+                                    Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
+                                    HorizontalAlignment="Right"
                                 />
-                                <ItemsControl
-                                    ItemsSource="{Binding Projects}"
-                                    IsVisible="{Binding HasProjects}"
-                                >
-                                    <ItemsControl.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <StackPanel Spacing="8" />
-                                        </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate
-                                            x:DataType="patterns:PatternProjectViewModel"
-                                        >
-                                            <Button
-                                                Classes="card-button"
-                                                Command="{Binding OpenCommand}"
-                                                HorizontalAlignment="Stretch"
-                                                HorizontalContentAlignment="Stretch"
-                                            >
-                                                <Border
-                                                    Padding="12 10"
-                                                    Classes="linked-row"
-                                                >
-                                                    <Grid
-                                                        ColumnDefinitions="*,Auto"
-                                                        ColumnSpacing="16"
-                                                    >
-                                                        <TextBlock
-                                                            Text="{Binding Name}"
-                                                            FontWeight="SemiBold"
-                                                            Foreground="{DynamicResource ListItemPrimaryForegroundBrush}"
-                                                            VerticalAlignment="Center"
-                                                        />
-                                                        <TextBlock
-                                                            Grid.Column="1"
-                                                            Text="{Binding StatusDisplay}"
-                                                            Foreground="{DynamicResource ListItemSecondaryForegroundBrush}"
-                                                            VerticalAlignment="Center"
-                                                            Opacity="0.75"
-                                                        />
-                                                    </Grid>
-                                                </Border>
-                                            </Button>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
                             </StackPanel>
                         </Border>
+                    </StackPanel>
 
+                    <StackPanel Grid.Column="2" Width="340">
+    <controls:DetailInformations
+                        InfoTitle="{loc:Loc Common_Information}"
+                        InfoIconKind="BadgeInfo"
+                        Infos="{Binding DetailInfos}"
+                    />
                     </StackPanel>
 
                 </Grid>

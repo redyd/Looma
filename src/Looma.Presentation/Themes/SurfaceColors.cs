@@ -32,4 +32,5 @@ public class SurfaceColors
     public string? EmptyStateTitleForegroundBrush { get; set; }
     public string? AlertErrorBackgroundBrush { get; set; }
     public string? AlertErrorBorderBrush { get; set; }
+    public string? OverlayScrimBrush { get; set; }
 }

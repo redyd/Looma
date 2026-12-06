@@ -62,7 +62,7 @@ See LICENSE in the project root for full license text.
                     </Border>
 
                     <StackPanel Classes="form-actions">
-                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                 Content="{loc:Loc Common_Cancel}"
                                 Command="{Binding CancelCommand}" />
                         <Button Theme="{DynamicResource SolidButton}"

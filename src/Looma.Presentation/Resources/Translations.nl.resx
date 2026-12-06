@@ -695,9 +695,6 @@
   <data name="PatternsDetail_Title" xml:space="preserve">
     <value>Patroondetail</value>
   </data>
-  <data name="PatternsDetail_LinkedProjectsCount" xml:space="preserve">
-    <value>Aantal gekoppelde projecten</value>
-  </data>
   <data name="Projects_NoPattern" xml:space="preserve">
     <value>Geen patroon</value>
   </data>
@@ -1826,6 +1823,9 @@
   <data name="Designer_Section_Parts" xml:space="preserve">
     <value>Delen</value>
   </data>
+  <data name="Designer_Parts_Hint" xml:space="preserve">
+    <value>Eén deel per stuk van het patroon (lijf, mouw…), toer voor toer beschreven. Blokken: klik op de steken. Tekst: typ de notatie.</value>
+  </data>
   <data name="Designer_AddPart" xml:space="preserve">
     <value>Deel toevoegen</value>
   </data>
@@ -2080,6 +2080,9 @@
   </data>
   <data name="Designer_Pdf_FileType" xml:space="preserve">
     <value>PDF-document</value>
+  </data>
+  <data name="Designer_Pdf_Watermark" xml:space="preserve">
+    <value>Gemaakt met Looma</value>
   </data>
   <data name="Designer_Notifications_PdfExported" xml:space="preserve">
     <value>Blad geëxporteerd: {0}</value>

@@ -21,11 +21,22 @@
             <Setter Property="CornerRadius" Value="8" />
             <Setter Property="BorderThickness" Value="3 0 0 0" />
             <Setter Property="BorderBrush" Value="Transparent" />
-            <Setter Property="Opacity" Value="0.55" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Opacity" Value="0.7" />
             <Setter Property="Cursor" Value="Hand" />
         </Style>
         <Style Selector="Border.follow-row:pointerover">
-            <Setter Property="Opacity" Value="0.85" />
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="Background" Value="{DynamicResource BackgroundHoverBrush}" />
+        </Style>
+        <Style Selector="ProgressBar.follow-progress">
+            <Setter Property="Height" Value="6" />
+            <Setter Property="MinHeight" Value="6" />
+            <Setter Property="MaxWidth" Value="360" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="CornerRadius" Value="{StaticResource PillCornerRadius}" />
+            <Setter Property="Foreground" Value="{DynamicResource TabSelectedIconForegroundBrush}" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceChipBackgroundBrush}" />
         </Style>
         <Style Selector="Border.follow-row.current">
             <Setter Property="Opacity" Value="1" />
@@ -67,26 +78,19 @@
             <!-- Barre : précédent · position + rang courant · suivant -->
             <Border DockPanel.Dock="Top" Classes="form-section" Padding="16" Margin="0 0 0 16">
                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
-                    <Button Theme="{DynamicResource OutlineButton}" Classes="Large" Command="{Binding PreviousCommand}">
-                        <StackPanel Classes="icon-text">
-                            <LucideIcon Kind="ChevronLeft" Size="18" />
-                            <TextBlock Text="{loc:Loc Follow_Previous}" />
-                        </StackPanel>
-                    </Button>
-                    <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="4">
+                    <Button Theme="{DynamicResource OutlineButton}" Classes="Large Tertiary secondary" VerticalAlignment="Center"
+                            Command="{Binding PreviousCommand}" Content="{loc:Loc Follow_Previous}" />
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Spacing="8">
                         <Border Classes="surface-chip" HorizontalAlignment="Center" Padding="10 2">
                             <TextBlock Text="{Binding PositionText}" Classes="caption" FontWeight="Medium" />
                         </Border>
                         <TextBlock Text="{Binding CurrentText}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap"
                                    TextAlignment="Center" HorizontalAlignment="Center"
                                    Foreground="{DynamicResource TextPrimaryBrush}" Classes.error="{Binding IsCurrentError}" />
+                        <ProgressBar Classes="follow-progress" Minimum="0" Maximum="{Binding Total}" Value="{Binding Current}" />
                     </StackPanel>
-                    <Button Grid.Column="2" Theme="{DynamicResource SolidButton}" Classes="Large" Command="{Binding NextCommand}">
-                        <StackPanel Classes="icon-text">
-                            <TextBlock Text="{loc:Loc Follow_Next}" />
-                            <LucideIcon Kind="ChevronRight" Size="18" />
-                        </StackPanel>
-                    </Button>
+                    <Button Grid.Column="2" Theme="{DynamicResource SolidButton}" Classes="Large" VerticalAlignment="Center"
+                            Command="{Binding NextCommand}" Content="{loc:Loc Follow_Next}" />
                 </Grid>
             </Border>
 
@@ -97,7 +101,7 @@
 
             <Grid ColumnDefinitions="3*,20,2*">
                 <!-- Diagramme, rang courant mis en évidence -->
-                <Border Classes="form-section" Padding="16">
+                <Border Classes="form-section" Padding="16" VerticalAlignment="Top">
                     <chart:PatternChartView Model="{Binding Chart}" Technique="{Binding Technique}" FocusRow="{Binding Current}" />
                 </Border>
 
@@ -110,7 +114,7 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="vm:FollowRowViewModel">
                                         <Border Classes="follow-row" Classes.current="{Binding IsCurrent}"
-                                                Background="Transparent" Tapped="OnRowTapped">
+                                                Tapped="OnRowTapped">
                                             <StackPanel Spacing="2">
                                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                                     <Ellipse Width="9" Height="9" VerticalAlignment="Center" IsVisible="{Binding HasDot}"

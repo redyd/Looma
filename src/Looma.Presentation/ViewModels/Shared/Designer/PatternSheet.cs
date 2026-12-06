@@ -29,8 +29,8 @@ public sealed record SheetImages(IReadOnlyList<string> Paths, bool Cover = false
 
 public sealed record SheetChart(string Name, string? Dimensions, string? Note, ChartModel Model, PatternType Technique) : SheetBlock;
 
-/// <summary>Contenu de la fiche patron (spec §7), mis en page A4 par la vue (aperçu et PDF).</summary>
-public sealed record SheetDocument(string Title, IReadOnlyList<SheetBlock> Blocks);
+/// <summary>Contenu de la fiche patron (spec §7), mis en page A4 par la vue (PDF) ; <see cref="Watermark"/> en pied de chaque page.</summary>
+public sealed record SheetDocument(string Title, IReadOnlyList<SheetBlock> Blocks, string? Watermark = null);
 
 /// <summary>Construit la fiche à partir du patron conçu : textes traduits, rangs aux conventions, schémas choisis.</summary>
 public static class PatternSheetBuilder
@@ -121,7 +121,7 @@ public static class PatternSheetBuilder
         }
 
         if (photos.Count > 1) blocks.Add(new SheetImages(photos.Skip(1).ToList()));
-        return new SheetDocument(title, blocks);
+        return new SheetDocument(title, blocks, T["Designer_Pdf_Watermark"]);
     }
 
     /// <summary>Ligne de départ puis « ● Rg 2 (A) : *1 ms, 1 aug ms* 6 fois (18 m.) », note en italique dessous.</summary>

@@ -14,7 +14,7 @@ namespace Looma.Presentation.ViewModels.Shared.Designer;
 /// <summary>
 /// Saisie d'un rang par blocs (mode simple). Le texte du rang reste la source de vérité : les blocs le relisent
 /// et le réécrivent. Insertion : rien de sélectionné → fin du rang ; répétition sélectionnée → dedans ;
-/// bloc sélectionné → juste après lui.
+/// bloc sélectionné → juste après lui. La plus petite boîte cliquée gagne ; la boîte du rang revient au rang.
 /// </summary>
 public sealed partial class RowBlocksViewModel : ViewModelBase
 {
@@ -53,7 +53,7 @@ public sealed partial class RowBlocksViewModel : ViewModelBase
         }
         entries.Add(new PaletteEntry(Translation["Designer_Block_Repeat"], null, new RelayCommand(() => InsertItem(new RepeatItem([], 2)))));
         entries.Add(new PaletteEntry(Translation["Designer_Block_Text"], null, new RelayCommand(() => InsertItem(new NoteItem(string.Empty)))));
-        entries.Add(new PaletteEntry(Translation["Designer_Block_EndOfRow"], Translation["Designer_Block_EndOfRowTip"], new RelayCommand(() => Select([]))));
+        entries.Add(new PaletteEntry(Translation["Designer_Block_EndOfRow"], Translation["Designer_Block_EndOfRowTip"], SelectRowCommand));
         return entries;
     }
 
@@ -100,9 +100,13 @@ public sealed partial class RowBlocksViewModel : ViewModelBase
     internal void Select(IReadOnlyList<int> path)
     {
         Selection = path;
-        foreach (var block in Walk(Blocks)) block.IsSelected = block.Path.SequenceEqual(path);
+        MarkSelection();
         _row.Activate();
     }
+
+    /// <summary>Clic sur la boîte du rang : on sort des répétitions, la suite s'ajoute en fin de rang.</summary>
+    [RelayCommand]
+    private void SelectRow() => Select([]);
 
     /// <summary>Texte illisible : on repart d'un rang vide.</summary>
     [RelayCommand]
@@ -121,7 +125,12 @@ public sealed partial class RowBlocksViewModel : ViewModelBase
     {
         Blocks.Clear();
         foreach (var block in Build(_items, [])) Blocks.Add(block);
-        foreach (var block in Walk(Blocks)) block.IsSelected = block.Path.SequenceEqual(Selection) && Selection.Count > 0;
+        MarkSelection();
+    }
+
+    private void MarkSelection()
+    {
+        foreach (var block in Walk(Blocks)) block.IsSelected = Selection.Count > 0 && block.Path.SequenceEqual(Selection);
     }
 
     private IEnumerable<BlockViewModel> Build(IReadOnlyList<NotationItem> items, IReadOnlyList<int> parent) =>

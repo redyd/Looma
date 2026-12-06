@@ -38,7 +38,7 @@ public static class SheetPainter
 
         void NewPage()
         {
-            if (canvas is not null) pages.Add(recorder.EndRecording());
+            if (canvas is not null) EndPage();
             canvas = recorder.BeginRecording(SKRect.Create(PageWidth, PageHeight));
             y = Margin;
         }
@@ -165,8 +165,22 @@ public static class SheetPainter
                     break;
             }
         }
-        pages.Add(recorder.EndRecording());
+        EndPage();
         return pages;
+
+        // filigrane discret centré dans la marge du bas, puis page close
+        void EndPage()
+        {
+            if (doc.Watermark is { Length: > 0 } mark)
+            {
+                var run = new SheetRun(mark, Tone: SheetTone.Muted);
+                var footY = Bottom + 16;
+                using var p = new SKPaint();
+                p.IsAntialias = true;
+                DrawLine(canvas, palette, [run], (PageWidth - Measure(run, 7)) / 2, ref footY, 7, p);
+            }
+            pages.Add(recorder.EndRecording());
+        }
     }
 
     /// <summary>Écrit la fiche en PDF vectoriel.</summary>

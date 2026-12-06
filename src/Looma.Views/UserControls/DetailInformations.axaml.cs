@@ -62,6 +62,14 @@ public partial class DetailInformations : UserControl
     public DetailInformations()
     {
         InitializeComponent();
+        Classes.Set("no-stats", true);
+    }
+
+    // sans statistiques, la carte d'informations prend toute la largeur (styles « no-stats » de la vue)
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == StatsProperty) Classes.Set("no-stats", Stats is not { Count: > 0 });
     }
 
     private void OnInfoLinkClicked(object? sender, RoutedEventArgs e)

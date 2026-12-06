@@ -21,7 +21,7 @@
         <Border DockPanel.Dock="Bottom" Classes="form-footer">
             <Panel Width="900" HorizontalAlignment="Center">
         <StackPanel Classes="form-actions">
-            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                     Content="{loc:Loc Common_Cancel}"
                     Command="{Binding CancelCommand}" />
             <Button Theme="{DynamicResource SolidButton}"
@@ -151,7 +151,7 @@
                                                 <Button Grid.Column="3"
                                                         Content="{loc:Loc Common_Remove}"
                                                         Command="{Binding RemoveCommand}"
-                                                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                                        Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                                         VerticalAlignment="Center" />
                                             </Grid>
                                         </Border>
@@ -183,7 +183,7 @@
                                                         <Button Grid.Column="2"
                                                                 Content="{loc:Loc Common_Remove}"
                                                                 Command="{Binding RemoveCommand}"
-                                                                Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                                                Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                                                 VerticalAlignment="Center" />
                                                     </Grid>
                                                     <TextBlock Text="{Binding SelectedFileName}"
@@ -232,7 +232,7 @@
                                     <Button Grid.Column="1"
                                             Content="{loc:Loc Common_Remove}"
                                             Command="{Binding ClearPatternCommand}"
-                                            Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                            Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                             Padding="10 4" />
                                 </Grid>
                                 <ItemsControl ItemsSource="{Binding SelectedPatterns}">
@@ -251,25 +251,21 @@
                                                                Text="{Binding TypeDisplay}"
                                                                FontSize="13"
                                                                Foreground="{DynamicResource PatternPreviewSecondaryForegroundBrush}"
-                                                               Opacity="0.8"
                                                                VerticalAlignment="Center" />
                                                     <TextBlock Grid.Column="2"
                                                                Text="{Binding OriginDisplay}"
                                                                FontSize="13"
                                                                Foreground="{DynamicResource PatternPreviewSecondaryForegroundBrush}"
-                                                               Opacity="0.8"
                                                                VerticalAlignment="Center" />
                                                     <TextBlock Grid.Column="3"
                                                                Text="{Binding BeginDateDisplay}"
                                                                FontSize="13"
                                                                Foreground="{DynamicResource PatternPreviewMetadataForegroundBrush}"
-                                                               Opacity="0.7"
                                                                VerticalAlignment="Center" />
                                                     <TextBlock Grid.Column="4"
                                                                Text="{Binding EndDateDisplay}"
                                                                FontSize="13"
                                                                Foreground="{DynamicResource PatternPreviewMetadataForegroundBrush}"
-                                                               Opacity="0.7"
                                                                VerticalAlignment="Center" />
                                                 </Grid>
                                             </Border>
@@ -310,25 +306,21 @@
                                                                    Text="{Binding TypeDisplay}"
                                                                    FontSize="13"
                                                                    Foreground="{DynamicResource PatternPreviewSecondaryForegroundBrush}"
-                                                                   Opacity="0.8"
                                                                    VerticalAlignment="Center" />
                                                         <TextBlock Grid.Column="2"
                                                                    Text="{Binding OriginDisplay}"
                                                                    FontSize="13"
                                                                    Foreground="{DynamicResource PatternPreviewSecondaryForegroundBrush}"
-                                                                   Opacity="0.8"
                                                                    VerticalAlignment="Center" />
                                                         <TextBlock Grid.Column="3"
                                                                    Text="{Binding BeginDateDisplay}"
                                                                    FontSize="13"
                                                                    Foreground="{DynamicResource PatternPreviewMetadataForegroundBrush}"
-                                                                   Opacity="0.7"
                                                                    VerticalAlignment="Center" />
                                                         <TextBlock Grid.Column="4"
                                                                    Text="{Binding EndDateDisplay}"
                                                                    FontSize="13"
                                                                    Foreground="{DynamicResource PatternPreviewMetadataForegroundBrush}"
-                                                                   Opacity="0.7"
                                                                    VerticalAlignment="Center" />
                                                     </Grid>
                                                 </Border>
@@ -392,21 +384,18 @@
                                                                    Text="{Binding Wool.Brand}"
                                                                    FontSize="13"
                                                                    Foreground="{DynamicResource ProjectWoolMetadataForegroundBrush}"
-                                                                   Opacity="0.8"
                                                                    VerticalAlignment="Center"
                                                                    TextTrimming="CharacterEllipsis" />
                                                         <TextBlock Grid.Column="3"
                                                                    Text="{Binding Wool.Material}"
                                                                    FontSize="13"
                                                                    Foreground="{DynamicResource ProjectWoolMetadataForegroundBrush}"
-                                                                   Opacity="0.8"
                                                                    VerticalAlignment="Center"
                                                                    TextTrimming="CharacterEllipsis" />
                                                         <TextBlock Grid.Column="4"
                                                                    Text="{Binding StockDisplay}"
                                                                    FontSize="13"
                                                                    Foreground="{DynamicResource ProjectWoolMetadataForegroundBrush}"
-                                                                   Opacity="0.7"
                                                                    VerticalAlignment="Center" />
                                                     </Grid>
                                                 </Border>
@@ -454,21 +443,18 @@
                                                                    Text="{Binding Wool.Brand}"
                                                                    FontSize="13"
                                                                    Foreground="{DynamicResource ProjectWoolMetadataForegroundBrush}"
-                                                                   Opacity="0.8"
                                                                    VerticalAlignment="Center"
                                                                    TextTrimming="CharacterEllipsis" />
                                                         <TextBlock Grid.Column="3"
                                                                    Text="{Binding Wool.Material}"
                                                                    FontSize="13"
                                                                    Foreground="{DynamicResource ProjectWoolMetadataForegroundBrush}"
-                                                                   Opacity="0.8"
                                                                    VerticalAlignment="Center"
                                                                    TextTrimming="CharacterEllipsis" />
                                                         <TextBlock Grid.Column="4"
                                                                    Text="{Binding StockDisplay}"
                                                                    FontSize="13"
                                                                    Foreground="{DynamicResource ProjectWoolMetadataForegroundBrush}"
-                                                                   Opacity="0.7"
                                                                    VerticalAlignment="Center" />
                                                     </Grid>
                                                 </Border>

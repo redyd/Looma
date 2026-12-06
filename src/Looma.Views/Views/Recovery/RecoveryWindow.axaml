@@ -54,10 +54,10 @@
                         <Button Theme="{DynamicResource SolidButton}"
                                 Content="{loc:Loc Recovery_RestoreBackup}"
                                 Command="{Binding RestoreSelectedBackupCommand}" />
-                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                 Content="{loc:Loc Recovery_ImportArchive}"
                                 Command="{Binding ImportArchiveCommand}" />
-                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                        <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                 Content="{loc:Loc Settings_Data_OpenBackupsFolder}"
                                 Command="{Binding OpenBackupsFolderCommand}" />
                     </StackPanel>
@@ -82,7 +82,7 @@
                            Foreground="{DynamicResource WarningTextForegroundBrush}" />
             </Border>
 
-            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                     HorizontalAlignment="Right"
                     Content="{loc:Loc Recovery_Quit}"
                     Command="{Binding QuitCommand}" />

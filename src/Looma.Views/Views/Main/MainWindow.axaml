@@ -20,73 +20,114 @@
 
         <TabControl
             SelectedIndex="{Binding SelectedTabIndex}"
-            TabStripPlacement="Top"
-            Margin="20 16 20 0">
-
+            TabStripPlacement="Left"
+            Padding="0"
+            Margin="0">
             <TabControl.ItemContainerTheme>
                 <ControlTheme TargetType="TabItem" />
             </TabControl.ItemContainerTheme>
-
+            <!-- Barre latérale : marque en haut, sections, réglages en bas -->
+            <TabControl.Template>
+                <ControlTemplate TargetType="TabControl">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Border Classes="sidebar">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Top"
+                                            Orientation="Horizontal"
+                                            Spacing="10"
+                                            Margin="10 0 0 28">
+                                    <Image Source="avares://Looma.App/Assets/logo.png"
+                                           Width="28"
+                                           Height="28" />
+                                    <TextBlock Classes="sidebar-brand" Text="Looma" />
+                                </StackPanel>
+                                <ItemsPresenter Name="PART_ItemsPresenter"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            </DockPanel>
+                        </Border>
+                        <ContentPresenter Grid.Column="1"
+                                          Name="PART_SelectedContentHost"
+                                          Content="{TemplateBinding SelectedContent}"
+                                          ContentTemplate="{TemplateBinding SelectedContentTemplate}"
+                                          Margin="{TemplateBinding Padding}" />
+                    </Grid>
+                </ControlTemplate>
+            </TabControl.Template>
             <TabControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <Grid ColumnDefinitions="*,*,*,Auto,Auto,Auto" />
+                    <DockPanel LastChildFill="False" />
                 </ItemsPanelTemplate>
             </TabControl.ItemsPanel>
-
-            <TabItem Classes="main-tab"
-                     Grid.Column="0"
-                     Header="{loc:Loc Navigation_Projects}">
+            <TabItem Classes="nav-item"
+                     DockPanel.Dock="Top"
+                     AutomationProperties.Name="{loc:Loc Navigation_Projects}">
+                <TabItem.Header>
+                    <StackPanel Classes="nav-label">
+                        <LucideIcon Kind="FolderKanban" />
+                        <TextBlock Text="{loc:Loc Navigation_Projects}" />
+                    </StackPanel>
+                </TabItem.Header>
                 <ContentControl Content="{Binding ProjectsSection.CurrentPage}" />
             </TabItem>
-
-            <TabItem Classes="main-tab"
-                     Grid.Column="1"
-                     Header="{loc:Loc Navigation_Stocks}">
+            <TabItem Classes="nav-item"
+                     DockPanel.Dock="Top"
+                     AutomationProperties.Name="{loc:Loc Navigation_Stocks}">
+                <TabItem.Header>
+                    <StackPanel Classes="nav-label">
+                        <LucideIcon Kind="Spool" />
+                        <TextBlock Text="{loc:Loc Navigation_Stocks}" />
+                    </StackPanel>
+                </TabItem.Header>
                 <ContentControl Content="{Binding StocksSection.CurrentPage}" />
             </TabItem>
-
-            <TabItem Classes="main-tab"
-                     Grid.Column="2"
-                     Header="{loc:Loc Navigation_Patterns}">
+            <TabItem Classes="nav-item"
+                     DockPanel.Dock="Top"
+                     AutomationProperties.Name="{loc:Loc Navigation_Patterns}">
+                <TabItem.Header>
+                    <StackPanel Classes="nav-label">
+                        <LucideIcon Kind="BookOpen" />
+                        <TextBlock Text="{loc:Loc Navigation_Patterns}" />
+                    </StackPanel>
+                </TabItem.Header>
                 <ContentControl Content="{Binding PatternsSection.CurrentPage}" />
             </TabItem>
-
-            <TabItem Classes="icon-tab"
-                     Grid.Column="3"
-                     Margin="18 0 4 0"
-                     ToolTip.Tip="{loc:Loc Navigation_Documents}">
+            <TabItem Classes="nav-item"
+                     DockPanel.Dock="Top"
+                     AutomationProperties.Name="{loc:Loc Navigation_Documents}">
                 <TabItem.Header>
-                    <LucideIcon Kind="Files"
-                                Size="18" />
+                    <StackPanel Classes="nav-label">
+                        <LucideIcon Kind="Files" />
+                        <TextBlock Text="{loc:Loc Navigation_Documents}" />
+                    </StackPanel>
                 </TabItem.Header>
                 <ContentControl Content="{Binding DocumentsSection.CurrentPage}" />
             </TabItem>
-
-            <TabItem Classes="icon-tab"
-                     Grid.Column="4"
-                     Margin="0 0 4 0"
-                     ToolTip.Tip="{loc:Loc Navigation_Statistics}">
+            <TabItem Classes="nav-item"
+                     DockPanel.Dock="Top"
+                     AutomationProperties.Name="{loc:Loc Navigation_Statistics}">
                 <TabItem.Header>
-                    <LucideIcon Kind="ChartNoAxesCombined"
-                                Size="18" />
+                    <StackPanel Classes="nav-label">
+                        <LucideIcon Kind="ChartNoAxesCombined" />
+                        <TextBlock Text="{loc:Loc Navigation_Statistics}" />
+                    </StackPanel>
                 </TabItem.Header>
                 <ContentControl Content="{Binding StatisticsSection.CurrentPage}" />
             </TabItem>
-
-            <TabItem Classes="icon-tab"
-                     Grid.Column="5"
-                     ToolTip.Tip="{loc:Loc Navigation_Settings}">
+            <TabItem Classes="nav-item"
+                     DockPanel.Dock="Bottom"
+                     AutomationProperties.Name="{loc:Loc Navigation_Settings}">
                 <TabItem.Header>
-                    <LucideIcon Kind="Settings"
-                                Size="18" />
+                    <StackPanel Classes="nav-label">
+                        <LucideIcon Kind="Settings" />
+                        <TextBlock Text="{loc:Loc Navigation_Settings}" />
+                    </StackPanel>
                 </TabItem.Header>
                 <ContentControl Content="{Binding SettingsSection.CurrentPage}" />
             </TabItem>
-
         </TabControl>
 
         <Border IsVisible="{Binding IsUpdatePromptVisible}"
-                Background="#80000000"
+                Background="{DynamicResource OverlayScrimBrush}"
                 ZIndex="80">
             <Border Classes="surface-card"
                     Width="560"
@@ -122,7 +163,7 @@
                                      IsVisible="{Binding HasDownloadProgress}" />
                         <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
                             <Button Grid.Column="1"
-                                    Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                    Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                     Command="{Binding CloseUpdatePromptCommand}"
                                     IsEnabled="{Binding CanCloseUpdatePrompt}">
                                 <TextBlock Text="{loc:Loc Update_Later}" />
@@ -145,7 +186,7 @@
         </Border>
 
         <Border IsVisible="{Binding IsReleaseNotesVisible}"
-                Background="#80000000"
+                Background="{DynamicResource OverlayScrimBrush}"
                 ZIndex="80">
             <Border Classes="surface-card"
                     Width="620"
@@ -220,8 +261,7 @@
                                         Command="{Binding DismissCommand}"
                                         VerticalAlignment="Top">
                                     <LucideIcon Kind="X"
-                                                Size="14"
-                                                Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                                Size="14" />
                                 </Button>
                             </Grid>
                         </Border>

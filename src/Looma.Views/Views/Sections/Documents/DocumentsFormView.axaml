@@ -17,7 +17,7 @@
         <Border DockPanel.Dock="Bottom" Classes="form-footer">
             <Panel Width="780" HorizontalAlignment="Center">
         <StackPanel Classes="form-actions">
-            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                     Content="{loc:Loc Common_Cancel}"
                     Command="{Binding CancelCommand}" />
             <Button Theme="{DynamicResource SolidButton}"

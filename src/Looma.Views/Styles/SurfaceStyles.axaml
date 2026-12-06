@@ -11,8 +11,29 @@
         <Setter Property="Background" Value="{DynamicResource SurfaceCardBackgroundBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SurfaceCardBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="12" />
-        <Setter Property="BoxShadow" Value="0 2 12 0 #10000000" />
+        <Setter Property="CornerRadius" Value="{StaticResource CardCornerRadius}" />
+        <Setter Property="BoxShadow" Value="{StaticResource ShadowSm}" />
+    </Style>
+
+    <!-- Carte cliquable : légère élévation au survol -->
+    <Style Selector="Border.interactive-card">
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.18" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.18" />
+                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.18" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
+            </Transitions>
+        </Setter>
+        <Setter Property="RenderTransform" Value="translateY(0px)" />
+    </Style>
+    <Style Selector="Border.interactive-card:pointerover">
+        <Setter Property="BoxShadow" Value="{StaticResource ShadowMd}" />
+        <Setter Property="RenderTransform" Value="translateY(-3px)" />
+    </Style>
+    <!-- Focus clavier sur une carte cliquable -->
+    <Style Selector="Button.card-button:focus-visible Border.interactive-card">
+        <Setter Property="BorderBrush" Value="{DynamicResource FormControlFocusBorderBrush}" />
     </Style>
 
     <Style Selector="Button.card-button">
@@ -84,14 +105,16 @@
         <Setter Property="Background" Value="{DynamicResource SurfacePanelBackgroundBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SurfacePanelBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="CornerRadius" Value="{StaticResource SmallCornerRadius}" />
     </Style>
 
     <Style Selector="Border.surface-chip">
         <Setter Property="Background" Value="{DynamicResource SurfaceChipBackgroundBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SurfaceChipBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="{StaticResource PillCornerRadius}" />
+        <!-- jamais étirée par un voisin plus haut (bouton) -->
+        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <Style Selector="Border.alert-error">
@@ -105,8 +128,9 @@
         <Setter Property="Background" Value="{DynamicResource EmptyStateBackgroundBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource EmptyStateBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="18" />
-        <Setter Property="Padding" Value="32 24" />
+        <Setter Property="CornerRadius" Value="{StaticResource LargeCornerRadius}" />
+        <Setter Property="Padding" Value="48 40" />
+        <Setter Property="BoxShadow" Value="{StaticResource ShadowSm}" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
@@ -120,25 +144,25 @@
     </Style>
 
     <Style Selector="TextBlock.empty-state-message">
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="LineHeight" Value="21" />
         <Setter Property="Foreground" Value="{DynamicResource EmptyStateMessageForegroundBrush}" />
-        <Setter Property="Opacity" Value="0.65" />
-        <Setter Property="MaxWidth" Value="360" />
+        <Setter Property="MaxWidth" Value="380" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="TextAlignment" Value="Center" />
     </Style>
 
     <Style Selector="TextBlock.page-title">
-        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontSize" Value="26" />
         <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="LetterSpacing" Value="-0.5" />
         <Setter Property="Foreground" Value="{DynamicResource PageTitleForegroundBrush}" />
     </Style>
 
     <Style Selector="TextBlock.page-subtitle">
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Foreground" Value="{DynamicResource PageSubtitleForegroundBrush}" />
-        <Setter Property="Opacity" Value="0.6" />
     </Style>
 
     <!-- STATISTICS -->
@@ -147,14 +171,14 @@
         <Setter Property="Background" Value="{DynamicResource SurfaceCardBackgroundBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SurfaceCardBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="12" />
-        <Setter Property="BoxShadow" Value="0 2 12 0 #10000000" />
-        <Setter Property="Padding" Value="18" />
+        <Setter Property="CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="BoxShadow" Value="{StaticResource ShadowSm}" />
+        <Setter Property="Padding" Value="20" />
     </Style>
 
     <Style Selector="Border.stat-icon">
         <Setter Property="Background" Value="{DynamicResource PrimaryLightBrush}" />
-        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="CornerRadius" Value="{StaticResource SmallCornerRadius}" />
         <Setter Property="Width" Value="36" />
         <Setter Property="Height" Value="36" />
     </Style>
@@ -171,8 +195,9 @@
     </Style>
 
     <Style Selector="TextBlock.stat-value">
-        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontSize" Value="30" />
         <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="LetterSpacing" Value="-0.8" />
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </Style>
@@ -264,8 +289,8 @@
 
     <!-- En-tête de page (retour / titre / actions) -->
     <Style Selector="Border.page-header">
-        <Setter Property="Padding" Value="24 12" />
-        <Setter Property="MinHeight" Value="64" />
+        <Setter Property="Padding" Value="28 14" />
+        <Setter Property="MinHeight" Value="68" />
         <Setter Property="Background" Value="{DynamicResource DetailHeaderBackgroundBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DetailHeaderBorderBrush}" />
         <Setter Property="BorderThickness" Value="0 0 0 1" />
@@ -279,7 +304,7 @@
         <Setter Property="CornerRadius" Value="{DynamicResource DefaultCornerRadius}" />
         <Setter Property="Padding" Value="16" />
         <Setter Property="Margin" Value="8" />
-        <Setter Property="BoxShadow" Value="0 8 24 0 #1F000000" />
+        <Setter Property="BoxShadow" Value="{StaticResource ShadowLg}" />
     </Style>
 
 </Styles>

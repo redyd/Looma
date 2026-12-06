@@ -21,7 +21,7 @@
                 <Setter Property="Padding" Value="24" />
                 <Setter Property="BorderBrush" Value="{DynamicResource SurfaceCardBorderBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="BoxShadow" Value="0 1 3 0 #0F000000, 0 4 16 0 #0A000000" />
+                <Setter Property="BoxShadow" Value="{StaticResource ShadowSm}" />
         </Style>
 
 </Styles>

@@ -20,7 +20,7 @@
         <StackPanel Classes="form-actions">
             <Button Content="{loc:Loc Common_Cancel}"
                     Command="{Binding CancelCommand}"
-                    Theme="{DynamicResource OutlineButton}" Classes="Tertiary" />
+                    Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary" />
             <Button Content="{loc:Loc Common_Confirm}"
                     Command="{Binding ConfirmCommand}"
                     Theme="{DynamicResource SolidButton}" />
@@ -78,7 +78,6 @@
                                                Text="{loc:Loc ProjectsFinish_TotalStockDeducted}"
                                                FontSize="13"
                                                Foreground="{DynamicResource TextSecondaryBrush}"
-                                               Opacity="0.75"
                                                VerticalAlignment="Center" />
                                     <TextBlock Grid.Column="1"
                                                Text="{Binding TotalToDeductDisplay}"
@@ -127,13 +126,11 @@
                                                     <TextBlock
                                                         Text="{loc:LocFormat ProjectsDetail_WoolInStock, Value={Binding AvailableDisplay}}"
                                                         FontSize="12"
-                                                        Foreground="{DynamicResource ProjectWoolMetadataForegroundBrush}"
-                                                        Opacity="0.75" />
+                                                        Foreground="{DynamicResource ProjectWoolMetadataForegroundBrush}" />
                                                     <TextBlock
                                                         Text="{loc:LocFormat ProjectsDetail_WoolAlreadyDeducted, Value={Binding AlreadyDeductedDisplay}}"
                                                         FontSize="12"
-                                                        Foreground="{DynamicResource ProjectWoolMetadataForegroundBrush}"
-                                                        Opacity="0.75" />
+                                                        Foreground="{DynamicResource ProjectWoolMetadataForegroundBrush}" />
                                                 </StackPanel>
 
                                                 <StackPanel Grid.Column="2" Spacing="6">
@@ -149,8 +146,7 @@
                                                                    Text="{Binding $parent[vm:ProjectsFinishViewModel].DeductionUnit}"
                                                                    VerticalAlignment="Center"
                                                                    FontSize="12"
-                                                                   Foreground="{DynamicResource TextSecondaryBrush}"
-                                                                   Opacity="0.65" />
+                                                                   Foreground="{DynamicResource TextSecondaryBrush}" />
                                                     </Grid>
                                                 </StackPanel>
                                             </Grid>

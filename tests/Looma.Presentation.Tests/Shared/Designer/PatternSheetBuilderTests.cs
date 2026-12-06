@@ -39,6 +39,7 @@ public sealed class PatternSheetBuilderTests
         });
 
         doc.Title.Should().Be("Ourson");
+        doc.Watermark.Should().Be("Créé avec Looma");
         doc.Blocks[0].Should().Be(new SheetTitle("CROCHET", "Ourson"));
         doc.Blocks[1].Should().BeOfType<SheetImages>().Which.Should().Match<SheetImages>(i => i.Cover && i.Paths.Single() == "/c.jpg");
         Text((SheetParagraph)doc.Blocks[2]).Should().Be("Un ourson tout doux.");

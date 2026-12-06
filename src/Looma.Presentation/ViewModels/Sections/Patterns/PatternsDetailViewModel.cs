@@ -75,11 +75,6 @@ public partial class PatternsDetailViewModel(
     public bool HasProjects => Projects.Count > 0;
     public string NoteDisplay => string.IsNullOrWhiteSpace(Note) ? Translation["Common_NoNote"] : Note!;
 
-    public IList<StatItem> DetailStats =>
-    [
-        new() { Label = Translation["PatternsDetail_LinkedProjectsCount"], Value = Projects.Count.ToString("N0"), Unit = "x", IsFirst = true },
-    ];
-
     public IList<InfoItem> DetailInfos =>
     [
         new() { Label = Translation["Common_Name"], Value = Name },

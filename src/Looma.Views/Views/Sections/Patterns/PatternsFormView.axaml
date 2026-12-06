@@ -18,7 +18,7 @@
         <Border DockPanel.Dock="Bottom" Classes="form-footer">
             <Panel Width="820" HorizontalAlignment="Center">
         <StackPanel Classes="form-actions">
-            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+            <Button Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                     Content="{loc:Loc Common_Cancel}"
                     Command="{Binding CancelCommand}" />
             <Button Theme="{DynamicResource SolidButton}"
@@ -160,7 +160,7 @@
                                                     <Button Grid.Column="1"
                                                             Content="{loc:Loc Common_Delete}"
                                                             Command="{Binding RemoveCommand}"
-                                                            Theme="{DynamicResource OutlineButton}" Classes="Tertiary"
+                                                            Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary"
                                                             VerticalAlignment="Center" />
                                                 </Grid>
                                             </StackPanel>
@@ -216,7 +216,7 @@
                                                                 Theme="{DynamicResource SolidButton}" />
                                                         <Button Content="{loc:Loc Common_Delete}"
                                                                 Command="{Binding RemoveCommand}"
-                                                                Theme="{DynamicResource OutlineButton}" Classes="Tertiary" />
+                                                                Theme="{DynamicResource OutlineButton}" Classes="Tertiary secondary" />
                                                     </StackPanel>
                                                 </Grid>
                                             </StackPanel>
